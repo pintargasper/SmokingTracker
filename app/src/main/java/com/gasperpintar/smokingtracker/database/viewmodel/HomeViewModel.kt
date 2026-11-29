@@ -1,24 +1,14 @@
 package com.gasperpintar.smokingtracker.database.viewmodel
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.gasperpintar.smokingtracker.database.model.HistoryEntry
-import com.gasperpintar.smokingtracker.database.viewmodel.state.HomeState
-import com.gasperpintar.smokingtracker.database.viewmodel.state.MinimalHomeState
 import com.gasperpintar.smokingtracker.database.repository.AchievementRepository
 import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
 import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
+import com.gasperpintar.smokingtracker.database.viewmodel.state.HomeState
+import com.gasperpintar.smokingtracker.database.viewmodel.state.MinimalHomeState
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.utils.TimeHelper
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -26,96 +16,69 @@ class HomeViewModel(
     private val achievementRepository: AchievementRepository,
     private val historyRepository: HistoryRepository,
     private val settingsRepository: SettingsRepository
-): ViewModel() {
+) : ViewModel() {
 
     private var selectedDate: LocalDate? = null
     private var endMinutes: Int? = null
     private var lastEntry: HistoryEntry? = null
-    private val insertMutex = Mutex()
-    private val _isAdding = MutableStateFlow(value = false)
-    private val _addEvents = MutableSharedFlow<Boolean>(extraBufferCapacity = 1)
-
-    val historyChanges = historyRepository.changes
-    val isAdding: StateFlow<Boolean> = _isAdding.asStateFlow()
-    val addEvents: SharedFlow<Boolean> = _addEvents.asSharedFlow()
 
     fun previousDay() {
-        selectedDate = selectedDate!!.minusDays(1)
+        selectedDate = (selectedDate ?: TimeHelper.dayDate(endMinutes ?: 0)).minusDays(1)
     }
 
     fun nextDay() {
-        selectedDate = selectedDate!!.plusDays(1)
+        selectedDate = (selectedDate ?: TimeHelper.dayDate(endMinutes ?: 0)).plusDays(1)
     }
 
-    fun selectDate(date: LocalDate) {
+    fun selectDate(
+        date: LocalDate
+    ) {
         selectedDate = date
     }
 
     suspend fun getState(): HomeState {
         val settings = settingsRepository.get()!!
         val dayEndMinutes = settings.dayEndMinutes
-        if (selectedDate == null) selectedDate = TimeHelper.dayDate(dayEndMinutes)
-        if (endMinutes != dayEndMinutes) {
-            selectedDate = TimeHelper.updateDayDate(
-                selectedDate = selectedDate!!,
-                oldDayEndMinutes = endMinutes ?: 0,
-                newDayEndMinutes = dayEndMinutes
-            )
-            endMinutes = dayEndMinutes
+
+        selectedDate = when {
+            selectedDate == null -> {
+                TimeHelper.dayDate(dayEndMinutes)
+            }
+            endMinutes != dayEndMinutes -> {
+                TimeHelper.updateDayDate(selectedDate = selectedDate!!, oldDayEndMinutes = endMinutes ?: dayEndMinutes, newDayEndMinutes = dayEndMinutes)
+            }
+            else -> selectedDate
         }
-        lastEntry = historyRepository.getLast()
 
-        val (startOfDay, endOfDay) = TimeHelper.getDay(date = selectedDate!!, dayEndMinutes = dayEndMinutes)
-        val history = historyRepository.getBetween(start = startOfDay, end = endOfDay)
-        val dailyCount = historyRepository.getCountBetween(start = startOfDay, end = endOfDay)
+        endMinutes = dayEndMinutes
 
-        val (startOfWeek, endOfWeek) = TimeHelper.getWeek(date = selectedDate!!, dayEndMinutes = dayEndMinutes)
-        val weeklyCount = historyRepository.getCountBetween(start = startOfWeek, end = endOfWeek)
-
-        val (startOfMonth, endOfMonth) = TimeHelper.getMonth(date = selectedDate!!, dayEndMinutes = dayEndMinutes)
-        val monthlyCount = historyRepository.getCountBetween(start = startOfMonth, end = endOfMonth)
+        val currentLastEntry = historyRepository.getLast()
+        lastEntry = currentLastEntry
 
         return HomeState(
+            today = historyRepository.getToday(date = selectedDate!!),
+            lastEntry = currentLastEntry,
             selectedDate = selectedDate!!,
-            history = history,
-            lastEntry = lastEntry,
-            dailyCount = dailyCount,
-            weeklyCount = weeklyCount,
-            monthlyCount = monthlyCount,
             defaultTrigger = settings.defaultTrigger,
             showIntervalLabel = settings.showIntervalLabel
         )
     }
 
-    suspend fun getMinimalState(now: LocalDateTime = LocalDateTime.now()): MinimalHomeState {
+    suspend fun getMinimalState(): MinimalHomeState {
         val settings = settingsRepository.get()!!
         val dayEndMinutes = settings.dayEndMinutes
-        val today = TimeHelper.dayDate(dateTime = now, dayEndMinutes = dayEndMinutes)
-        val (startOfDay, endOfDay) = TimeHelper.getDay(date = today, dayEndMinutes = dayEndMinutes)
+
+        val today = TimeHelper.dayDate(dateTime = LocalDateTime.now(), dayEndMinutes = dayEndMinutes)
         return MinimalHomeState(
             lastEntry = historyRepository.getLast(),
-            smokedToday = historyRepository.getSmokedCountBetween(start = startOfDay, end = endOfDay),
+            smokedToday = historyRepository.getDay(date = today),
             dayEndMinutes = dayEndMinutes,
             elapsedTimeWarningMinutes = settings.elapsedTimeWarningMinutes
         )
     }
 
-    fun insertNow() {
-        if (!insertMutex.tryLock()) return
-        viewModelScope.launch {
-            _isAdding.value = true
-            try {
-                insert(isLent = false, trigger = settingsRepository.get()!!.defaultTrigger)
-                _addEvents.emit(value = true)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                _addEvents.emit(value = false)
-            } finally {
-                _isAdding.value = false
-                insertMutex.unlock()
-            }
-        }
+    suspend fun insert() {
+        insert(isLent = false, trigger = settingsRepository.get()!!.defaultTrigger)
     }
 
     suspend fun insert(
@@ -123,7 +86,8 @@ class HomeViewModel(
         trigger: TriggerJson.Type
     ) {
         if (!isLent) achievementRepository.reset(state = true)
-        historyRepository.insert(entry = HistoryEntry.default(isLent = isLent, trigger = trigger))
+        historyRepository.insert(entries = listOf(HistoryEntry.default(isLent = isLent, trigger = trigger)))
+        lastEntry = historyRepository.getLast()
     }
 
     suspend fun update(
@@ -132,15 +96,19 @@ class HomeViewModel(
         isLent: Boolean,
         trigger: TriggerJson.Type
     ) {
-        if (entry.id == lastEntry?.id && entry.createdAt != dateTime) achievementRepository.reset(state = false)
+        val currentLastEntry = historyRepository.getLast()
+
+        if (entry.id == currentLastEntry?.id && entry.createdAt != dateTime) achievementRepository.reset(state = false)
         val updatedEntry = entry.copy(createdAt = dateTime, isLent = isLent, trigger = trigger)
+
         historyRepository.update(entry = updatedEntry)
+        lastEntry = historyRepository.getLast()
     }
 
-    suspend fun delete(
-        entry: HistoryEntry
-    ) {
-        if (entry.id == lastEntry?.id) achievementRepository.reset(state = false)
+    suspend fun delete(entry: HistoryEntry) {
+        val currentLastEntry = historyRepository.getLast()
+        if (entry.id == currentLastEntry?.id) achievementRepository.reset(state = false)
         historyRepository.delete(entry = entry)
+        lastEntry = historyRepository.getLast()
     }
 }

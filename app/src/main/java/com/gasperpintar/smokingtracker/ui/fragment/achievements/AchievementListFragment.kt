@@ -2,9 +2,7 @@ package com.gasperpintar.smokingtracker.ui.fragment.achievements
 
 import android.os.Bundle
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.database.model.AchievementEntry
@@ -40,10 +38,8 @@ class AchievementListFragment @JvmOverloads constructor(
         setupAdapter()
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
-                loadAchievements()
-                showContent()
-            }
+            loadAchievements()
+            showContent()
         }
     }
 

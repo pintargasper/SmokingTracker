@@ -22,7 +22,7 @@ class AchievementEvaluator(
         now: LocalDateTime
     ) {
         val achievements = achievementRepository.getAll().ifEmpty { return }
-        val averageCigarettesPerDay = historyRepository.getAverageCigarettesPerDay()
+        val averageCigarettesPerDay = historyRepository.getAveragePerDay()
         val notifyEnabled = notificationsRepository.get()?.achievements == true
         if (notifyEnabled) Notifications.createNotificationChannel(context)
 

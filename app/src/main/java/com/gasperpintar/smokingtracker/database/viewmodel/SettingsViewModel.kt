@@ -110,7 +110,6 @@ class SettingsViewModel(
                 context = context,
                 fileUri = fileUri,
                 achievementRepository = achievementRepository,
-                historyRepository = historyRepository,
                 settingsRepository = settingsRepository,
                 notificationsRepository = notificationsRepository,
                 costsRepository = costsRepository,

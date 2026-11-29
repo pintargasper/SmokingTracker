@@ -5,7 +5,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.R
-import com.gasperpintar.smokingtracker.database.model.GraphEntry
 import com.gasperpintar.smokingtracker.database.viewmodel.GraphViewModel
 import com.gasperpintar.smokingtracker.database.viewmodel.state.GraphState
 import com.gasperpintar.smokingtracker.databinding.FragmentGraphBinding
@@ -13,11 +12,10 @@ import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.ui.view.chart.Base as ChartBase
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
-import com.gasperpintar.smokingtracker.utils.TimeHelper
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.LocalTime
+import java.time.Month
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAdjusters
 
@@ -29,6 +27,7 @@ class GraphFragment : Base<FragmentGraphBinding>(
         ModelFactory(container = (requireActivity().application as Application).container)
     }
 
+    private lateinit var state: GraphState
     private var selectedPeriod = Graph.Period.DAILY
     private var selectedType = Graph.Type.NORMAL
     private var lastGraphData: ChartBase.Data? = null
@@ -37,65 +36,58 @@ class GraphFragment : Base<FragmentGraphBinding>(
     override fun initialize() = binding.apply {
         setupSelection()
         setupNavigation()
-
         updateStatsVisibility()
         showContent()
-        refreshGraph()
     }
 
     @Override
     override fun onResume() {
-        super.onResume()
-        refreshGraph()
-    }
-
-    private fun refreshGraph() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val state = viewModel.getState(isLent = selectedType == Graph.Type.BORROWED)
-            updateGraph(state)
+            load()
         }
+        super.onResume()
     }
 
     private fun setupSelection() = binding.apply {
-        periodToggleGroup.addOnButtonCheckedListener {
-            _, checkedId, isChecked ->
+        periodToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
+
             selectedPeriod = when (checkedId) {
                 R.id.period_daily -> Graph.Period.DAILY
                 R.id.period_weekly -> Graph.Period.WEEKLY
                 R.id.period_monthly -> Graph.Period.MONTHLY
                 R.id.period_yearly -> Graph.Period.YEARLY
-                else -> selectedPeriod
+                else -> return@addOnButtonCheckedListener
             }
+
             updateStatsVisibility()
-            refreshGraph()
+            viewLifecycleOwner.lifecycleScope.launch {
+                load()
+            }
         }
 
-        typeToggleGroup.addOnButtonCheckedListener {
-            _, checkedId, isChecked ->
+        typeToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             selectedType = when (checkedId) {
                 R.id.type_normal -> Graph.Type.NORMAL
                 R.id.type_borrowed -> Graph.Type.BORROWED
-                else -> selectedType
+                else -> return@addOnButtonCheckedListener
             }
-            refreshGraph()
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                load()
+            }
         }
     }
 
     private fun setupNavigation() = binding.apply {
-        previousGraph.setOnClickListener {
-            navigate(forward = false)
-        }
-
-        nextGraph.setOnClickListener {
-            navigate(forward = true)
-        }
+        previousGraph.setOnClickListener { navigate(forward = false) }
+        nextGraph.setOnClickListener { navigate(forward = true) }
     }
 
     private fun navigate(forward: Boolean) {
-        val amount = if (forward) 1L else -1L
-        val dateChange: (LocalDate) -> LocalDate = { date ->
+        val changeDate: (LocalDate) -> LocalDate = { date ->
+            val amount = if (forward) 1L else -1L
             when (selectedPeriod) {
                 Graph.Period.DAILY -> date.plusDays(amount)
                 Graph.Period.WEEKLY -> date.plusWeeks(amount)
@@ -103,10 +95,11 @@ class GraphFragment : Base<FragmentGraphBinding>(
                 Graph.Period.YEARLY -> date.plusYears(amount)
             }
         }
-
-        if (forward) viewModel.next(nextUnit = dateChange)
-        else viewModel.previous(previousUnit = dateChange)
-        refreshGraph()
+        if (forward) viewModel.next(unit = changeDate)
+        else viewModel.previous(unit = changeDate)
+        viewLifecycleOwner.lifecycleScope.launch {
+            load()
+        }
     }
 
     private fun updateStatsVisibility() = binding.apply {
@@ -116,84 +109,93 @@ class GraphFragment : Base<FragmentGraphBinding>(
         yearlyStats.isVisible = selectedPeriod == Graph.Period.YEARLY
     }
 
-    private fun mapEntries(
-        entries: List<GraphEntry>,
-        label: (GraphEntry) -> String
-    ): List<ChartBase.Entry> {
-        return entries.map {
-            ChartBase.Entry(label = label(it), value = it.quantity.toFloat())
-        }
-    }
-
-    private fun formatConsumptionChange(
-        value: Double?
-    ): String {
-        return value?.let {
-            (if (it > 0) "+" else "") + LocalizationHelper.formatPercentage(value = it)
-        } ?: "—"
-    }
-
-    private fun updateGraph(
-        state: GraphState
-    ) = binding.apply {
+    private suspend fun load() = binding.apply {
+        state = viewModel.getState(period = selectedPeriod, isLent = selectedType == Graph.Type.BORROWED)
         updateDate(state)
-        updateStatsVisibility()
 
-        val (count, entries) = when (selectedPeriod) {
+        val graph = state.graph
+        val statistics = graph.statistics
+        when (selectedPeriod) {
             Graph.Period.DAILY -> {
-                consumptionPeak.text = state.busiestHour?.let {
-                    LocalizationHelper.formatTime(LocalTime.of(it, 0))
-                } ?: "—"
-
-                consumptionChangeDaily.text = formatConsumptionChange(value = state.dailyConsumptionChange)
-                state.dailyCount to mapEntries(state.dailyEntries) {
-                    LocalizationHelper.formatTime(it.date.toLocalTime())
-                }
+                consumptionPeak.text = statistics.first ?: "—"
+                consumptionChangeDaily.text =
+                    if (statistics.first == null) "—"
+                    else {
+                        statistics.second?.toDouble()?.let { value ->
+                            val percentage = LocalizationHelper.formatPercentage(value)
+                            if (value > 0) "+$percentage" else percentage
+                        } ?: "—"
+                    }
             }
 
             Graph.Period.WEEKLY -> {
-                average.text = state.weeklyAverage?.let {
-                    LocalizationHelper.formatNumber(value = it)
-                } ?: "—"
-
-                consumptionChangeWeekly.text = formatConsumptionChange(value =  state.weeklyConsumptionChange)
-                state.weeklyCount to mapEntries(state.weeklyEntries) {
-                    LocalizationHelper.getDayOfWeekName(it.date.dayOfWeek, style = TextStyle.SHORT)
+                val averageValue = statistics.first?.toDoubleOrNull()
+                average.text = averageValue?.takeIf { it > 0 }?.let { LocalizationHelper.formatNumber(value = it) } ?: "—"
+                consumptionChangeWeekly.text = if (averageValue == null || averageValue == 0.0) "—"
+                else {
+                    statistics.second?.toDoubleOrNull()?.let { value ->
+                        val percentage = LocalizationHelper.formatPercentage(value)
+                        if (value > 0) "+$percentage" else percentage
+                    } ?: "—"
                 }
             }
 
             Graph.Period.MONTHLY -> {
-                busiestWeek.text = state.busiestWeekStart?.let {
-                    LocalizationHelper.formatDateRange(start = it, end = it.plusDays(6))
-                } ?: "—"
-
-                consumptionChangeMonthly.text = formatConsumptionChange(value = state.monthlyConsumptionChange)
-                state.monthlyCount to mapEntries(state.monthlyEntries) {
-                    it.date.dayOfMonth.toString()
-                }
+                busiestWeek.text = statistics.first ?: "—"
+                consumptionChangeMonthly.text =
+                    if (statistics.first == null) "—"
+                    else {
+                        statistics.second?.toDouble()?.let { value ->
+                            val percentage = LocalizationHelper.formatPercentage(value)
+                            if (value > 0) "+$percentage" else percentage
+                        } ?: "—"
+                    }
             }
 
             Graph.Period.YEARLY -> {
-                busiestMonth.text = state.busiestMonth?.let {
-                    LocalizationHelper.getMonthName(month = it)
+                busiestMonth.text = statistics.first?.let {
+                    LocalizationHelper.getMonthName(Month.of(it.toInt()))
                 } ?: "—"
 
-                bestMonth.text = state.bestMonth?.let {
-                    LocalizationHelper.getMonthName(month = it)
+                bestMonth.text = statistics.second?.let {
+                    LocalizationHelper.getMonthName(Month.of(it.toInt()))
                 } ?: "—"
-
-                state.yearlyCount to mapEntries(state.yearlyEntries) {
-                    LocalizationHelper.formatDateRange(start = it.date.toLocalDate(), skeleton = "MMM")
-                }
             }
         }
 
-        val title = when (selectedPeriod) {
-            Graph.Period.DAILY -> getString(R.string.graph_daily, count)
-            Graph.Period.WEEKLY -> getString(R.string.graph_weekly, count)
-            Graph.Period.MONTHLY -> getString(R.string.graph_monthly, count)
-            Graph.Period.YEARLY -> getString(R.string.graph_yearly, count)
+        val date = state.selectedDate
+        val entries = graph.buckets.map { bucket ->
+            val label = when (selectedPeriod) {
+                Graph.Period.DAILY -> {
+                    graph.buckets.firstOrNull { it.quantity > 0 }?.bucket?.let { firstBucket ->
+                        LocalizationHelper.formatTime(
+                            state.selectedDate.atStartOfDay().plusMinutes(state.dayEndMinutes.toLong()).plusHours(firstBucket.toLong())
+                                .plusHours((bucket.bucket - firstBucket).toLong()).toLocalTime()
+                        )
+                    } ?: ""
+                }
+
+                Graph.Period.WEEKLY -> LocalizationHelper.getDayOfWeekName(date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                    .plusDays(bucket.bucket.toLong()).dayOfWeek, style = TextStyle.SHORT
+                )
+
+                Graph.Period.MONTHLY -> date.with(TemporalAdjusters.firstDayOfMonth())
+                    .plusDays(bucket.bucket.toLong()).dayOfMonth.toString()
+
+                Graph.Period.YEARLY -> LocalizationHelper.formatDateRange(
+                    start = date.with(TemporalAdjusters.firstDayOfYear()).plusMonths(bucket.bucket.toLong()),
+                    skeleton = "MMM"
+                )
+            }
+            ChartBase.Entry(label = label, value = bucket.quantity.toFloat())
         }
+
+        val title = when (selectedPeriod) {
+            Graph.Period.DAILY -> R.string.graph_daily
+            Graph.Period.WEEKLY -> R.string.graph_weekly
+            Graph.Period.MONTHLY -> R.string.graph_monthly
+            Graph.Period.YEARLY -> R.string.graph_yearly
+        }.let { resourceId -> getString(resourceId, graph.buckets.sumOf { it.quantity }) }
 
         val data = ChartBase.Data(title = title, entries = entries)
         if (lastGraphData != data) {
@@ -202,30 +204,16 @@ class GraphFragment : Base<FragmentGraphBinding>(
         }
     }
 
-    private fun updateDate(
-        state: GraphState
-    ) = binding.apply {
+    private fun updateDate(state: GraphState) {
         val date = state.selectedDate
-        currentDateGraph.text = when (selectedPeriod) {
-            Graph.Period.DAILY -> {
-                val (start, _) = TimeHelper.getDay(date = date, dayEndMinutes = state.dayEndMinutes)
-                LocalizationHelper.formatDateRange(start = start.toLocalDate(), end = null, skeleton = "dMMMM")
-            }
-
+        binding.currentDateGraph.text = when (selectedPeriod) {
+            Graph.Period.DAILY -> LocalizationHelper.formatDateRange(start = date, skeleton = "dMMMM")
             Graph.Period.WEEKLY -> {
                 val weekStart = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
                 LocalizationHelper.formatDateRange(start = weekStart, end = weekStart.plusDays(6))
             }
-
-            Graph.Period.MONTHLY -> {
-                val monthStart = date.with(TemporalAdjusters.firstDayOfMonth())
-                LocalizationHelper.formatDateRange(start = monthStart, end = null, skeleton = "MMMM")
-            }
-
-            Graph.Period.YEARLY -> {
-                val yearStart = date.with(TemporalAdjusters.firstDayOfYear())
-                LocalizationHelper.formatDateRange(start = yearStart, end = null, skeleton = "y")
-            }
+            Graph.Period.MONTHLY -> LocalizationHelper.formatDateRange(start = date.with(TemporalAdjusters.firstDayOfMonth()), skeleton = "MMMM")
+            Graph.Period.YEARLY -> LocalizationHelper.formatDateRange(start = date.with(TemporalAdjusters.firstDayOfYear()), skeleton = "y")
         }
     }
 }

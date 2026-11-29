@@ -54,8 +54,7 @@ object WidgetHelper {
             val triggerAt = TimeHelper.getNextMidnightMillis(container.settingsRepository.get()!!.dayEndMinutes)
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms())
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
-            else
-                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+            else alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
         }
     }
 
@@ -116,14 +115,12 @@ object WidgetHelper {
                 val dayEndMinutes = container.settingsRepository.get()!!.dayEndMinutes
                 val today = TimeHelper.dayDate(dayEndMinutes)
 
-                val (dayStart, dayEnd) = TimeHelper.getDay(date = today, dayEndMinutes = dayEndMinutes)
-                val (weekStart, weekEnd) = TimeHelper.getWeek(date = today, dayEndMinutes = dayEndMinutes)
-                val (monthStart, monthEnd) = TimeHelper.getMonth(date = today, dayEndMinutes = dayEndMinutes)
-
                 val repository = container.historyRepository
-                val daily = repository.getCountBetween(dayStart, dayEnd)
-                val weekly = if (showWeekly) repository.getCountBetween(weekStart, weekEnd) else null
-                val monthly = if (showMonthly) repository.getCountBetween(monthStart, monthEnd) else null
+                val counts = repository.getPeriod(date = today)
+
+                val daily = counts.daily
+                val weekly = if (showWeekly) counts.weekly else null
+                val monthly = if (showMonthly) counts.monthly else null
 
                 val localizedContext = LocalizationHelper.getLocalizedContext(context = context, settingsRepository = container.settingsRepository)
                 val openAppIntent = PendingIntent.getActivity(
@@ -167,7 +164,7 @@ object WidgetHelper {
         CoroutineScope(context = Dispatchers.IO).launch {
             try {
                 val container = (context.applicationContext as Application).container
-                container.historyRepository.insert(entry = HistoryEntry.default(isLent = false, trigger =  container.settingsRepository.get()!!.defaultTrigger))
+                container.historyRepository.insert(entries = listOf(HistoryEntry.default(isLent = false, trigger =  container.settingsRepository.get()!!.defaultTrigger)))
                 container.achievementRepository.reset(state = true)
                 updateAllWidgets(context)
 

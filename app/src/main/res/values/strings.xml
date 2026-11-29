@@ -43,7 +43,6 @@
     <string name="home_no_smoked_entries">No cigarette recorded yet</string>
     <string name="home_add_success">Cigarette added</string>
     <string name="home_add_error">Could not add the cigarette. Please try again</string>
-    <string name="home_load_error">Could not load your data. Please try again</string>
     <string name="home_first_today">First of the day</string>
 
     <string name="graph_daily">Daily Overview (%1$d)</string>
@@ -62,7 +61,7 @@
     <string name="graph_consumption_peak">Peak</string>
     <string name="graph_consumption_change">Change</string>
     <string name="graph_average">Average</string>
-    <string name="graph_best_month">Best Month</string>
+    <string name="graph_best_month">Best</string>
 
     <string name="more_progress">Progress</string>
     <string name="more_progress_statistics">Statistics</string>

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 8,
-    "identityHash": "0be958449e8dbfc3d30f741b164e22be",
+    "identityHash": "f22bfe882957451d6058b308f5e85c96",
     "entities": [
       {
         "tableName": "achievements",
@@ -127,7 +127,19 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [
+          {
+            "name": "index_history_lent_createdAt",
+            "unique": false,
+            "columnNames": [
+              "lent",
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_history_lent_createdAt` ON `${TABLE_NAME}` (`lent`, `createdAt`)"
+          }
+        ]
       },
       {
         "tableName": "settings",
@@ -390,7 +402,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0be958449e8dbfc3d30f741b164e22be')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f22bfe882957451d6058b308f5e85c96')"
     ]
   }
 }

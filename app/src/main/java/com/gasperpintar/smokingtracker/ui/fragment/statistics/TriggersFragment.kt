@@ -27,12 +27,12 @@ class TriggersFragment : Base<FragmentStatisticsTriggersBinding>(
     @Override
     override fun initialize() = binding.apply {
         viewLifecycleOwner.lifecycleScope.launch {
-            loadTriggers()
+            load()
             showContent()
         }
     }
 
-    private suspend fun loadTriggers() {
+    private suspend fun load() {
         val state = viewModel.getState()
 
         state.mostCommon?.let { trigger ->
