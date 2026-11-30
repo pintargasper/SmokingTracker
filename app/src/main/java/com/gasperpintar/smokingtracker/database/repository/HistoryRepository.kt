@@ -1,107 +1,113 @@
 package com.gasperpintar.smokingtracker.database.repository
 
 import com.gasperpintar.smokingtracker.database.dao.HistoryDao
-import com.gasperpintar.smokingtracker.model.CigarettesPerDay
+import com.gasperpintar.smokingtracker.database.model.data.Graph
 import com.gasperpintar.smokingtracker.database.model.HistoryEntry
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import java.time.LocalDateTime
+import com.gasperpintar.smokingtracker.database.model.data.Basic
+import com.gasperpintar.smokingtracker.type.Graph.Period as Period
+import java.time.LocalDate
 
 class HistoryRepository(
     private val historyDao: HistoryDao
 ) {
 
-    private val _changes = MutableStateFlow(value = 0L)
-    val changes: StateFlow<Long> = _changes.asStateFlow()
-
-    suspend fun insert(
-        entry: HistoryEntry
-    ) {
-        historyDao.insert(entity = entry.toEntity())
-        notifyChanged()
+    suspend fun getLast(): HistoryEntry? {
+        return historyDao.last()?.let(block = HistoryEntry::fromEntity)
     }
 
-    suspend fun insertAll(
+    suspend fun getToday(
+        date: LocalDate
+    ): Basic.Today {
+        val (counts, entries) = historyDao.getToday(date)
+        return Basic.Today(
+            counts = counts,
+            history = entries.map(transform = HistoryEntry::fromEntity)
+        )
+    }
+
+    suspend fun getPeriod(
+        date: LocalDate
+    ): Basic.Counts {
+        return historyDao.period(date)
+    }
+
+    suspend fun getDay(date: LocalDate): Int {
+        return historyDao.today(date)
+    }
+
+    suspend fun getBasic(): Basic.Basic {
+        return historyDao.basic()
+    }
+
+    suspend fun getTriggers(): List<Basic.Trigger> {
+        return historyDao.triggers()
+    }
+
+    suspend fun getAveragePerDay(): Double {
+        return historyDao.getAveragePerDay()
+    }
+
+    suspend fun getGraphDay(
+        date: LocalDate,
+        lent: Boolean,
+        period: Period
+    ): Graph.Data {
+        return Graph.Data(
+            statistics = historyDao.graphStatistics(date = date.toString(), lent = lent, period = period.name),
+            buckets = historyDao.graphDay(date = date, lent = lent)
+        )
+    }
+
+    suspend fun getGraphWeek(
+        date: LocalDate,
+        lent: Boolean,
+        period: Period
+    ): Graph.Data {
+        return Graph.Data (
+            statistics = historyDao.graphStatistics(date = date.toString(), lent = lent, period = period.name),
+            buckets = historyDao.graphWeek(date = date, lent = lent)
+        )
+    }
+
+    suspend fun getGraphMonth(
+        date: LocalDate,
+        lent: Boolean,
+        period: Period
+    ): Graph.Data {
+        return Graph.Data (
+            statistics = historyDao.graphStatistics(date = date.toString(), lent = lent, period = period.name),
+            buckets = historyDao.graphMonth(date = date, lent = lent)
+        )
+    }
+
+    suspend fun getGraphYear(
+        date: LocalDate,
+        lent: Boolean,
+        period: Period
+    ): Graph.Data {
+        return Graph.Data (
+            statistics = historyDao.graphStatistics(date = date.toString(), lent = lent, period = period.name),
+            buckets = historyDao.graphYear(date = date, lent = lent)
+        )
+    }
+
+    suspend fun insert(
         entries: List<HistoryEntry>
     ) {
         historyDao.insertAll(entities = entries.map(transform = HistoryEntry::toEntity))
-        notifyChanged()
     }
 
     suspend fun update(
         entry: HistoryEntry
     ) {
         historyDao.update(entity = entry.toEntity())
-        notifyChanged()
     }
 
     suspend fun delete(
-        entry: HistoryEntry
+        entry: HistoryEntry? = null
     ) {
-        historyDao.delete(entity = entry.toEntity())
-        notifyChanged()
-    }
-
-    suspend fun deleteAll() {
-        historyDao.deleteAll()
-        historyDao.resetAutoIncrement()
-        notifyChanged()
-    }
-
-    private fun notifyChanged() {
-        _changes.value += 1
-    }
-
-    suspend fun getLast(): HistoryEntry? {
-        return historyDao.getLast()?.let(block = HistoryEntry::fromEntity)
-    }
-
-    suspend fun getAll(): List<HistoryEntry> {
-        return historyDao.getAll().map(transform = HistoryEntry::fromEntity)
-    }
-
-    suspend fun getBetween(
-        start: LocalDateTime,
-        end: LocalDateTime
-    ): List<HistoryEntry> {
-        return historyDao.getBetween(start = start, end = end).map(transform = HistoryEntry::fromEntity)
-    }
-
-    suspend fun getCountBetween(
-        start: LocalDateTime, end: LocalDateTime
-    ): Int {
-        return historyDao.getCountBetween(start = start, end = end)
-    }
-
-    suspend fun getSmokedCountBetween(
-        start: LocalDateTime,
-        end: LocalDateTime
-    ): Int {
-        return historyDao.getSmokedCountBetween(start = start, end = end)
-    }
-
-    suspend fun getAverageCigarettesPerDay(): Double {
-        return historyDao.getAveragePerDay()
-    }
-
-    suspend fun getTotalCigarettes(): Int {
-        return historyDao.getTotalCount()
-    }
-
-    suspend fun getFirstRecordDate(): LocalDateTime? {
-        return historyDao.getFirstRecordDate()
-    }
-
-    suspend fun getMaxCigarettesPerDay(): CigarettesPerDay? {
-        return historyDao.getMaxCigarettesPerDay()
-    }
-
-    suspend fun getMinCigarettesPerDay(): CigarettesPerDay? {
-        return historyDao.getMinCigarettesPerDay()
-    }
-
-    suspend fun getEntries(date: LocalDateTime): List<HistoryEntry> {
-        return getBetween(start = date.minusMonths(12), end = date)
+        entry?.let {
+            historyDao.delete(entity = it.toEntity())
+        } ?: historyDao.deleteAll()
     }
 }

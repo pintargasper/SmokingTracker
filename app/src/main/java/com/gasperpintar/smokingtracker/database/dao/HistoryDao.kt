@@ -4,7 +4,8 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
 import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
-import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
+import com.gasperpintar.smokingtracker.database.model.data.Basic
+import com.gasperpintar.smokingtracker.database.model.data.Graph
 import java.time.LocalDate
 
 @Dao
@@ -22,7 +23,7 @@ interface HistoryDao: Base<HistoryEntity> {
     @Transaction
     suspend fun getToday(
         date: LocalDate
-    ): Pair<HistoryRepository.Counts, List<HistoryEntity>> {
+    ): Pair<Basic.Counts, List<HistoryEntity>> {
         return period(date) to day(date)
     }
 
@@ -51,7 +52,7 @@ interface HistoryDao: Base<HistoryEntity> {
         WHERE h.createdAt >= MIN(b.weekStart, b.monthStart)
           AND h.createdAt < MAX(b.weekEnd, b.monthEnd)
     """)
-    suspend fun period(date: LocalDate): HistoryRepository.Counts
+    suspend fun period(date: LocalDate): Basic.Counts
 
     @Query(value = """
         WITH config AS (
@@ -165,7 +166,7 @@ interface HistoryDao: Base<HistoryEntity> {
             CASE WHEN EXISTS(SELECT 1 FROM costs) THEN (SELECT day FROM daily ORDER BY spent DESC, day DESC LIMIT 1) ELSE NULL END AS mostExpensiveDay,
             CASE WHEN EXISTS(SELECT 1 FROM costs) THEN COALESCE((SELECT MAX(spent) FROM daily), 0) ELSE 0 END AS mostExpensiveDaySpent
     """)
-    suspend fun basic(): HistoryRepository.Basic
+    suspend fun basic(): Basic.Basic
 
     @Query(value = """
         SELECT
@@ -188,7 +189,7 @@ interface HistoryDao: Base<HistoryEntity> {
         WHERE lent = 0
         GROUP BY [trigger]
     """)
-    suspend fun triggers(): List<HistoryRepository.Trigger>
+    suspend fun triggers(): List<Basic.Trigger>
 
     @Query(value = """
         WITH config AS (
@@ -214,7 +215,7 @@ interface HistoryDao: Base<HistoryEntity> {
     suspend fun graphDay(
         date: LocalDate,
         lent: Boolean
-    ): List<HistoryRepository.GraphBucket>
+    ): List<Graph.Bucket>
 
     @Query(value = """
         WITH config AS (
@@ -240,7 +241,7 @@ interface HistoryDao: Base<HistoryEntity> {
     suspend fun graphWeek(
         date: LocalDate,
         lent: Boolean
-    ): List<HistoryRepository.GraphBucket>
+    ): List<Graph.Bucket>
 
     @Query(value = """
         WITH config AS (
@@ -266,7 +267,7 @@ interface HistoryDao: Base<HistoryEntity> {
     suspend fun graphMonth(
         date: LocalDate,
         lent: Boolean
-    ): List<HistoryRepository.GraphBucket>
+    ): List<Graph.Bucket>
 
     @Query(value = """
         WITH config AS (
@@ -293,7 +294,7 @@ interface HistoryDao: Base<HistoryEntity> {
     suspend fun graphYear(
         date: LocalDate,
         lent: Boolean
-    ): List<HistoryRepository.GraphBucket>
+    ): List<Graph.Bucket>
 
     @Query(value = """
         WITH
@@ -394,7 +395,7 @@ interface HistoryDao: Base<HistoryEntity> {
         date: String,
         lent: Boolean,
         period: String
-    ): HistoryRepository.GraphStatistics
+    ): Graph.Statistics
 
     @Query(value = """
             SELECT AVG(daily_sum)

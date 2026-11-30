@@ -113,7 +113,7 @@ class GraphFragment : Base<FragmentGraphBinding>(
         state = viewModel.getState(period = selectedPeriod, isLent = selectedType == Graph.Type.BORROWED)
         updateDate(state)
 
-        val graph = state.graph
+        val graph = state.data
         val statistics = graph.statistics
         when (selectedPeriod) {
             Graph.Period.DAILY -> {

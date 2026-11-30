@@ -37,7 +37,7 @@ class GraphViewModel(
         return GraphState(
             selectedDate = date,
             dayEndMinutes = dayEndMinutes,
-            graph = getGraph(period, date, isLent)
+            data = getGraph(period, date, isLent)
         )
     }
 
