@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 8,
-    "identityHash": "f22bfe882957451d6058b308f5e85c96",
+    "identityHash": "ecf985c961f04ef6530827d7d4793e73",
     "entities": [
       {
         "tableName": "achievements",
@@ -143,7 +143,7 @@
       },
       {
         "tableName": "settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `theme` INTEGER NOT NULL, `language` TEXT NOT NULL, `frequency` INTEGER NOT NULL, `currency` TEXT NOT NULL DEFAULT '€', `customCurrency` TEXT NOT NULL DEFAULT '', `dayEndMinutes` INTEGER NOT NULL DEFAULT 0, `elapsedTimeWarningMinutes` INTEGER NOT NULL DEFAULT 60, `colorScheme` TEXT NOT NULL DEFAULT 'SYSTEM', `startPage` TEXT NOT NULL DEFAULT 'HOME', `defaultTrigger` TEXT NOT NULL DEFAULT 'NO_REASON', `showIntervalLabel` INTEGER NOT NULL DEFAULT 1)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `theme` INTEGER NOT NULL, `language` TEXT NOT NULL, `frequency` INTEGER NOT NULL, `currency` TEXT NOT NULL DEFAULT '€', `customCurrency` TEXT NOT NULL DEFAULT '', `dayEndMinutes` INTEGER NOT NULL DEFAULT 0, `elapsedTimeWarningMinutes` INTEGER NOT NULL DEFAULT 60, `colorScheme` TEXT NOT NULL DEFAULT 'SYSTEM', `startPage` TEXT NOT NULL DEFAULT 'HOME', `defaultTrigger` TEXT NOT NULL DEFAULT 'NO_REASON', `showIntervalLabel` INTEGER NOT NULL DEFAULT 1, `graphStyle` TEXT NOT NULL DEFAULT 'ADVANCED', `animateGraph` INTEGER NOT NULL DEFAULT 1)",
         "fields": [
           {
             "fieldPath": "id",
@@ -221,6 +221,20 @@
           {
             "fieldPath": "showIntervalLabel",
             "columnName": "showIntervalLabel",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "graphStyle",
+            "columnName": "graphStyle",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'ADVANCED'"
+          },
+          {
+            "fieldPath": "animateGraph",
+            "columnName": "animateGraph",
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "1"
@@ -402,7 +416,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f22bfe882957451d6058b308f5e85c96')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ecf985c961f04ef6530827d7d4793e73')"
     ]
   }
 }

@@ -4,6 +4,7 @@ import com.gasperpintar.smokingtracker._interface.IIdentifiable
 import com.gasperpintar.smokingtracker.database.entity.SettingsEntity
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
 
 data class SettingsEntry(
@@ -19,7 +20,9 @@ data class SettingsEntry(
     val colorScheme: Appearance.ColorScheme,
     val startPage: Appearance.StartPage,
     val defaultTrigger: TriggerJson.Type,
-    val showIntervalLabel: Boolean
+    val showIntervalLabel: Boolean,
+    val graphStyle: Graph.View,
+    val animateGraph: Boolean
 ) : IIdentifiable {
     companion object {
         fun default(
@@ -38,7 +41,9 @@ data class SettingsEntry(
                 colorScheme = Appearance.ColorScheme.SYSTEM,
                 startPage = Appearance.StartPage.HOME,
                 defaultTrigger = TriggerJson.Type.NO_REASON,
-                showIntervalLabel = true
+                showIntervalLabel = true,
+                graphStyle = Graph.View.ADVANCED,
+                animateGraph = true
             )
         }
 
@@ -55,7 +60,9 @@ data class SettingsEntry(
                 colorScheme = entity.colorScheme,
                 startPage = entity.startPage,
                 defaultTrigger = entity.defaultTrigger,
-                showIntervalLabel = entity.showIntervalLabel
+                showIntervalLabel = entity.showIntervalLabel,
+                graphStyle = entity.graphStyle,
+                animateGraph = entity.animateGraph
             )
         }
     }
@@ -73,7 +80,9 @@ data class SettingsEntry(
             colorScheme = colorScheme,
             startPage = startPage,
             defaultTrigger = defaultTrigger,
-            showIntervalLabel = showIntervalLabel
+            showIntervalLabel = showIntervalLabel,
+            graphStyle = graphStyle,
+            animateGraph = animateGraph
         )
     }
 }

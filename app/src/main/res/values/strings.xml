@@ -209,9 +209,14 @@
     <string name="settings_appearance_scheme_legacy">Legacy</string>
     <string name="settings_appearance_scheme_sky">Sky</string>
     <string name="settings_appearance_start_page">Start page</string>
-    <string name="settings_appearance_history_display">History display</string>
+    <string name="settings_appearance_history_display">History</string>
     <string name="settings_appearance_interval_labels">Interval labels</string>
     <string name="settings_appearance_interval_labels_description">Show the time interval between entries</string>
+    <string name="settings_appearance_graph">Graph</string>
+    <string name="settings_appearance_graph_style">Style</string>
+    <string name="settings_appearance_graph_style_advanced">Advanced</string>
+    <string name="settings_appearance_graph_style_default">Default</string>
+    <string name="settings_appearance_graph_animate">Animate</string>
 
     <string name="about_view">View on</string>
     <string name="about_view_github">View the source code, report issues, and contribute to the project</string>

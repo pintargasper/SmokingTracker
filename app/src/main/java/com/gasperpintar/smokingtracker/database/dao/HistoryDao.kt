@@ -277,13 +277,14 @@ interface HistoryDao: Base<HistoryEntity> {
         ),
         bounds AS (
             SELECT
+                dayEndMinutes,
                 datetime(date(:date, 'start of year'), '+' || dayEndMinutes || ' minutes') AS yearStart,
                 datetime(date(:date, 'start of year', '+1 year'), '+' || dayEndMinutes || ' minutes') AS yearEnd
             FROM config
         )
-        SELECT
-            ((CAST(strftime('%Y', h.createdAt) AS INTEGER) - CAST(strftime('%Y', b.yearStart) AS INTEGER)) * 12 +
-            (CAST(strftime('%m', h.createdAt) AS INTEGER) - CAST(strftime('%m', b.yearStart) AS INTEGER))) AS bucket,
+        SELECT (
+            (CAST(strftime('%Y', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) - CAST(strftime('%Y', b.yearStart) AS INTEGER)) * 12 +
+            (CAST(strftime('%m', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) - CAST(strftime('%m', b.yearStart) AS INTEGER))) AS bucket,
             COUNT(*) AS quantity
         FROM history AS h
         CROSS JOIN bounds AS b

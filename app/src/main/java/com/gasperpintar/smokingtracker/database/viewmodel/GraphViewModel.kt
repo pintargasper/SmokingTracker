@@ -31,12 +31,15 @@ class GraphViewModel(
         period: Graph.Period,
         isLent: Boolean = false
     ): GraphState {
-        val dayEndMinutes = settingsRepository.get()!!.dayEndMinutes
+        val settings = settingsRepository.get()!!
+        val dayEndMinutes = settings.dayEndMinutes
         if (selectedDate == null) selectedDate = TimeHelper.dayDate(dayEndMinutes = dayEndMinutes)
         val date = requireNotNull(selectedDate)
         return GraphState(
             selectedDate = date,
             dayEndMinutes = dayEndMinutes,
+            type = settings.graphStyle,
+            animate = settings.animateGraph,
             data = getGraph(period, date, isLent)
         )
     }

@@ -13,4 +13,9 @@ object Graph {
         NORMAL,
         BORROWED
     }
+
+    enum class View {
+        ADVANCED,
+        DEFAULT
+    }
 }

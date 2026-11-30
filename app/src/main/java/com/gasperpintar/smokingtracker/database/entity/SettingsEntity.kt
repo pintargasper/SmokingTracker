@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 
 @Entity(tableName = "settings")
 data class SettingsEntity(
@@ -37,5 +38,11 @@ data class SettingsEntity(
     val defaultTrigger: TriggerJson.Type,
 
     @ColumnInfo(defaultValue = "1")
-    val showIntervalLabel: Boolean
+    val showIntervalLabel: Boolean,
+
+    @ColumnInfo(defaultValue = "ADVANCED")
+    val graphStyle: Graph.View,
+
+    @ColumnInfo(defaultValue = "1")
+    val animateGraph: Boolean
 )

@@ -1,6 +1,8 @@
 package com.gasperpintar.smokingtracker
 
 import android.content.Intent
+import androidx.core.view.isVisible
+import androidx.viewpager2.widget.ViewPager2
 import com.gasperpintar.smokingtracker.databinding.ActivityOnboardingBinding
 import com.gasperpintar.smokingtracker.ui.adapter.Pager
 import com.gasperpintar.smokingtracker.ui.fragment.onboarding.OnboardingFinishFragment
@@ -24,6 +26,13 @@ class OnboardingActivity : Base<ActivityOnboardingBinding>(
             if (binding.onboardingViewPager.currentItem < 2) binding.onboardingViewPager.currentItem++
             else finishOnboarding()
         }
+
+        binding.onboardingViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            @Override
+            override fun onPageSelected(position: Int) {
+                binding.skip.isVisible = position != 2
+            }
+        })
     }
 
     private fun setupPager() = binding.apply {

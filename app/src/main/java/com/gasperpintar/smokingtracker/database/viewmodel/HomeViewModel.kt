@@ -105,7 +105,9 @@ class HomeViewModel(
         lastEntry = historyRepository.getLast()
     }
 
-    suspend fun delete(entry: HistoryEntry) {
+    suspend fun delete(
+        entry: HistoryEntry
+    ) {
         val currentLastEntry = historyRepository.getLast()
         if (entry.id == currentLastEntry?.id) achievementRepository.reset(state = false)
         historyRepository.delete(entry = entry)

@@ -3,6 +3,7 @@ package com.gasperpintar.smokingtracker.ui.fragment.onboarding
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.gasperpintar.smokingtracker.Application
+import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker.database.viewmodel.SettingsViewModel
 import com.gasperpintar.smokingtracker.databinding.FragmentOnboardingSetupBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
@@ -28,6 +29,21 @@ class OnboardingSetupFragment : Base<FragmentOnboardingSetupBinding>(
 
     private suspend fun setup() = binding.apply {
         val state = viewModel.getState()
+
+        binding.languageService.text = resources.getStringArray(R.array.language_names)
+            .getOrElse(index = resources.getStringArray(R.array.language_values)
+                .indexOf(state.settings.language)
+            ) { "system" }
+
+        binding.languageLayout.setOnClickListener {
+            DialogManager.showLanguageDialog(context = requireActivity(), selectedLanguage = state.settings.language) { language ->
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(language = language)
+                    viewModel.updateSettings(state.settings)
+                    requireActivity().recreate()
+                }
+            }
+        }
 
          dayEndLayout.setOnClickListener {
             DialogManager.showEndDayDialog(context = requireActivity(), settings = state.settings) { dayEndMinutes ->

@@ -31,7 +31,7 @@
             app:autoSizeMinTextSize="32sp"
             app:autoSizeStepGranularity="2sp"
             app:autoSizeTextType="uniform"
-            app:lineHeight="45sp"
+            app:lineHeight="50sp"
             tools:text="00:42:18" />
 
         <com.google.android.material.textview.MaterialTextView
