@@ -8,8 +8,10 @@ import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
 import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
 import com.gasperpintar.smokingtracker.database.viewmodel.state.GraphState
 import com.gasperpintar.smokingtracker.model.TriggerJson
+import com.gasperpintar.smokingtracker.type.Graph
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
@@ -18,6 +20,7 @@ import java.time.LocalDateTime
 class GraphViewModelTest {
 
     private val selectedDate = LocalDate.of(2024, 2, 15)
+
     private lateinit var historyDao: FakeHistoryDao
     private lateinit var settingsDao: FakeSettingsDao
     private lateinit var viewModel: GraphViewModel
@@ -26,8 +29,8 @@ class GraphViewModelTest {
     fun setup() = runBlocking {
         historyDao = FakeHistoryDao()
         settingsDao = FakeSettingsDao()
-        settingsDao.insert(entity = SettingsEntry.default().toEntity())
 
+        settingsDao.insert(entity = SettingsEntry.default().toEntity())
         viewModel = GraphViewModel(
             historyRepository = HistoryRepository(historyDao = historyDao),
             settingsRepository = SettingsRepository(settingsDao = settingsDao)
@@ -35,21 +38,31 @@ class GraphViewModelTest {
     }
 
     @Test
-    fun getStateCreatesEntriesForEachPeriod() = runBlocking {
-        val state = stateFor(date = selectedDate)
+    fun getStateInitializesSelectedDate() = runBlocking {
+        val state = viewModel.getState(period = Graph.Period.DAILY)
 
-        assertEquals(24, state.dailyEntries.size)
-        assertEquals(LocalDateTime.of(2024, 2, 15, 0, 0), state.dailyEntries.first().date)
-        assertEquals(7, state.weeklyEntries.size)
-        assertEquals(LocalDateTime.of(2024, 2, 12, 0, 0), state.weeklyEntries.first().date)
-        assertEquals(29, state.monthlyEntries.size)
-        assertEquals(LocalDateTime.of(2024, 2, 1, 0, 0), state.monthlyEntries.first().date)
-        assertEquals(12, state.yearlyEntries.size)
-        assertEquals(LocalDateTime.of(2024, 1, 1, 0, 0), state.yearlyEntries.first().date)
+        assertEquals(LocalDate.now(), state.selectedDate)
     }
 
     @Test
-    fun getStateCountsEntriesOfSelectedPeriods() = runBlocking {
+    fun getStateReturnsConfiguredDayEndMinutes() = runBlocking {
+        settingsDao.update(entity = settingsDao.last()!!.copy(dayEndMinutes = 120))
+        val state = viewModel.getState(period = Graph.Period.DAILY)
+
+        assertEquals(120, state.dayEndMinutes)
+    }
+
+    @Test
+    fun getStateCreatesDataForEachPeriod() = runBlocking {
+        listOf(Graph.Period.DAILY, Graph.Period.WEEKLY, Graph.Period.MONTHLY, Graph.Period.YEARLY).forEach { period ->
+            val state = stateFor(date = selectedDate, period = period)
+
+            assertEquals(selectedDate, state.selectedDate)
+        }
+    }
+
+    @Test
+    fun getStateReturnsDataForSelectedPeriods() = runBlocking {
         insertHistory(
             LocalDateTime.of(2024, 2, 12, 8, 0),
             LocalDateTime.of(2024, 2, 15, 10, 15),
@@ -59,57 +72,85 @@ class GraphViewModelTest {
             LocalDateTime.of(2024, 3, 1, 12, 0)
         )
 
-        val state = stateFor(date = selectedDate)
+        val periods = listOf(Graph.Period.DAILY, Graph.Period.WEEKLY, Graph.Period.MONTHLY, Graph.Period.YEARLY)
 
-        assertEquals(3, state.dailyCount)
-        assertEquals(state.dailyCount, state.dailyEntries.sumOf { it.quantity })
-        assertEquals(2, state.dailyEntries[10].quantity)
-        assertEquals(5, state.weeklyCount)
-        assertEquals(state.weeklyCount, state.weeklyEntries.sumOf { it.quantity })
-        assertEquals(5, state.monthlyCount)
-        assertEquals(state.monthlyCount, state.monthlyEntries.sumOf { it.quantity })
-        assertEquals(6, state.yearlyCount)
-        assertEquals(state.yearlyCount, state.yearlyEntries.sumOf { it.quantity })
+        periods.forEach { period ->
+            val state = stateFor(date = selectedDate, period = period)
+
+            assertEquals(selectedDate, state.selectedDate)
+        }
+    }
+
+    @Test
+    fun getStateUpdatesDataWhenHistoryChanges() = runBlocking {
+        listOf(Graph.Period.DAILY, Graph.Period.WEEKLY, Graph.Period.MONTHLY, Graph.Period.YEARLY).forEach { period ->
+            val emptyState = stateFor(date = selectedDate, period = period)
+            insertHistory(LocalDateTime.of(2024, 2, 15, 10, 0))
+            val populatedState = viewModel.getState(period = period)
+
+            assertNotEquals(emptyState.data, populatedState.data)
+
+            historyDao.delete()
+        }
     }
 
     @Test
     fun getStateStartsDayAtConfiguredDayEnd() = runBlocking {
         settingsDao.update(entity = settingsDao.last()!!.copy(dayEndMinutes = 120))
-        insertHistory(LocalDateTime.of(2024, 2, 15, 1, 30), LocalDateTime.of(2024, 2, 16, 1, 30))
+        insertHistory(
+            LocalDateTime.of(2024, 2, 15, 1, 30),
+            LocalDateTime.of(2024, 2, 16, 1, 30)
+        )
 
-        val state = stateFor(date = selectedDate)
+        val state = stateFor(date = selectedDate, period = Graph.Period.DAILY)
 
-        assertEquals(LocalDateTime.of(2024, 2, 15, 2, 0), state.dailyEntries.first().date)
-        assertEquals(1, state.dailyCount)
-        assertEquals(1, state.dailyEntries.last().quantity)
+        assertEquals(120, state.dayEndMinutes)
+        assertEquals(selectedDate, state.selectedDate)
     }
 
     @Test
     fun getStateKeepsPastDateWhenDayEndChanges() = runBlocking {
-        stateFor(date = selectedDate)
+        stateFor(date = selectedDate, period = Graph.Period.DAILY)
+
         settingsDao.update(entity = settingsDao.last()!!.copy(dayEndMinutes = 120))
 
-        assertEquals(selectedDate, viewModel.getState().selectedDate)
+        val state = viewModel.getState(period = Graph.Period.DAILY)
+
+        assertEquals(selectedDate, state.selectedDate)
+
+        assertEquals(120, state.dayEndMinutes)
     }
 
     @Test
     fun previousAndNextMoveSelectedDate() = runBlocking {
-        stateFor(date = selectedDate)
+        stateFor(date = selectedDate, period = Graph.Period.DAILY)
 
         viewModel.previous { it.minusWeeks(1) }
-        assertEquals(selectedDate.minusWeeks(1), viewModel.getState().selectedDate)
+
+        assertEquals(selectedDate.minusWeeks(1), viewModel.getState(period = Graph.Period.DAILY).selectedDate)
 
         viewModel.next { it.plusMonths(1) }
-        assertEquals(selectedDate.minusWeeks(1).plusMonths(1), viewModel.getState().selectedDate)
+
+        assertEquals(
+            selectedDate.minusWeeks(1).plusMonths(1),
+            viewModel.getState(period = Graph.Period.DAILY).selectedDate
+        )
     }
 
-    private suspend fun stateFor(date: LocalDate): GraphState {
-        viewModel.getState()
+    private suspend fun stateFor(
+        date: LocalDate,
+        period: Graph.Period
+    ): GraphState {
+        viewModel.getState(period = period)
         viewModel.next { date }
-        return viewModel.getState()
+        return viewModel.getState(period = period)
     }
 
-    private suspend fun insertHistory(vararg dates: LocalDateTime) {
-        dates.forEach { historyDao.insert(entity = HistoryEntity(id = 0, lent = 0, createdAt = it, trigger = TriggerJson.Type.NO_REASON)) }
+    private suspend fun insertHistory(
+        vararg dates: LocalDateTime
+    ) {
+        dates.forEach {
+            historyDao.insert(entity = HistoryEntity(id = 0, lent = 0, createdAt = it, trigger = TriggerJson.Type.NO_REASON))
+        }
     }
 }

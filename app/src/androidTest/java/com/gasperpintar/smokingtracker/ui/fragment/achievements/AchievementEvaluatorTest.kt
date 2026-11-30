@@ -110,7 +110,7 @@ class AchievementEvaluatorTest {
         insertAchievement(value = 20, unit = AchievementJson.Unit.CIGARETTES, category = AchievementJson.Category.CIGARETTES_AVOIDED)
         listOf(lastSmokeTime.minusDays(2), lastSmokeTime.minusDays(1)).forEach { day ->
             repeat(times = 10) {
-                historyRepository.insert(entry = HistoryEntry(id = 0, isLent = false, createdAt = day.plusMinutes(it.toLong()), timerLabel = "", trigger = TriggerJson.Type.NO_REASON))
+                historyRepository.insert(entries = listOf(HistoryEntry(id = 0, isLent = false, createdAt = day.plusMinutes(it.toLong()), timerLabel = "", trigger = TriggerJson.Type.NO_REASON)))
             }
         }
 

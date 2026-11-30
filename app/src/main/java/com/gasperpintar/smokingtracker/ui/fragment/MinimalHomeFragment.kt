@@ -1,6 +1,7 @@
 package com.gasperpintar.smokingtracker.ui.fragment
 
 import android.content.res.ColorStateList
+import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.gasperpintar.smokingtracker.Application
@@ -99,9 +100,13 @@ class MinimalHomeFragment : Base<FragmentMinimalHomeBinding>(
             Duration.between(it, LocalDateTime.now())
         }
 
+        val hasEntries = duration != null
+        timerLabel.visibility = if (hasEntries) View.VISIBLE else View.GONE
+        timerEmptyMessage.visibility = if (hasEntries) View.GONE else View.VISIBLE
+
         timerLabel.text = duration?.let {
             TimeHelper.formatDuration(resources = resources, duration = it)
-        } ?: getString(R.string.home_no_smoked_entries)
+        }
 
         val showWarning = duration?.let {
             ElapsedTimeWarning.shouldHighlight(duration = it, state.elapsedTimeWarningMinutes)

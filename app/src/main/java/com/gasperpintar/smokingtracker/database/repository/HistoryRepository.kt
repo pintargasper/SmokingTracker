@@ -19,10 +19,7 @@ class HistoryRepository(
         date: LocalDate
     ): Basic.Today {
         val (counts, entries) = historyDao.getToday(date)
-        return Basic.Today(
-            counts = counts,
-            history = entries.map(transform = HistoryEntry::fromEntity)
-        )
+        return Basic.Today(counts = counts, history = entries.map(transform = HistoryEntry::fromEntity))
     }
 
     suspend fun getPeriod(
