@@ -9,6 +9,7 @@ import com.gasperpintar.smokingtracker.database.model.SettingsEntry
 import com.gasperpintar.smokingtracker.model.AchievementJson
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
 import com.gasperpintar.smokingtracker.utils.manager.Extensions.create
 import com.gasperpintar.smokingtracker.utils.manager.Extensions.getHeaderColumnMap
@@ -92,7 +93,9 @@ class MappersTest {
             colorScheme = Appearance.ColorScheme.SYSTEM,
             startPage = Appearance.StartPage.HOME,
             defaultTrigger = TriggerJson.Type.NO_REASON,
-            showIntervalLabel = true
+            showIntervalLabel = true,
+            graphStyle = Graph.View.ADVANCED,
+            animateGraph = true
         )
 
         val actual = roundTrip(headers = Mappers.SETTINGS_HEADERS, data = listOf(entity), mapper = { it.toExcelRow() }) { row, column, _ ->
@@ -184,7 +187,9 @@ class MappersTest {
             colorScheme = Appearance.ColorScheme.SYSTEM,
             startPage = Appearance.StartPage.HOME,
             defaultTrigger = TriggerJson.Type.NO_REASON,
-            showIntervalLabel = true
+            showIntervalLabel = true,
+            graphStyle = Graph.View.ADVANCED,
+            animateGraph = true
         )
 
         assertEquals(expected, Mappers.parseSettings(row, column))

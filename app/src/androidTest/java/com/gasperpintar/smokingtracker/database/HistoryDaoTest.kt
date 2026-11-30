@@ -8,6 +8,7 @@ import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
 import com.gasperpintar.smokingtracker.database.entity.SettingsEntity
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -733,7 +734,9 @@ class HistoryDaoTest {
                 colorScheme = Appearance.ColorScheme.SYSTEM,
                 startPage = Appearance.StartPage.HOME,
                 defaultTrigger = TriggerJson.Type.NO_REASON,
-                showIntervalLabel = true
+                showIntervalLabel = true,
+                graphStyle = Graph.View.ADVANCED,
+                animateGraph = true
             )
         )
     }
