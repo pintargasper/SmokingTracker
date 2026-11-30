@@ -175,7 +175,7 @@ Also available on
 ## 📝 Dependencies & Versions
 
 **Gradle Plugin**
-- Android Gradle Plugin: 9.4.1
+- Android Gradle Plugin: 9.5.3
 
 **Libraries**
 > All libraries are configured in [`libs.versions.toml`](gradle/libs.versions.toml)
