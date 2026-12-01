@@ -15,7 +15,7 @@ object Graph {
     }
 
     enum class View {
-        ADVANCED,
-        DEFAULT
+        DEFAULT,
+        ADVANCED
     }
 }

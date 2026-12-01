@@ -49,7 +49,10 @@ class Worker(
         return Result.success()
     }
 
-    private fun checkAndSendProgressNotification(duration: Duration, frequency: Int?) {
+    private fun checkAndSendProgressNotification(
+        duration: Duration,
+        frequency: Int?
+    ) {
         val frequency = ProgressFrequency.fromValue(frequency)
         val intervalMillis = when (frequency) {
             ProgressFrequency.HOURLY -> Duration.ofHours(1).toMillis()

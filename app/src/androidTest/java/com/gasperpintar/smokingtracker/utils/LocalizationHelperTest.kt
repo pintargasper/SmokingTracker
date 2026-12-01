@@ -81,14 +81,9 @@ class LocalizationHelperTest {
             it == languageEnglish
         }
 
-        assertEquals(
-            "English language must exist in language values",
-            languageEnglish,
-            english
-        )
+        assertEquals("English language must exist in language values", languageEnglish, english)
 
         settingsRepository.insert(settings = SettingsEntry.default(language = languageEnglish))
-
         val localizedContext = LocalizationHelper.getLocalizedContext(context, settingsRepository)
 
         assertEquals(languageEnglish, localizedContext.resources.configuration.locales[0].language)

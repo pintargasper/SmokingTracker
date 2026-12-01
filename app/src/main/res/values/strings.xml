@@ -388,6 +388,10 @@
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
+    <plurals name="time_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
     <plurals name="cigarettes_count">
         <item quantity="one">%d cigarette</item>
         <item quantity="other">%d cigarettes</item>

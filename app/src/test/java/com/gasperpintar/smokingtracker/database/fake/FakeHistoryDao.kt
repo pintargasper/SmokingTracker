@@ -2,7 +2,7 @@ package com.gasperpintar.smokingtracker.database.fake
 
 import com.gasperpintar.smokingtracker.database.dao.HistoryDao
 import com.gasperpintar.smokingtracker.database.entity.CostEntity
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.model.data.Basic
 import com.gasperpintar.smokingtracker.database.model.data.Graph
 import com.gasperpintar.smokingtracker.model.TriggerJson
@@ -20,7 +20,7 @@ class FakeHistoryDao(
     private val settingsDao: FakeSettingsDao? = null,
     private val costsDao: FakeCostsDao? = null,
     private val nowProvider: () -> LocalDateTime = { LocalDateTime.now() }
-) : FakeDao<HistoryEntity>(
+) : FakeDao<History.Entity>(
     idOf = { it.id },
     withId = { entity, id -> entity.copy(id = id) }
 ), HistoryDao {
@@ -37,7 +37,9 @@ class FakeHistoryDao(
     private var averagePerDayWasSet = false
 
     @Override
-    override suspend fun insert(entity: HistoryEntity) {
+    override suspend fun insert(
+        entity: History.Entity
+    ) {
         insertHook()
         insertFailure?.let { throw it }
         super.insert(entity)
@@ -60,17 +62,21 @@ class FakeHistoryDao(
     }
 
     @Override
-    override suspend fun last(): HistoryEntity? {
+    override suspend fun last(): History.Entity? {
         return smokedItems().maxByOrNull { it.createdAt }
     }
 
     @Override
-    override suspend fun getToday(date: LocalDate): Pair<Basic.Counts, List<HistoryEntity>> {
+    override suspend fun getToday(
+        date: LocalDate
+    ): Pair<Basic.Counts, List<History.Entry>> {
         return period(date) to day(date)
     }
 
     @Override
-    override suspend fun period(date: LocalDate): Basic.Counts {
+    override suspend fun period(
+        date: LocalDate
+    ): Basic.Counts {
         val offset = dayEndMinutes()
         return Basic.Counts(
             daily = countBetween(range(date, "DAILY", offset)),
@@ -80,13 +86,23 @@ class FakeHistoryDao(
     }
 
     @Override
-    override suspend fun day(date: LocalDate): List<HistoryEntity> {
+    override suspend fun day(
+        date: LocalDate
+    ): List<History.Entry> {
         val (start, end) = range(date = date, period = "DAILY", offset = dayEndMinutes())
-        return items.filter { it.createdAt in start..<end }.sortedByDescending { it.createdAt }
+        val entries = items.filter { it.createdAt in start..<end }.sortedByDescending { it.createdAt }
+        return entries.mapIndexed { index, entry ->
+            val previousEntry = entries.getOrNull(index + 1)
+            History.Entry(entry = entry, interval = previousEntry?.let {
+                Duration.between(it.createdAt, entry.createdAt).seconds
+            })
+        }
     }
 
     @Override
-    override suspend fun today(date: LocalDate): Int {
+    override suspend fun today(
+        date: LocalDate
+    ): Int {
         val (start, end) = range(date = date, period = "DAILY", offset = dayEndMinutes())
         return smokedItems().count { it.createdAt in start..<end }
     }
@@ -106,10 +122,10 @@ class FakeHistoryDao(
             entries.sumOf { findCost(date = it.createdAt, costs)?.price ?: 0.0 }
         }
 
-        val maxDay = daily.entries.maxWithOrNull(comparator = compareBy<Map.Entry<LocalDate, List<HistoryEntity>>> { it.value.size }.thenBy { it.key })
+        val maxDay = daily.entries.maxWithOrNull(comparator = compareBy<Map.Entry<LocalDate, List<History.Entity>>> { it.value.size }.thenBy { it.key })
 
         val minDay = daily.entries.filter { it.key < currentDay }
-            .minWithOrNull(comparator = compareBy<Map.Entry<LocalDate, List<HistoryEntity>>> { it.value.size }.thenBy { it.key })
+            .minWithOrNull(comparator = compareBy<Map.Entry<LocalDate, List<History.Entity>>> { it.value.size }.thenBy { it.key })
 
         val expensiveDay = if (costs.isEmpty()) null else {
             spent.entries.maxWithOrNull(comparator = compareBy<Map.Entry<LocalDate, Double>> { it.value }.thenBy { it.key })
@@ -158,22 +174,34 @@ class FakeHistoryDao(
     }
 
     @Override
-    override suspend fun graphDay(date: LocalDate, lent: Boolean): List<Graph.Bucket> {
+    override suspend fun graphDay(
+        date: LocalDate,
+        lent: Boolean
+    ): List<Graph.Bucket> {
         return graph(date = date, lent = lent, period = "DAILY")
     }
 
     @Override
-    override suspend fun graphWeek(date: LocalDate, lent: Boolean): List<Graph.Bucket> {
+    override suspend fun graphWeek(
+        date: LocalDate,
+        lent: Boolean
+    ): List<Graph.Bucket> {
         return graph(date = date, lent = lent, period = "WEEKLY")
     }
 
     @Override
-    override suspend fun graphMonth(date: LocalDate, lent: Boolean): List<Graph.Bucket> {
+    override suspend fun graphMonth(
+        date: LocalDate,
+        lent: Boolean
+    ): List<Graph.Bucket> {
         return graph(date = date, lent = lent, period = "MONTHLY")
     }
 
     @Override
-    override suspend fun graphYear(date: LocalDate, lent: Boolean): List<Graph.Bucket> {
+    override suspend fun graphYear(
+        date: LocalDate,
+        lent: Boolean
+    ): List<Graph.Bucket> {
         return graph(date = date, lent = lent, period = "YEARLY")
     }
 
@@ -320,7 +348,7 @@ class FakeHistoryDao(
         return items.count { it.createdAt in range.first..<range.second }
     }
 
-    private fun smokedItems(): List<HistoryEntity> {
+    private fun smokedItems(): List<History.Entity> {
         return items.filter { it.lent == 0 }
     }
 
@@ -338,7 +366,7 @@ class FakeHistoryDao(
     }
 
     private fun findLongestPause(
-        smoked: List<HistoryEntity>,
+        smoked: List<History.Entity>,
         now: LocalDateTime
     ): Pair<LocalDateTime, LocalDateTime>? {
         val sorted = smoked.sortedBy { it.createdAt }
@@ -348,7 +376,9 @@ class FakeHistoryDao(
         } + (sorted.last().createdAt to now)).maxByOrNull { Duration.between(it.first, it.second) }
     }
 
-    private fun roundOneDecimal(value: Double): String {
+    private fun roundOneDecimal(
+        value: Double
+    ): String {
         return BigDecimal.valueOf(value).setScale(1, RoundingMode.HALF_UP).toPlainString()
     }
 

@@ -6,7 +6,9 @@ enum class ProgressFrequency(val value: Int) {
     WEEKLY(value = 2);
 
     companion object {
-        fun fromValue(value: Int?): ProgressFrequency {
+        fun fromValue(
+            value: Int?
+        ): ProgressFrequency {
             return entries.find { entry: ProgressFrequency ->
                 entry.value == value
             } ?: HOURLY

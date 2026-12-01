@@ -21,6 +21,7 @@ import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker.database.Provider
 import com.gasperpintar.smokingtracker.database.TestProvider
 import com.gasperpintar.smokingtracker.database.dao.HistoryDao
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
 import com.gasperpintar.smokingtracker.database.model.SettingsEntry
 import com.gasperpintar.smokingtracker.type.Preferences
@@ -271,9 +272,9 @@ class MinimalHomeFragmentTest {
     private fun awaitEntries(
         expectedCount: Int,
         timeoutMillis: Long = 5_000
-    ): List<com.gasperpintar.smokingtracker.database.entity.HistoryEntity> {
+    ): List<History.Entry> {
         val deadline = System.currentTimeMillis() + timeoutMillis
-        var entries: List<com.gasperpintar.smokingtracker.database.entity.HistoryEntity>
+        var entries: List<History.Entry>
 
         do {
             entries = runBlocking {

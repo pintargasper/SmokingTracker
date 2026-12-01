@@ -3,13 +3,13 @@ package com.gasperpintar.smokingtracker.database.dao
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.model.data.Basic
 import com.gasperpintar.smokingtracker.database.model.data.Graph
 import java.time.LocalDate
 
 @Dao
-interface HistoryDao: Base<HistoryEntity> {
+interface HistoryDao: Base<History.Entity> {
 
     @Query(value = """
         SELECT * 
@@ -18,12 +18,12 @@ interface HistoryDao: Base<HistoryEntity> {
         ORDER BY createdAt DESC 
         LIMIT 1
     """)
-    suspend fun last(): HistoryEntity?
+    suspend fun last(): History.Entity?
 
     @Transaction
     suspend fun getToday(
         date: LocalDate
-    ): Pair<Basic.Counts, List<HistoryEntity>> {
+    ): Pair<Basic.Counts, List<History.Entry>> {
         return period(date) to day(date)
     }
 
@@ -62,18 +62,24 @@ interface HistoryDao: Base<HistoryEntity> {
         ),
         bounds AS (
             SELECT
+                dayEndMinutes,
                 datetime(date(:date), '+' || dayEndMinutes || ' minutes') AS dayStart,
                 datetime(date(:date, '+1 day'), '+' || dayEndMinutes || ' minutes') AS dayEnd
             FROM config
         )
-        SELECT h.*
+        SELECT
+            h.*,
+            (strftime('%s', h.createdAt) - strftime('%s', (
+                SELECT MAX(p.createdAt)
+                FROM history AS p
+                WHERE p.createdAt >= datetime(date(h.createdAt, '-' || b.dayEndMinutes || ' minutes'), '+' || b.dayEndMinutes || ' minutes') AND p.createdAt < h.createdAt
+            ))) AS interval
         FROM history AS h
         CROSS JOIN bounds AS b
-        WHERE h.createdAt >= b.dayStart
-          AND h.createdAt < b.dayEnd
+        WHERE h.createdAt >= b.dayStart AND h.createdAt < b.dayEnd
         ORDER BY h.createdAt DESC
     """)
-    suspend fun day(date: LocalDate): List<HistoryEntity>
+    suspend fun day(date: LocalDate): List<History.Entry>
 
     @Query(value = """
         SELECT COUNT(*)

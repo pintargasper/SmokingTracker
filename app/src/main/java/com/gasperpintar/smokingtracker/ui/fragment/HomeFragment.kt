@@ -41,7 +41,7 @@ class HomeFragment : Base<FragmentHomeBinding>(
                 DialogManager.showInsertDialog(context = requireActivity(), defaultTrigger = state.defaultTrigger) { isLent, trigger ->
                     viewLifecycleOwner.lifecycleScope.launch {
                         viewModel.insert(isLent = isLent, trigger = trigger)
-                        load()
+                        load(scrollToTop = true)
                     }
                 }
             }
@@ -63,7 +63,7 @@ class HomeFragment : Base<FragmentHomeBinding>(
 
         cardDatePicker.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
-                val date = viewModel.getState().selectedDate
+                val date = state.selectedDate
                 DialogManager.showDatePickerDialog(context = requireActivity(), initialDate = TimeHelper.fromLocalDate(date)) { date ->
                     viewLifecycleOwner.lifecycleScope.launch {
                         viewModel.selectDate(TimeHelper.toLocalDate(calendar = date))
@@ -104,7 +104,6 @@ class HomeFragment : Base<FragmentHomeBinding>(
     private fun setupAdapter() = binding.apply {
         adapter = ContainerManager.createHistoryAdapter(
             context = requireActivity(),
-            entries = { state.today.history },
             showIntervalLabels = { state.showIntervalLabel },
             onEdit = { entry ->
                 DialogManager.showEditDialog(context = requireActivity(), entry = entry) { newDateTime, isLent, trigger ->
@@ -128,7 +127,8 @@ class HomeFragment : Base<FragmentHomeBinding>(
     }
 
     private suspend fun load(
-        updateWidgets: Boolean = true
+        updateWidgets: Boolean = true,
+        scrollToTop: Boolean = false
     ) = binding.apply {
 
         state = viewModel.getState()
@@ -148,6 +148,7 @@ class HomeFragment : Base<FragmentHomeBinding>(
 
         adapter.submitList(history) {
             adapter.notifyItemRangeChanged(0, adapter.itemCount)
+            if (scrollToTop && history.isNotEmpty()) recyclerviewHistory.scrollToPosition(0)
         }
         if (updateWidgets) WidgetHelper.updateAllWidgets(context = requireContext())
     }

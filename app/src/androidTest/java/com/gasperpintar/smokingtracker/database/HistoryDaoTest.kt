@@ -4,7 +4,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.gasperpintar.smokingtracker.database.dao.HistoryDao
 import com.gasperpintar.smokingtracker.database.entity.CostEntity
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.entity.SettingsEntity
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
@@ -148,7 +148,7 @@ class HistoryDaoTest {
             date.atTime(20, 0),
             date.atTime(12, 0),
             date.atTime(8, 0)
-        ), result.map { it.createdAt })
+        ), result.map { it.entry.createdAt })
     }
 
     @Test
@@ -157,6 +157,43 @@ class HistoryDaoTest {
         insert(createdAt = date.atTime(11, 0), lent = true)
 
         assertEquals(2, historyDao.day(date).size)
+    }
+
+    @Test
+    fun getDayCalculatesIntervalsInSeconds() = runBlocking {
+        insert(createdAt = date.atTime(8, 0))
+        insert(createdAt = date.atTime(12, 0))
+        insert(createdAt = date.atTime(12, 30))
+        insert(createdAt = date.atTime(20, 0))
+
+        val result = historyDao.day(date)
+
+        assertEquals(
+            listOf(date.atTime(20, 0), date.atTime(12, 30), date.atTime(12, 0), date.atTime(8, 0)),
+            result.map { it.entry.createdAt }
+        )
+        assertEquals(listOf(27_000L, 1_800L, 14_400L, null), result.map { it.interval })
+    }
+
+    @Test
+    fun getDayReturnsNullIntervalForFirstEntry() = runBlocking {
+        insert(createdAt = date.atTime(10, 0))
+
+        val result = historyDao.day(date)
+
+        assertEquals(1, result.size)
+        assertNull(result.first().interval)
+    }
+
+    @Test
+    fun getDayCalculatesIntervalsUsingLentEntries() = runBlocking {
+        insert(createdAt = date.atTime(10, 0))
+        insert(createdAt = date.atTime(11, 0), lent = true)
+        insert(createdAt = date.atTime(12, 0))
+
+        val result = historyDao.day(date)
+
+        assertEquals(listOf(3_600L, 3_600L, null), result.map { it.interval })
     }
 
     @Test
@@ -170,11 +207,8 @@ class HistoryDaoTest {
         val result = historyDao.day(date)
 
         assertEquals(3, result.size)
-        assertEquals(listOf(
-            date.plusDays(1).atTime(3, 59),
-            date.atTime(23, 59),
-            date.atTime(4, 0)
-        ), result.map { it.createdAt })
+        assertEquals(listOf(date.plusDays(1).atTime(3, 59), date.atTime(23, 59), date.atTime(4, 0)), result.map { it.entry.createdAt })
+        assertEquals(listOf(14_400L, 71_940L, null), result.map { it.interval })
     }
 
     @Test
@@ -340,7 +374,7 @@ class HistoryDaoTest {
 
         assertEquals(3.0, result.totalSpent, 0.0001)
         assertEquals(1.0, result.todaySpent, 0.0001)
-        assertEquals(2.0, result.monthSpent, 0.0001)
+        assertEquals(if (today.dayOfMonth == 1) 1.0 else 2.0, result.monthSpent, 0.0001)
     }
 
     @Test
@@ -681,13 +715,12 @@ class HistoryDaoTest {
         insert(createdAt = date.atTime(11, 0))
 
         historyDao.deleteAll()
-
         insert(createdAt = date.atTime(12, 0))
 
         val result = historyDao.day(date)
 
         assertEquals(1, result.size)
-        assertEquals(1L, result.first().id)
+        assertEquals(1L, result.first().entry.id)
     }
 
     @Test
@@ -700,7 +733,7 @@ class HistoryDaoTest {
 
         insert(createdAt = date.atTime(12, 0))
 
-        assertEquals(1L, historyDao.day(date).first().id)
+        assertEquals(1L, historyDao.day(date).first().entry.id)
     }
 
     private suspend fun insert(
@@ -709,12 +742,7 @@ class HistoryDaoTest {
         trigger: TriggerJson.Type = TriggerJson.Type.NO_REASON
     ) {
         historyDao.insert(
-            entity = HistoryEntity(
-                id = 0,
-                lent = if (lent) 1 else 0,
-                createdAt = createdAt,
-                trigger = trigger
-            )
+            entity = History.Entity(id = 0, lent = if (lent) 1 else 0, createdAt = createdAt, trigger = trigger)
         )
     }
 

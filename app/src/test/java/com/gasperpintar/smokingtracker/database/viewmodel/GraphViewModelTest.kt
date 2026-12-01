@@ -1,6 +1,6 @@
 package com.gasperpintar.smokingtracker.database.viewmodel
 
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.fake.FakeHistoryDao
 import com.gasperpintar.smokingtracker.database.fake.FakeSettingsDao
 import com.gasperpintar.smokingtracker.database.model.SettingsEntry
@@ -150,7 +150,7 @@ class GraphViewModelTest {
         vararg dates: LocalDateTime
     ) {
         dates.forEach {
-            historyDao.insert(entity = HistoryEntity(id = 0, lent = 0, createdAt = it, trigger = TriggerJson.Type.NO_REASON))
+            historyDao.insert(entity = History.Entity(id = 0, lent = 0, createdAt = it, trigger = TriggerJson.Type.NO_REASON))
         }
     }
 }

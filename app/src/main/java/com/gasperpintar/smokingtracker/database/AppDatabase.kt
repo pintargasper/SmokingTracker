@@ -13,7 +13,7 @@ import com.gasperpintar.smokingtracker.database.dao.SettingsDao
 import com.gasperpintar.smokingtracker.database.dao.TriggerDao
 import com.gasperpintar.smokingtracker.database.entity.AchievementEntity
 import com.gasperpintar.smokingtracker.database.entity.CostEntity
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.entity.NoteEntity
 import com.gasperpintar.smokingtracker.database.entity.NotificationsEntity
 import com.gasperpintar.smokingtracker.database.entity.SettingsEntity
@@ -24,7 +24,7 @@ import com.gasperpintar.smokingtracker.database.specifications.DeleteColumn
 @Database(
     entities = [
         AchievementEntity::class,
-        HistoryEntity::class,
+        History.Entity::class,
         SettingsEntity::class,
         NotificationsEntity::class,
         CostEntity::class,

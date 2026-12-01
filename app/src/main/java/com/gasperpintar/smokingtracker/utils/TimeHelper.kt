@@ -165,6 +165,31 @@ object TimeHelper {
         ).joinToString(separator = " ")
     }
 
+    fun formatInterval(
+        resources: Resources,
+        interval: Long
+    ): String {
+        val duration = Duration.ofSeconds(interval.coerceAtLeast(minimumValue = 0))
+        return when {
+            duration.toDays() >= 1 -> {
+                val days = duration.toDays().toInt()
+                resources.getQuantityString(R.plurals.time_days, days, days)
+            }
+            duration.toHours() >= 1 -> {
+                val hours = duration.toHours().toInt()
+                resources.getQuantityString(R.plurals.time_hours, hours, hours)
+            }
+            duration.toMinutes() >= 1 -> {
+                val minutes = duration.toMinutes().toInt()
+                resources.getQuantityString(R.plurals.time_minutes, minutes, minutes)
+            }
+            else -> {
+                val seconds = duration.seconds.toInt()
+                resources.getQuantityString(R.plurals.time_seconds, seconds, seconds)
+            }
+        }
+    }
+
     fun fromLocalDate(
         localDate: LocalDate
     ) : Calendar {

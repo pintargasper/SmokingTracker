@@ -1,6 +1,6 @@
 package com.gasperpintar.smokingtracker.database.viewmodel
 
-import com.gasperpintar.smokingtracker.database.entity.HistoryEntity
+import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.fake.FakeAchievementDao
 import com.gasperpintar.smokingtracker.database.fake.FakeHistoryDao
 import com.gasperpintar.smokingtracker.database.fake.FakeSettingsDao
@@ -108,9 +108,9 @@ class HomeViewModelTest {
     fun getStateReturnsEntriesOfSelectedDay() = runBlocking {
         val today = TimeHelper.dayDate(dayEndMinutes = 0)
         listOf(
-            HistoryEntity(id = 0, lent = 0, createdAt = today.atTime(12, 0), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 1, createdAt = today.atTime(13, 0), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 0, createdAt = today.minusDays(1).atTime(12, 0), trigger = TriggerJson.Type.NO_REASON)
+            History.Entity(id = 0, lent = 0, createdAt = today.atTime(12, 0), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 1, createdAt = today.atTime(13, 0), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 0, createdAt = today.minusDays(1).atTime(12, 0), trigger = TriggerJson.Type.NO_REASON)
         ).forEach {
             historyDao.insert(entity = it)
         }
@@ -135,11 +135,11 @@ class HomeViewModelTest {
         settingsDao.update(entity = settingsDao.last()!!.copy(dayEndMinutes = dayEndMinutes, elapsedTimeWarningMinutes = 90))
 
         listOf(
-            HistoryEntity(id = 0, lent = 0, createdAt = dayStart.minusDays(1), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 0, createdAt = dayStart.plusMinutes(1), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 1, createdAt = dayStart.plusMinutes(2), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 0, createdAt = now.minusMinutes(30), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 1, createdAt = now.minusMinutes(15), trigger = TriggerJson.Type.NO_REASON)
+            History.Entity(id = 0, lent = 0, createdAt = dayStart.minusDays(1), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 0, createdAt = dayStart.plusMinutes(1), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 1, createdAt = dayStart.plusMinutes(2), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 0, createdAt = now.minusMinutes(30), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 1, createdAt = now.minusMinutes(15), trigger = TriggerJson.Type.NO_REASON)
         ).forEach { historyDao.insert(entity = it) }
 
         val state = viewModel.getMinimalState()
@@ -155,17 +155,17 @@ class HomeViewModelTest {
         assertNull(viewModel.getMinimalState().lastEntry)
         assertEquals(0, viewModel.getMinimalState().smokedToday)
 
-        historyDao.insert(entity = HistoryEntity(id = 0, lent = 1, createdAt = now.minusHours(1), trigger = TriggerJson.Type.NO_REASON))
+        historyDao.insert(entity = History.Entity(id = 0, lent = 1, createdAt = now.minusHours(1), trigger = TriggerJson.Type.NO_REASON))
 
         assertNull(viewModel.getMinimalState().lastEntry)
         assertEquals(0, viewModel.getMinimalState().smokedToday)
     }
 
-    private suspend fun insertHistory(): Triple<HistoryEntity, HistoryEntity, HistoryEntity> {
+    private suspend fun insertHistory(): Triple<History.Entity, History.Entity, History.Entity> {
         listOf(
-            HistoryEntity(id = 0, lent = 0, createdAt = now.minusHours(3), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 1, createdAt = now.minusHours(2), trigger = TriggerJson.Type.NO_REASON),
-            HistoryEntity(id = 0, lent = 0, createdAt = now.minusHours(1), trigger = TriggerJson.Type.NO_REASON)
+            History.Entity(id = 0, lent = 0, createdAt = now.minusHours(3), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 1, createdAt = now.minusHours(2), trigger = TriggerJson.Type.NO_REASON),
+            History.Entity(id = 0, lent = 0, createdAt = now.minusHours(1), trigger = TriggerJson.Type.NO_REASON)
         ).forEach {
             historyDao.insert(entity = it)
         }
