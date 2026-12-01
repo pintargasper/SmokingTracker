@@ -1,7 +1,8 @@
 package com.gasperpintar.smokingtracker.database.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.gasperpintar.smokingtracker.database.model.GraphEntry
+import com.gasperpintar.smokingtracker.database.model.data.Graph
+import com.gasperpintar.smokingtracker.database.model.HistoryEntry
 import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
 import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
 import com.gasperpintar.smokingtracker.database.viewmodel.state.ForecastState
@@ -21,9 +22,9 @@ class ForecastViewModel(
     suspend fun getState(): ForecastState {
         val current = LocalDateTime.now()
         val dayEndMinutes = settingsRepository.get()!!.dayEndMinutes
-        val history = historyRepository.getEntries(date = current)
+        val history = emptyList<HistoryEntry>()
 
-        if (history.isEmpty()) return ForecastState()
+        //if (history.isEmpty()) return ForecastState()
         val oldestRecord = history.minByOrNull { it.createdAt } ?: return ForecastState()
         val interval = determineGraphInterval(oldestRecord = oldestRecord.createdAt, current = current)
         val anchor = TimeHelper.dayDate(dateTime = current, dayEndMinutes = dayEndMinutes)
@@ -46,18 +47,18 @@ class ForecastViewModel(
             val stepsBack = (mainCount - 1 - index).toLong()
             val date = getDateForInterval(current = current, interval = interval, stepsBack = stepsBack, dayEndMinutes = dayEndMinutes, anchor = anchor)
             val count = historyGrouped[date]?.size ?: 0
-            GraphEntry(date = date, quantity = count)
+            Graph.Entry(date = date, quantity = count)
         }
         val forecast = calculateForecast(data = main, interval = interval, dayEndMinutes = dayEndMinutes, anchor = anchor)
         return ForecastState(data = main, forecast = forecast, interval = interval)
     }
 
     private fun calculateForecast(
-        data: List<GraphEntry>,
+        data: List<Graph.Entry>,
         interval: GraphInterval,
         dayEndMinutes: Int,
         anchor: LocalDate
-    ): List<GraphEntry> {
+    ): List<Graph.Entry> {
         if (data.isEmpty()) return emptyList()
 
         val forecastData = if (interval == GraphInterval.MONTHLY) data.dropLast(n = 1) else data
@@ -88,7 +89,7 @@ class ForecastViewModel(
                 else -> lastDate
             }
             val forecastDate = normalizeDate(date = rawForecastDate, interval = interval, dayEndMinutes = dayEndMinutes, anchor = anchor)
-            GraphEntry(quantity = forecastY, date = forecastDate)
+            Graph.Entry(quantity = forecastY, date = forecastDate)
         }
     }
 

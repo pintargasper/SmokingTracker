@@ -2,6 +2,7 @@ package com.gasperpintar.smokingtracker.database
 
 import androidx.room.ProvidedTypeConverter
 import androidx.room.TypeConverter
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -9,6 +10,13 @@ import java.time.format.DateTimeFormatter
 class Converters {
 
     private val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+
+    @TypeConverter
+    fun fromLocalDate(
+        date: LocalDate
+    ): String {
+        return date.toString()
+    }
 
     @TypeConverter
     fun fromLocalDateTime(

@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import com.gasperpintar.smokingtracker.MainActivity
 import com.gasperpintar.smokingtracker.R
+import com.gasperpintar.smokingtracker.database.model.HistoryEntry
 import com.gasperpintar.smokingtracker.database.repository.AchievementRepository
 import com.gasperpintar.smokingtracker.database.repository.CostsRepository
 import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
@@ -31,14 +32,13 @@ object Manager {
         context: Context,
         fileUri: Uri,
         achievementRepository: AchievementRepository,
-        historyRepository: HistoryRepository,
         settingsRepository: SettingsRepository,
         notificationsRepository: NotificationsRepository,
         costsRepository: CostsRepository,
         notesRepository: NotesRepository,
         onProgress: (Int) -> Unit
     ): Uri = withContext(Dispatchers.IO) {
-        val history = historyRepository.getAll()
+        val history = emptyList<HistoryEntry>()
         val achievements = achievementRepository.getAll()
         val costs = costsRepository.getAll()
         val notes = notesRepository.getAll()
@@ -175,8 +175,8 @@ object Manager {
         val entities = workbook.import(sheetName = "History", requiredHeaders = Mappers.HISTORY_HEADERS, onStepProgress) { row, col, _ ->
             Mappers.parseHistory(row, col, dateFormatter)
         }
-        repository.deleteAll()
-        if (entities.isNotEmpty()) repository.insertAll(entries = entities)
+        repository.delete()
+        if (entities.isNotEmpty()) repository.insert(entries = entities)
     }
 
     private suspend fun importAchievementSheet(
@@ -187,7 +187,7 @@ object Manager {
         val entities = workbook.import(sheetName = "Achievements", requiredHeaders = Mappers.ACHIEVEMENTS_HEADERS, onStepProgress) { row, col, index ->
             Mappers.parseAchievement(row, col, index, dateFormatter)
         }
-        repository.deleteAll()
+        repository.delete()
         if (entities.isNotEmpty()) repository.insert(entries = entities)
     }
 
@@ -199,8 +199,8 @@ object Manager {
         val entities = workbook.import(sheetName = "Costs", requiredHeaders = Mappers.COSTS_HEADERS, onStepProgress) { row, col, _ ->
             Mappers.parseCost(row, col, dateFormatter)
         }
-        repository.deleteAll()
-        if (entities.isNotEmpty()) repository.insertAll(entries = entities)
+        repository.delete()
+        if (entities.isNotEmpty()) repository.insert(entries = entities)
     }
 
     private suspend fun importNotesSheet(
@@ -211,8 +211,8 @@ object Manager {
         val entities = workbook.import(sheetName = "Notes", requiredHeaders = Mappers.NOTES_HEADERS, onStepProgress) { row, col, _ ->
             Mappers.parseNote(row, col, dateFormatter)
         }
-        repository.deleteAll()
-        if (entities.isNotEmpty()) repository.insertAll(entries = entities)
+        repository.delete()
+        if (entities.isNotEmpty()) repository.insert(entries = entities)
     }
 
     private suspend fun importSettingsSheet(

@@ -52,6 +52,11 @@
         <item>@string/navigation_graph</item>
     </string-array>
 
+    <string-array name="appearance_graph_style_options">
+        <item>@string/settings_appearance_graph_style_default</item>
+        <item>@string/settings_appearance_graph_style_advanced</item>
+    </string-array>
+
     <string-array name="trigger_options">
         <item>@string/trigger_no_reason</item>
         <item>@string/trigger_stress</item>

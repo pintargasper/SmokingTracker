@@ -4,6 +4,11 @@ import android.content.res.Resources
 import android.widget.DatePicker
 import android.widget.TimePicker
 import com.gasperpintar.smokingtracker.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -13,6 +18,7 @@ import java.time.Period
 import java.time.ZoneId
 import java.time.temporal.TemporalAdjusters.previousOrSame
 import java.util.Calendar
+import kotlin.time.Duration.Companion.milliseconds
 
 object TimeHelper {
 
@@ -49,7 +55,9 @@ object TimeHelper {
         return date.withDayOfYear(1).atTime(endTime) to date.withDayOfYear(1).plusYears(1).atTime(endTime)
     }
 
-    fun dayDate(dayEndMinutes: Int): LocalDate {
+    fun dayDate(
+        dayEndMinutes: Int
+    ): LocalDate {
         return LocalDate.now().let {
             if (LocalTime.now() < getDayEndTime(dayEndMinutes)) it.minusDays(1) else it
         }
@@ -80,7 +88,9 @@ object TimeHelper {
         } ?: selectedDate
     }
 
-    fun getNextMidnightMillis(dayEndMinutes: Int): Long {
+    fun getNextMidnightMillis(
+        dayEndMinutes: Int
+    ): Long {
         val endTime = getDayEndTime(dayEndMinutes)
         return LocalDate.now().atTime(endTime)
             .plusDays(if (LocalTime.now() < endTime) 0 else 1)
@@ -89,7 +99,10 @@ object TimeHelper {
             .toEpochMilli()
     }
 
-    fun formatDuration(resources: Resources, duration: Duration?): String {
+    fun formatDuration(
+        resources: Resources,
+        duration: Duration?
+    ): String {
         if (duration == null || duration.isZero || duration.isNegative) {
             return "0${resources.getString(R.string.home_timer_second)}"
         }
@@ -152,18 +165,49 @@ object TimeHelper {
         ).joinToString(separator = " ")
     }
 
-    fun fromLocalDate(localDate: LocalDate): Calendar {
+    fun formatInterval(
+        resources: Resources,
+        interval: Long
+    ): String {
+        val duration = Duration.ofSeconds(interval.coerceAtLeast(minimumValue = 0))
+        return when {
+            duration.toDays() >= 1 -> {
+                val days = duration.toDays().toInt()
+                resources.getQuantityString(R.plurals.time_days, days, days)
+            }
+            duration.toHours() >= 1 -> {
+                val hours = duration.toHours().toInt()
+                resources.getQuantityString(R.plurals.time_hours, hours, hours)
+            }
+            duration.toMinutes() >= 1 -> {
+                val minutes = duration.toMinutes().toInt()
+                resources.getQuantityString(R.plurals.time_minutes, minutes, minutes)
+            }
+            else -> {
+                val seconds = duration.seconds.toInt()
+                resources.getQuantityString(R.plurals.time_seconds, seconds, seconds)
+            }
+        }
+    }
+
+    fun fromLocalDate(
+        localDate: LocalDate
+    ) : Calendar {
         return Calendar.getInstance().apply {
             set(localDate.year, localDate.monthValue - 1, localDate.dayOfMonth, 0, 0, 0)
             set(Calendar.MILLISECOND, 0)
         }
     }
 
-    fun toLocalDate(calendar: Calendar): LocalDate{
+    fun toLocalDate(
+        calendar: Calendar
+    ): LocalDate{
         return calendar.time.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
     }
 
-    fun toLocalDateTime(calendar: Calendar): LocalDateTime {
+    fun toLocalDateTime(
+        calendar: Calendar
+    ): LocalDateTime {
         return calendar.time.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime()
     }
 
@@ -198,7 +242,30 @@ object TimeHelper {
         return Triple(start, end, date)
     }
 
-    private fun getDayEndTime(dayEndMinutes: Int): LocalTime {
+    fun startTimer(
+        scope: CoroutineScope,
+        job: Job?,
+        updateTimerLabel: () -> Unit
+    ): Job {
+        job?.cancel()
+        return scope.launch {
+            while (isActive) {
+                updateTimerLabel()
+                delay(duration = 1000.milliseconds)
+            }
+        }
+    }
+
+    fun stopTimer(
+        job: Job?
+    ): Job? {
+        job?.cancel()
+        return null
+    }
+
+    private fun getDayEndTime(
+        dayEndMinutes: Int
+    ): LocalTime {
         return LocalTime.of(dayEndMinutes / 60, dayEndMinutes % 60)
     }
 }

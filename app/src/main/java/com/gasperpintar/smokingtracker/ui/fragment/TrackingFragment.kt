@@ -9,6 +9,7 @@ import com.gasperpintar.smokingtracker.databinding.FragmentTrackingBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.ui.dialog.DialogManager
+import com.gasperpintar.smokingtracker.utils.LocalizationHelper
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 
@@ -35,7 +36,7 @@ class TrackingFragment : Base<FragmentTrackingBinding>(
     private suspend fun setup() = binding.apply {
         val state = viewModel.getState()
 
-        dayEndValue.text = LocalTime.of(state.settings.dayEndMinutes / 60, state.settings.dayEndMinutes % 60).toString()
+        dayEndValue.text = LocalizationHelper.formatTime(LocalTime.of(state.settings.dayEndMinutes / 60, state.settings.dayEndMinutes % 60))
         elapsedTimeWarningValue.text = requireContext().resources.getQuantityString(
             R.plurals.time_minutes,
             state.settings.elapsedTimeWarningMinutes,
@@ -49,6 +50,7 @@ class TrackingFragment : Base<FragmentTrackingBinding>(
                 viewLifecycleOwner.lifecycleScope.launch {
                     state.settings = state.settings.copy(dayEndMinutes = dayEndMinutes)
                     viewModel.updateSettings(state.settings)
+                    dayEndValue.text = LocalizationHelper.formatTime(LocalTime.of(dayEndMinutes / 60, dayEndMinutes % 60))
                 }
             }
         }

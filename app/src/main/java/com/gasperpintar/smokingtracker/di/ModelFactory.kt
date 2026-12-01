@@ -70,11 +70,7 @@ class ModelFactory(
             }
 
             modelClass.isAssignableFrom(BasicViewModel::class.java) -> {
-                BasicViewModel(
-                    historyRepository = container.historyRepository,
-                    costsRepository = container.costsRepository,
-                    settingsRepository = container.settingsRepository
-                ) as T
+                BasicViewModel(historyRepository = container.historyRepository) as T
             }
 
             modelClass.isAssignableFrom(ForecastViewModel::class.java) -> {

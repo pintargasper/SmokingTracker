@@ -10,6 +10,7 @@ import com.gasperpintar.smokingtracker.database.viewmodel.state.SettingsState
 import com.gasperpintar.smokingtracker.databinding.FragmentAppearanceBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.ui.dialog.DialogManager
 import kotlinx.coroutines.launch
 
@@ -48,7 +49,12 @@ class AppearanceFragment : Base<FragmentAppearanceBinding>(
             selectedIndex = Appearance.ColorScheme.entries.indexOf(state.settings.colorScheme)
         ) { position ->
             Appearance.ColorScheme.entries.getOrNull(index = position)?.let {
-                selectColorScheme(state, scheme = it)
+                if (state.settings.colorScheme == it) return@let
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(colorScheme = it)
+                    viewModel.updateSettings(state.settings)
+                    requireActivity().recreate()
+                }
             }
         }
 
@@ -58,7 +64,11 @@ class AppearanceFragment : Base<FragmentAppearanceBinding>(
             selectedIndex = Appearance.StartPage.entries.indexOf(state.settings.startPage)
         ) { position ->
             Appearance.StartPage.entries.getOrNull(index = position)?.let {
-                selectStartPage(state, startPage = it)
+                if (state.settings.startPage == it) return@let
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(startPage = it)
+                    viewModel.updateSettings(state.settings)
+                }
             }
         }
 
@@ -89,6 +99,33 @@ class AppearanceFragment : Base<FragmentAppearanceBinding>(
                 }
             }
         }
+
+        setupDropdown(
+            dropdown = binding.graphDropdown,
+            options = R.array.appearance_graph_style_options,
+            selectedIndex = Graph.View.entries.indexOf(state.settings.graphStyle)
+        ) { position ->
+            Graph.View.entries.getOrNull(index = position)?.let {
+                if (state.settings.graphStyle == it) return@let
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(graphStyle = it)
+                    viewModel.updateSettings(state.settings)
+                }
+            }
+        }
+
+        binding.graphAnimateSwitch.apply {
+            setOnCheckedChangeListener(null)
+            isChecked = state.settings.animateGraph
+            jumpDrawablesToCurrentState()
+            setOnCheckedChangeListener { _, isChecked ->
+                if (state.settings.animateGraph == isChecked) return@setOnCheckedChangeListener
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(animateGraph = isChecked)
+                    viewModel.updateSettings(state.settings)
+                }
+            }
+        }
     }
 
     private fun setupDropdown(
@@ -115,29 +152,6 @@ class AppearanceFragment : Base<FragmentAppearanceBinding>(
             state.settings = state.settings.copy(theme = theme)
             viewModel.updateSettings(state.settings)
             (requireActivity().application as Application).applyTheme(themeId = theme)
-        }
-    }
-
-    private fun selectColorScheme(
-        state: SettingsState,
-        scheme: Appearance.ColorScheme
-    ) {
-        if (state.settings.colorScheme == scheme) return
-        viewLifecycleOwner.lifecycleScope.launch {
-            state.settings = state.settings.copy(colorScheme = scheme)
-            viewModel.updateSettings(state.settings)
-            requireActivity().recreate()
-        }
-    }
-
-    private fun selectStartPage(
-        state: SettingsState,
-        startPage: Appearance.StartPage
-    ) {
-        if (state.settings.startPage == startPage) return
-        viewLifecycleOwner.lifecycleScope.launch {
-            state.settings = state.settings.copy(startPage = startPage)
-            viewModel.updateSettings(state.settings)
         }
     }
 }

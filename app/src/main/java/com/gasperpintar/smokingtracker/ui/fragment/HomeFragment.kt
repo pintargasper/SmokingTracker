@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.database.model.HistoryEntry
 import com.gasperpintar.smokingtracker.database.viewmodel.HomeViewModel
+import com.gasperpintar.smokingtracker.database.viewmodel.state.HomeState
 import com.gasperpintar.smokingtracker.databinding.ContainerContentHistoryBinding
 import com.gasperpintar.smokingtracker.databinding.FragmentHomeBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
@@ -17,12 +18,9 @@ import com.gasperpintar.smokingtracker.utils.LocalizationHelper
 import com.gasperpintar.smokingtracker.utils.TimeHelper
 import com.gasperpintar.smokingtracker.utils.WidgetHelper
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.LocalDateTime
-import kotlin.time.Duration.Companion.milliseconds
 
 class HomeFragment : Base<FragmentHomeBinding>(
     bindingInflater = FragmentHomeBinding::inflate
@@ -32,91 +30,86 @@ class HomeFragment : Base<FragmentHomeBinding>(
         ModelFactory(container = (requireActivity().application as Application).container)
     }
 
-    private var showIntervalLabel: Boolean = false
-    private var historyEntries: List<HistoryEntry> = emptyList()
-    private var lastEntry: HistoryEntry? = null
     private var timerJob: Job? = null
-
+    private lateinit var state: HomeState
     private lateinit var adapter: Adapter<HistoryEntry, ContainerContentHistoryBinding>
 
     @Override
     override fun initialize() = binding.apply {
         buttonAddEntry.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
-                DialogManager.showInsertDialog(context = requireActivity(), defaultTrigger = viewModel.getState().defaultTrigger) { isLent, trigger ->
+                DialogManager.showInsertDialog(context = requireActivity(), defaultTrigger = state.defaultTrigger) { isLent, trigger ->
                     viewLifecycleOwner.lifecycleScope.launch {
                         viewModel.insert(isLent = isLent, trigger = trigger)
-                        loadHistory()
+                        load(scrollToTop = true)
                     }
                 }
             }
         }
 
         previousDay.setOnClickListener {
-            viewModel.previousDay()
             viewLifecycleOwner.lifecycleScope.launch {
-                loadHistory()
+                viewModel.previousDay()
+                load()
             }
         }
 
         nextDay.setOnClickListener {
-            viewModel.nextDay()
             viewLifecycleOwner.lifecycleScope.launch {
-                loadHistory()
+                viewModel.nextDay()
+                load()
             }
         }
 
-        binding.cardDatePicker.setOnClickListener {
+        cardDatePicker.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
-                val date = viewModel.getState().selectedDate
+                val date = state.selectedDate
                 DialogManager.showDatePickerDialog(context = requireActivity(), initialDate = TimeHelper.fromLocalDate(date)) { date ->
-                    viewModel.selectDate(TimeHelper.toLocalDate(calendar = date))
                     viewLifecycleOwner.lifecycleScope.launch {
-                        loadHistory()
+                        viewModel.selectDate(TimeHelper.toLocalDate(calendar = date))
+                        load()
                     }
                 }
             }
         }
 
         setupAdapter()
-
         viewLifecycleOwner.lifecycleScope.launch {
-            loadHistory()
+            load()
             showContent()
         }
     }
 
     @Override
     override fun onResume() {
-        super.onResume()
-        startTimer()
         viewLifecycleOwner.lifecycleScope.launch {
-            loadHistory(updateWidgets = false)
+            load(updateWidgets = false)
+            startTimer()
         }
+        super.onResume()
     }
 
     @Override
     override fun onPause() {
-        super.onPause()
         stopTimer()
+        super.onPause()
     }
 
     @Override
     override fun onDestroyView() {
-        super.onDestroyView()
         stopTimer()
+        super.onDestroyView()
     }
 
     private fun setupAdapter() = binding.apply {
         adapter = ContainerManager.createHistoryAdapter(
             context = requireActivity(),
-            entries = { historyEntries },
-            showIntervalLabels = { showIntervalLabel },
+            showIntervalLabels = { state.showIntervalLabel },
             onEdit = { entry ->
                 DialogManager.showEditDialog(context = requireActivity(), entry = entry) { newDateTime, isLent, trigger ->
                     viewLifecycleOwner.lifecycleScope.launch {
-                        viewModel.update(entry, newDateTime, isLent, trigger)
-                        loadHistory()
+                        viewModel.update(entry = entry, dateTime = newDateTime, isLent = isLent, trigger = trigger)
+                        load()
                     }
                 }
             },
@@ -124,7 +117,7 @@ class HomeFragment : Base<FragmentHomeBinding>(
                 DialogManager.showDeleteDialog(context = requireActivity()) {
                     viewLifecycleOwner.lifecycleScope.launch {
                         viewModel.delete(entry)
-                        loadHistory()
+                        load()
                     }
                 }
             }
@@ -133,52 +126,48 @@ class HomeFragment : Base<FragmentHomeBinding>(
         recyclerviewHistory.adapter = adapter
     }
 
-    private suspend fun loadHistory(updateWidgets: Boolean = true) = binding.apply {
-        val state = viewModel.getState()
-        showIntervalLabel = state.showIntervalLabel
-        historyEntries = state.history
-        lastEntry = state.lastEntry
+    private suspend fun load(
+        updateWidgets: Boolean = true,
+        scrollToTop: Boolean = false
+    ) = binding.apply {
+
+        state = viewModel.getState()
 
         currentDay.text = LocalizationHelper.getDayOfWeekName(dayOfWeek = state.selectedDate.dayOfWeek)
         currentDate.text = LocalizationHelper.formatDate(date = state.selectedDate)
-        dailyValue.text = state.dailyCount.toString()
-        weeklyValue.text = state.weeklyCount.toString()
-        monthlyValue.text = state.monthlyCount.toString()
+        dailyValue.text = state.today.counts.daily.toString()
+        weeklyValue.text = state.today.counts.weekly.toString()
+        monthlyValue.text = state.today.counts.monthly.toString()
 
-        updateTimerLabel(entry = lastEntry)
+        updateTimerLabel()
 
-        state.history.let {
-            recyclerviewHistory.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
-            layoutEmptyHistory.visibility = if (it.isEmpty()) View.VISIBLE else View.GONE
+        val history = state.today.history
+        val isEmpty = history.isEmpty()
+        recyclerviewHistory.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        layoutEmptyHistory.visibility = if (isEmpty) View.VISIBLE else View.GONE
 
-            adapter.submitList(it) {
-                adapter.notifyItemRangeChanged(0, it.size)
-                recyclerviewHistory.scrollToPosition(0)
-            }
+        adapter.submitList(history) {
+            adapter.notifyItemRangeChanged(0, adapter.itemCount)
+            if (scrollToTop && history.isNotEmpty()) recyclerviewHistory.scrollToPosition(0)
         }
         if (updateWidgets) WidgetHelper.updateAllWidgets(context = requireContext())
     }
 
     private fun startTimer() {
-        timerJob?.cancel()
-        timerJob = viewLifecycleOwner.lifecycleScope.launch {
-            while (isActive) {
-                updateTimerLabel(lastEntry)
-                delay(duration = 1000.milliseconds)
-            }
-        }
+        timerJob = TimeHelper.startTimer(
+            scope = viewLifecycleOwner.lifecycleScope,
+            job = timerJob,
+            updateTimerLabel = ::updateTimerLabel
+        )
     }
 
     private fun stopTimer() {
-        timerJob?.cancel()
-        timerJob = null
+        timerJob = TimeHelper.stopTimer(timerJob)
     }
 
-    private fun updateTimerLabel(
-        entry: HistoryEntry?
-    ) = binding.apply {
-        val duration = entry?.createdAt?.let { createdAt ->
-            Duration.between(createdAt, LocalDateTime.now())
+    private fun updateTimerLabel() = binding.apply {
+        val duration = state.lastEntry?.createdAt?.let {
+            Duration.between(it, LocalDateTime.now())
         }
         timerLabel.text = TimeHelper.formatDuration(resources = resources, duration = duration)
     }

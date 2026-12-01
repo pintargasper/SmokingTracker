@@ -9,6 +9,7 @@ import com.gasperpintar.smokingtracker.database.model.SettingsEntry
 import com.gasperpintar.smokingtracker.model.AchievementJson
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
+import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
 import com.gasperpintar.smokingtracker.utils.manager.Extensions.parseDateTime
 import org.apache.poi.ss.usermodel.CellType
@@ -112,7 +113,9 @@ object Mappers {
             colorScheme = col["ColorScheme"]?.let { index -> row.getCell(index)?.stringCellValue }?.let { Appearance.ColorScheme.valueOf(it) } ?: Appearance.ColorScheme.SYSTEM,
             startPage = col["StartPage"]?.let { index -> row.getCell(index)?.stringCellValue }?.let { Appearance.StartPage.valueOf(it) } ?: Appearance.StartPage.HOME,
             defaultTrigger = col["DefaultTrigger"]?.let { index -> row.getCell(index)?.stringCellValue }?.let { TriggerJson.Type.valueOf(it) } ?: TriggerJson.Type.NO_REASON,
-            showIntervalLabel = col["ShowIntervalLabels"]?.let { index -> row.getCell(index)?.booleanCellValue } ?: true
+            showIntervalLabel = col["ShowIntervalLabels"]?.let { index -> row.getCell(index)?.booleanCellValue } ?: true,
+            graphStyle = col["GraphStyle"]?.let { index -> row.getCell(index)?.stringCellValue }?.let { Graph.View.valueOf(it) } ?: Graph.View.ADVANCED,
+            animateGraph = col["AnimateGraph"]?.let { index -> row.getCell(index)?.booleanCellValue } ?: true
         )
     }
 

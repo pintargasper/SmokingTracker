@@ -1,14 +1,13 @@
 package com.gasperpintar.smokingtracker.ui.fragment
 
 import android.content.res.ColorStateList
+import android.view.View
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.R
-import com.gasperpintar.smokingtracker.database.model.HistoryEntry
 import com.gasperpintar.smokingtracker.database.viewmodel.HomeViewModel
+import com.gasperpintar.smokingtracker.database.viewmodel.state.MinimalHomeState
 import com.gasperpintar.smokingtracker.databinding.FragmentMinimalHomeBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
@@ -16,15 +15,10 @@ import com.gasperpintar.smokingtracker.utils.TimeHelper
 import com.gasperpintar.smokingtracker.utils.WidgetHelper
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.Duration
-import java.time.LocalDate
 import java.time.LocalDateTime
-import kotlin.time.Duration.Companion.milliseconds
 
 class MinimalHomeFragment : Base<FragmentMinimalHomeBinding>(
     bindingInflater = FragmentMinimalHomeBinding::inflate
@@ -34,93 +28,98 @@ class MinimalHomeFragment : Base<FragmentMinimalHomeBinding>(
         ModelFactory(container = (requireActivity().application as Application).container)
     }
 
-    private var lastEntry: HistoryEntry? = null
-    private var dayEndMinutes = 0
-    private var currentDay: LocalDate? = null
-    private var refreshJob: Job? = null
-    private var warningMinutes = ElapsedTimeWarning.DEFAULT_MINUTES
-    private lateinit var defaultTimerTextColors: ColorStateList
+    private var timerJob: Job? = null
+    private lateinit var state: MinimalHomeState
+    private lateinit var textColors: ColorStateList
 
     @Override
-    override fun initialize() {
-        defaultTimerTextColors = binding.timerLabel.textColors
-        binding.buttonAddCigarette.setOnClickListener { viewModel.insertNow() }
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(state = Lifecycle.State.STARTED) {
-                launch { viewModel.historyChanges.collect { refreshHome() } }
-                launch {
-                    viewModel.isAdding.collect { isAdding ->
-                        binding.buttonAddCigarette.isEnabled = !isAdding
-                    }
-                }
-                launch {
-                    viewModel.addEvents.collect { success ->
-                        if (success) {
-                            WidgetHelper.updateAllWidgets(context = requireContext())
-                            Snackbar.make(binding.root, R.string.home_add_success, Snackbar.LENGTH_SHORT).show()
-                        } else {
-                            Snackbar.make(binding.root, R.string.home_add_error, Snackbar.LENGTH_LONG).show()
-                        }
-                    }
+    override fun initialize() = binding.apply {
+        textColors = timerLabel.textColors
+        buttonAddCigarette.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    viewModel.insert()
+                    load()
+                    feedback(resourceId = R.string.home_add_success, duration = Snackbar.LENGTH_SHORT)
+                } catch (_: Exception) {
+                    feedback(resourceId = R.string.home_add_error, duration = Snackbar.LENGTH_LONG)
                 }
             }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
-                while (isActive) {
-                    val now = LocalDateTime.now()
-                    if (currentDay != null && currentDay != TimeHelper.dayDate(now, dayEndMinutes)) {
-                        refreshHome()
-                    }
-                    updateElapsedTime(now)
-                    delay(duration = 1_000.milliseconds)
-                }
-            }
+            load()
+            showContent()
         }
     }
 
     @Override
     override fun onResume() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            load(updateWidgets = false)
+            startTimer()
+        }
         super.onResume()
-        refreshHome()
     }
 
-    private fun refreshHome() {
-        if (refreshJob?.isActive == true || view == null) return
-        refreshJob = viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val state = viewModel.getMinimalState()
-                lastEntry = state.lastEntry
-                dayEndMinutes = state.dayEndMinutes
-                warningMinutes = state.elapsedTimeWarningMinutes
-                currentDay = TimeHelper.dayDate(LocalDateTime.now(), dayEndMinutes)
-                binding.todayCount.text = state.smokedToday.toString()
-                updateElapsedTime(LocalDateTime.now())
-                showContent()
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                if (view != null) {
-                    Snackbar.make(binding.root, R.string.home_load_error, Snackbar.LENGTH_LONG).show()
-                }
-            } finally {
-                refreshJob = null
-            }
-        }
+    @Override
+    override fun onPause() {
+        stopTimer()
+        super.onPause()
     }
 
-    private fun updateElapsedTime(now: LocalDateTime) {
-        val duration = lastEntry?.createdAt?.let { createdAt -> Duration.between(createdAt, now) }
-        binding.timerLabel.text = if (lastEntry == null) {
-            getString(R.string.home_no_smoked_entries)
-        } else {
-            TimeHelper.formatDuration(resources = resources, duration = duration)
+    @Override
+    override fun onDestroyView() {
+        stopTimer()
+        super.onDestroyView()
+    }
+
+    private suspend fun load(
+        updateWidgets: Boolean = true
+    ) {
+        state = viewModel.getMinimalState()
+        binding.todayCount.text = state.smokedToday.toString()
+        updateTimerLabel()
+        if (updateWidgets) WidgetHelper.updateAllWidgets(context = requireContext())
+    }
+
+    private fun startTimer() {
+        timerJob = TimeHelper.startTimer(
+            scope = viewLifecycleOwner.lifecycleScope,
+            job = timerJob,
+            updateTimerLabel = ::updateTimerLabel
+        )
+    }
+
+    private fun stopTimer() {
+        timerJob = TimeHelper.stopTimer(timerJob)
+    }
+
+    private fun updateTimerLabel() = binding.apply {
+        val duration = state.lastEntry?.createdAt?.let {
+            Duration.between(it, LocalDateTime.now())
         }
 
-        val showWarning = duration?.let { ElapsedTimeWarning.shouldHighlight(it, warningMinutes) } == true
-        if (showWarning) binding.timerLabel.setTextColor(MaterialColors.getColor(binding.timerLabel, R.attr.appError))
-        else binding.timerLabel.setTextColor(defaultTimerTextColors)
+        val hasEntries = duration != null
+        timerLabel.visibility = if (hasEntries) View.VISIBLE else View.GONE
+        timerEmptyMessage.visibility = if (hasEntries) View.GONE else View.VISIBLE
+
+        timerLabel.text = duration?.let {
+            TimeHelper.formatDuration(resources = resources, duration = it)
+        }
+
+        val showWarning = duration?.let {
+            ElapsedTimeWarning.shouldHighlight(duration = it, state.elapsedTimeWarningMinutes)
+        } == true
+
+        if (showWarning) timerLabel.setTextColor(MaterialColors.getColor(timerLabel, R.attr.appError))
+        else timerLabel.setTextColor(textColors)
+    }
+
+    private fun feedback(
+        resourceId: Int,
+        duration: Int
+    ) {
+        Snackbar.make(binding.root, resourceId, duration).show()
     }
 }

@@ -23,13 +23,11 @@ import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper.formatDate
 import com.gasperpintar.smokingtracker.utils.TimeHelper
 import java.text.DecimalFormat
-import java.time.Duration
 
 object ContainerManager {
 
     fun createHistoryAdapter(
         context: FragmentActivity,
-        entries: () -> List<HistoryEntry>,
         showIntervalLabels: () -> Boolean,
         onEdit: (HistoryEntry) -> Unit,
         onDelete: (HistoryEntry) -> Unit
@@ -42,17 +40,10 @@ object ContainerManager {
             if (isVisible) setImageResource(TriggerJson.Icon.valueOf(entry.trigger.name).drawableResource)
         }
 
-        val previousEntry = entries().asSequence().filter {
-            it.createdAt.toLocalDate() == entry.createdAt.toLocalDate() && it.createdAt.isBefore(entry.createdAt)
-        }.maxByOrNull { it.createdAt }
-
         binding.intervalLabel.apply {
             isVisible = showIntervalLabels()
-            text = previousEntry?.let {
-                TimeHelper.formatTime(
-                    resources = context.resources,
-                    totalMinutes = Duration.between(it.createdAt, entry.createdAt).toMinutes().toInt()
-                )
+            text = entry.interval?.let { interval ->
+                TimeHelper.formatInterval(resources = context.resources, interval = interval)
             } ?: context.getString(R.string.home_first_today)
         }
 
