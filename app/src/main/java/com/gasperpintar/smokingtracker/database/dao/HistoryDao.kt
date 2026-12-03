@@ -416,6 +416,30 @@ interface HistoryDao: Base<History.Entity> {
     )
     suspend fun getAveragePerDay(): Double
 
+    @Query("""
+        WITH config AS (
+            SELECT COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) AS dayEndMinutes
+        ),
+        bounds AS (
+            SELECT
+                dayEndMinutes,
+                date(datetime('now', 'localtime', '-' || dayEndMinutes || ' minutes'), '-89 days') AS firstDay,
+                date(datetime('now', 'localtime', '-' || dayEndMinutes || ' minutes')) AS currentDay
+            FROM config
+        )
+        SELECT
+            COUNT(*) AS quantity,
+            datetime(date(datetime(h.createdAt, '-' || b.dayEndMinutes || ' minutes'))) AS date
+        FROM history AS h
+        CROSS JOIN bounds AS b
+        WHERE h.lent = 0
+          AND h.createdAt >= datetime(b.firstDay, '+' || b.dayEndMinutes || ' minutes')
+          AND h.createdAt < datetime(b.currentDay, '+1 day', '+' || b.dayEndMinutes || ' minutes')
+        GROUP BY date
+        ORDER BY date ASC
+    """)
+    suspend fun forecast(): List<Graph.Entry>
+
     @Transaction
     suspend fun deleteAll() {
         delete()

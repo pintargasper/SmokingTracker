@@ -99,6 +99,8 @@
     <attr name="appSwitchTrackTint" format="reference" />
 
     <attr name="appChartColor" format="reference" />
+    <attr name="appChartForecastColor" format="reference" />
+    <attr name="appChartUncertaintyColor" format="reference" />
     <attr name="appChartGridColor" format="reference" />
     <attr name="appChartTextColor" format="reference" />
 
