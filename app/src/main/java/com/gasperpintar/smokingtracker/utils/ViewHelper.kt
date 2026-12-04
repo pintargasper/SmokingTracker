@@ -6,7 +6,9 @@ import android.view.inputmethod.InputMethodManager
 
 object ViewHelper {
 
-    fun hideKeyboardAndClearFocus(view: View) {
+    fun hideKeyboardAndClearFocus(
+        view: View
+    ) {
         val root = view.rootView
         val focusedView = root.findFocus() ?: view
 
@@ -16,5 +18,11 @@ object ViewHelper {
         focusedView.clearFocus()
         root.isFocusableInTouchMode = true
         root.requestFocus()
+    }
+
+    fun Int.dp(
+        context: Context
+    ): Int {
+        return (this * context.resources.displayMetrics.density).toInt()
     }
 }

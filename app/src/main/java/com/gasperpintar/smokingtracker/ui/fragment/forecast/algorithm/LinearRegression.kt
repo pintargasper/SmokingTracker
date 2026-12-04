@@ -17,7 +17,7 @@ class LinearRegression : IAlgorithm {
     override val id = 1L
 
     @get:Override
-    override val name = "Linear Regression"
+    override val name = "Linear Regression - OLS"
 
     @Override
     override fun calculate(

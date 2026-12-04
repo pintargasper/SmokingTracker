@@ -2,7 +2,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center_horizontal"
     tools:ignore="VisualLintBounds,VisualLintSystemUi">
@@ -14,5 +14,12 @@
         android:theme="?appDatePickerOverlay"
         style="?appDatePickerStyle"
         tools:ignore="VisualLintBounds,VisualLintSystemUi" />
+
+    <LinearLayout
+        android:id="@+id/custom_period_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone" />
 
 </LinearLayout>

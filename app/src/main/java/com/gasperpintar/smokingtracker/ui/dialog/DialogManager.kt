@@ -33,10 +33,14 @@ import com.gasperpintar.smokingtracker.databinding.DialogContentResultBinding
 import com.gasperpintar.smokingtracker.databinding.DialogContentTriggersBinding
 import com.gasperpintar.smokingtracker.databinding.DialogContentWidgetsBinding
 import com.gasperpintar.smokingtracker.model.TriggerJson
+import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.type.Widget
 import com.gasperpintar.smokingtracker.ui.adapter.Adapter
 import com.gasperpintar.smokingtracker.ui.bar.LoadingDialog
 import com.gasperpintar.smokingtracker.ui.container.ContainerManager
+import com.gasperpintar.smokingtracker.ui.dialog.PickerManager.showMonthPicker
+import com.gasperpintar.smokingtracker.ui.dialog.PickerManager.showWeekPicker
+import com.gasperpintar.smokingtracker.ui.dialog.PickerManager.showYearPicker
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
 import com.gasperpintar.smokingtracker.utils.TimeHelper
@@ -449,6 +453,7 @@ object DialogManager {
     fun showDatePickerDialog(
         context: FragmentActivity,
         initialDate: Calendar = Calendar.getInstance(),
+        period: Graph.Period = Graph.Period.DAILY,
         onSuccess: (Calendar) -> Unit
     ) = BaseDialog.show(context = context, inflate = DialogContentDatePickerBinding::inflate) { content ->
         binding.title.isGone = true
@@ -456,18 +461,52 @@ object DialogManager {
         binding.confirm.isVisible = true
 
         val datePicker = content.customCalendarView
+        val periodView = content.customPeriodView
         val selectedDate = initialDate.clone() as Calendar
 
-        val year = selectedDate.get(Calendar.YEAR)
-        val month = selectedDate.get(Calendar.MONTH)
-        val day = selectedDate.get(Calendar.DAY_OF_MONTH)
-
-        datePicker.init(year, month, day) { _, selectedYear, selectedMonth, selectedDay ->
-            selectedDate.set(selectedYear, selectedMonth, selectedDay, 0, 0, 0)
-            selectedDate.set(Calendar.MILLISECOND, 0)
+        when (period) {
+            Graph.Period.DAILY -> {
+                datePicker.isVisible = true
+                periodView.isGone = true
+                datePicker.init(
+                    selectedDate.get(Calendar.YEAR),
+                    selectedDate.get(Calendar.MONTH),
+                    selectedDate.get(Calendar.DAY_OF_MONTH)
+                ) { _, year, month, day ->
+                    selectedDate.set(year, month, day, 0, 0, 0)
+                    selectedDate.set(Calendar.MILLISECOND, 0)
+                }
+            }
+            Graph.Period.WEEKLY -> {
+                datePicker.isGone = true
+                periodView.isVisible = true
+                showWeekPicker(container = periodView, selectedDate = selectedDate)
+            }
+            Graph.Period.MONTHLY -> {
+                datePicker.isGone = true
+                periodView.isVisible = true
+                showMonthPicker(container = periodView, selectedDate = selectedDate)
+            }
+            Graph.Period.YEARLY -> {
+                datePicker.isGone = true
+                periodView.isVisible = true
+                showYearPicker(container = periodView, selectedDate = selectedDate)
+            }
         }
 
         binding.confirm.setOnClickListener {
+            when (period) {
+                Graph.Period.WEEKLY -> {
+                    selectedDate.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+                }
+                else -> Unit
+            }
+
+            selectedDate.set(Calendar.HOUR_OF_DAY, 0)
+            selectedDate.set(Calendar.MINUTE, 0)
+            selectedDate.set(Calendar.SECOND, 0)
+            selectedDate.set(Calendar.MILLISECOND, 0)
+
             onSuccess(selectedDate.clone() as Calendar)
             dismiss()
         }

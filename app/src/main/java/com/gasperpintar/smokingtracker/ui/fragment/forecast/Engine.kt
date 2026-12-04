@@ -9,7 +9,7 @@ import java.time.temporal.ChronoUnit
 object Engine {
 
     private const val DEFAULT_FORECAST_DAYS = 90
-    private const val DEFAULT_CONFIDENCE_LEVEL = 0.95
+    private const val DEFAULT_CONFIDENCE_LEVEL = 0.75
     private const val DEFAULT_MINIMUM_RECORDS = 14
 
     enum class Reliability {

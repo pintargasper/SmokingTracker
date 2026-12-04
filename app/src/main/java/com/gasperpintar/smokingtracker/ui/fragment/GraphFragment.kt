@@ -14,8 +14,10 @@ import com.gasperpintar.smokingtracker.databinding.FragmentGraphBinding
 import com.gasperpintar.smokingtracker.databinding.FragmentGraphComparisonBinding
 import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.type.Graph
+import com.gasperpintar.smokingtracker.ui.dialog.DialogManager
 import com.gasperpintar.smokingtracker.ui.view.chart.Base as ChartBase
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
+import com.gasperpintar.smokingtracker.utils.TimeHelper
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -91,6 +93,29 @@ class GraphFragment : Base<FragmentGraphBinding>(
 
     private fun setupComparison() {
         comparison.apply {
+            listOf(currentDateDaily, currentDateWeekly, currentDateMonthly, currentDateYearly).forEach { view ->
+                view.setOnClickListener {
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        val date = state?.selectedDate
+                        DialogManager.showDatePickerDialog(
+                            context = requireActivity(),
+                            initialDate = TimeHelper.fromLocalDate(date!!),
+                            period = when (view) {
+                                currentDateWeekly -> Graph.Period.WEEKLY
+                                currentDateMonthly -> Graph.Period.MONTHLY
+                                currentDateYearly -> Graph.Period.YEARLY
+                                else -> Graph.Period.DAILY
+                            }
+                        ) { date ->
+                            viewLifecycleOwner.lifecycleScope.launch {
+                                viewModel.selectDate(TimeHelper.toLocalDate(calendar = date))
+                                load()
+                            }
+                        }
+                    }
+                }
+            }
+
             setupNavigation(period = Graph.Period.DAILY, previous = previousGraphDaily, next = nextGraphDaily)
             setupNavigation(period = Graph.Period.WEEKLY, previous = previousGraphWeekly, next = nextGraphWeekly)
             setupNavigation(period = Graph.Period.MONTHLY, previous = previousGraphMonthly, next = nextGraphMonthly)
@@ -99,6 +124,22 @@ class GraphFragment : Base<FragmentGraphBinding>(
     }
 
     private fun setupSelection() = analytical.apply {
+        currentDateGraph.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val date = state?.selectedDate
+                DialogManager.showDatePickerDialog(
+                    context = requireActivity(),
+                    initialDate = TimeHelper.fromLocalDate(date!!),
+                    period = selectedPeriod
+                ) { date ->
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        viewModel.selectDate(TimeHelper.toLocalDate(calendar = date))
+                        load()
+                    }
+                }
+            }
+        }
+
         periodToggleGroup.check(when (selectedPeriod) {
             Graph.Period.DAILY -> R.id.period_daily
             Graph.Period.WEEKLY -> R.id.period_weekly
