@@ -120,8 +120,87 @@
     </style>
 
     <style name="Theme.SmokingTracker.System" parent="Theme.SmokingTracker.Legacy">
+        <item name="android:statusBarColor">@color/system_background</item>
+        <item name="android:navigationBarColor">@color/system_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:colorBackground">@color/system_background</item>
+        <item name="colorSurface">@color/system_on_background</item>
+
+        <item name="colorPrimary">@color/system_primary</item>
+        <item name="colorOnPrimary">@color/system_on_primary</item>
+
+        <item name="appMenuBackground">@color/system_menu_background</item>
+        <item name="appMenuIconTint">@color/system_on_background</item>
+        <item name="appMenuTextColor">@color/system_on_background</item>
+        <item name="appMenuActive">@color/system_on_background</item>
+
         <item name="appButtonText">@color/system_button_text</item>
         <item name="appButtonBackground">@color/system_button_background</item>
+
+        <item name="appTextButtonText">@color/system_button_text_text</item>
+        <item name="appTextButtonTextBackground">@color/system_button_text_background</item>
+
+        <item name="appImageButtonIconTint">@color/system_image_button_icon_tint</item>
+        <item name="appImageButtonBackground">@color/system_image_button_background_tint</item>
+
+        <item name="appTextInputLayoutBoxColor">@color/system_text_input_layout_box_color</item>
+        <item name="appTextInputLayoutBoxBackground">@color/system_text_input_layout_box_background</item>
+
+        <item name="appEditTextColor">@color/system_edit_text_color</item>
+
+        <item name="appCheckBoxColor">@color/system_checkbox_color</item>
+        <item name="appCheckBoxTint">@color/system_checkbox_tint</item>
+        <item name="appCheckBoxIconTint">@color/system_checkbox_icon_tint</item>
+
+        <item name="appCardBackground">@color/system_card_background</item>
+
+        <item name="appTabLayoutColor">@color/system_tab_layout_color</item>
+        <item name="appTabLayoutBackground">@color/system_tab_layout_background</item>
+        <item name="appTabLayoutIndicator">@color/system_tab_layout_indicator</item>
+
+        <item name="appFabTint">@color/system_fab_tint</item>
+        <item name="appFabBackgroundTint">@color/system_fab_background_tint</item>
+
+        <item name="appSliderThumbActive">@color/system_slider_thumb_active</item>
+        <item name="appSliderThumbInactive">@color/system_slider_thumb_inactive</item>
+        <item name="appSliderTrackActive">@color/system_slider_track_active</item>
+        <item name="appSliderTrackInactive">@color/system_slider_track_inactive</item>
+        <item name="appSliderHaloColor">@color/system_slider_halo_color</item>
+        <item name="appSliderTickActive">@color/system_slider_tick_active</item>
+        <item name="appSliderTickInactive">@color/system_slider_tick_inactive</item>
+
+        <item name="appDropdownColor">@color/system_dropdown_color</item>
+        <item name="appDropdownBackgroundTint">@color/system_dropdown_background_tint</item>
+        <item name="appDropdownActiveBackground">@color/system_dropdown_active_background</item>
+        <item name="appDropdownHoverBackground">@color/system_dropdown_hover_background</item>
+
+        <item name="appProgressBarIndicator">@color/system_progress_indicator</item>
+        <item name="appProgressBarTrack">@color/system_progress_track</item>
+
+        <item name="appDatePickerBackground">@color/system_date_picker_background</item>
+        <item name="appDatePickerActivatedColor">@color/system_date_picker_activated</item>
+        <item name="appDatePickerInverseColor">@color/system_date_picker_inverse</item>
+
+        <item name="appTimePickerHeaderBackground">@color/system_time_picker_header_background</item>
+        <item name="appTimePickerNumbersBackground">@color/system_time_picker_numbers_background</item>
+        <item name="appTimePickerNumbersTextColor">@color/system_time_picker_numbers_text</item>
+        <item name="appTimePickerNumbersInnerTextColor">@color/system_time_picker_numbers_inner_text</item>
+        <item name="appTimePickerNumbersSelector">@color/system_time_picker_numbers_selector</item>
+
+        <item name="appSwitchThumbTint">@color/system_switch_thumb_tint</item>
+        <item name="appSwitchTrackTint">@color/system_switch_track_tint</item>
+
+        <item name="appChartColor">@color/system_chart_color</item>
+        <item name="appChartForecastColor">@color/system_chart_forecast_color</item>
+        <item name="appChartUncertaintyColor">@color/system_chart_uncertainty_color</item>
+        <item name="appChartGridColor">@color/system_chart_grid_color</item>
+        <item name="appChartTextColor">@color/system_chart_text_color</item>
+
+        <item name="appToggleBackground">@color/system_toggle_background</item>
+        <item name="appToggleBackgroundActive">@color/system_toggle_background_active</item>
+        <item name="appToggleColor">@color/system_toggle_color</item>
+        <item name="appToggleTint">@color/system_toggle_tint</item>
     </style>
 
     <style name="Theme.SmokingTracker.Sky" parent="Theme.SmokingTracker.Legacy">
