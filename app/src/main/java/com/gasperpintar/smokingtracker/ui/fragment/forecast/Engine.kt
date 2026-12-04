@@ -70,7 +70,7 @@ object Engine {
             "Unknown forecast algorithm: $algorithmId"
         )
 
-        val history = entries.filter { it.quantity > 0 }.groupBy { it.date.toLocalDate() }.map { (date, dailyEntries) ->
+        val history = entries.groupBy { it.date.toLocalDate() }.map { (date, dailyEntries) ->
             Graph.Entry(quantity = dailyEntries.sumOf { it.quantity }, date = date.atStartOfDay())
         }.sortedBy { it.date }
 

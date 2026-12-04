@@ -378,7 +378,6 @@ interface HistoryDao: Base<History.Entity> {
                 ) AS previousTotal
             FROM periodBounds b
         )
-    
         SELECT
             CASE WHEN b.period = 'DAILY' THEN p.bucket || ':00'
                 WHEN b.period = 'WEEKLY' THEN CAST(ROUND(t.currentTotal / 7.0, 1) AS TEXT)
@@ -405,7 +404,7 @@ interface HistoryDao: Base<History.Entity> {
     ): Graph.Statistics
 
     @Query(value = """
-            SELECT AVG(daily_sum)
+        SELECT AVG(daily_sum)
             FROM (
                 SELECT DATE(createdAt) as day, SUM(CASE WHEN lent = 0 THEN 1 ELSE 0 END) as daily_sum
                 FROM history
@@ -416,27 +415,64 @@ interface HistoryDao: Base<History.Entity> {
     )
     suspend fun getAveragePerDay(): Double
 
-    @Query("""
-        WITH config AS (
-            SELECT COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) AS dayEndMinutes
+    @Query(value = """
+        WITH RECURSIVE
+        config AS (
+            SELECT COALESCE(
+                (SELECT dayEndMinutes FROM settings LIMIT 1),
+                0
+            ) AS dayEndMinutes
         ),
         bounds AS (
             SELECT
                 dayEndMinutes,
-                date(datetime('now', 'localtime', '-' || dayEndMinutes || ' minutes'), '-89 days') AS firstDay,
-                date(datetime('now', 'localtime', '-' || dayEndMinutes || ' minutes')) AS currentDay
+                date(datetime('now', 'localtime', printf('-%d minutes', dayEndMinutes))) AS currentDay,
+                date(datetime('now', 'localtime', printf('-%d minutes', dayEndMinutes)), '-90 days') AS windowStart,
+                (SELECT MIN(date(datetime(createdAt, printf('-%d minutes', dayEndMinutes))))
+                    FROM history
+                    WHERE lent = 0
+                ) AS firstRecordedDay
             FROM config
+        ),
+        limits AS (
+            SELECT
+                dayEndMinutes,
+                currentDay,
+                CASE
+                    WHEN firstRecordedDay IS NULL THEN NULL
+                    WHEN firstRecordedDay > windowStart THEN firstRecordedDay
+                    ELSE windowStart
+                END AS firstDay
+            FROM bounds
+        ),
+        calendar(day) AS (
+            SELECT firstDay
+            FROM limits
+            WHERE firstDay IS NOT NULL AND firstDay <= currentDay
+            UNION ALL
+            SELECT date(calendar.day, '+1 day')
+            FROM calendar
+            CROSS JOIN limits
+            WHERE date(calendar.day, '+1 day') <= limits.currentDay
+        ),
+        daily AS (
+            SELECT
+                date(datetime(history.createdAt, printf('-%d minutes', limits.dayEndMinutes))) AS day,
+                COUNT(*) AS quantity
+            FROM history
+            CROSS JOIN limits
+            WHERE history.lent = 0
+              AND limits.firstDay IS NOT NULL
+              AND history.createdAt >= datetime(limits.firstDay, printf('%d minutes', limits.dayEndMinutes))
+              AND history.createdAt < datetime(date(limits.currentDay, '+1 day'), printf('%d minutes', limits.dayEndMinutes))
+            GROUP BY day
         )
         SELECT
-            COUNT(*) AS quantity,
-            datetime(date(datetime(h.createdAt, '-' || b.dayEndMinutes || ' minutes'))) AS date
-        FROM history AS h
-        CROSS JOIN bounds AS b
-        WHERE h.lent = 0
-          AND h.createdAt >= datetime(b.firstDay, '+' || b.dayEndMinutes || ' minutes')
-          AND h.createdAt < datetime(b.currentDay, '+1 day', '+' || b.dayEndMinutes || ' minutes')
-        GROUP BY date
-        ORDER BY date ASC
+            COALESCE(daily.quantity, 0) AS quantity,
+            datetime(calendar.day) AS date
+        FROM calendar
+        LEFT JOIN daily ON daily.day = calendar.day
+        ORDER BY calendar.day ASC
     """)
     suspend fun forecast(): List<Graph.Entry>
 
