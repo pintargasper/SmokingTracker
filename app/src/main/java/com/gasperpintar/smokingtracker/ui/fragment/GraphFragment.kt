@@ -1,5 +1,7 @@
 package com.gasperpintar.smokingtracker.ui.fragment
 
+import android.view.View
+import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -39,15 +41,11 @@ class GraphFragment : Base<FragmentGraphBinding>(
     private var selectedPeriod = Graph.Period.DAILY
     private var selectedType = Graph.Type.NORMAL
 
-    private val previousChartData = mutableMapOf<Pair<Graph.Period, Graph.Type>, ChartBase.Data>()
     private val periods = listOf(Graph.Period.DAILY, Graph.Period.WEEKLY, Graph.Period.MONTHLY, Graph.Period.YEARLY)
 
     @Override
     override fun initialize() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            load()
-            showContent()
-        }
+        showContent()
     }
 
     @Override
@@ -155,8 +153,8 @@ class GraphFragment : Base<FragmentGraphBinding>(
 
     private fun setupNavigation(
         period: Graph.Period,
-        previous: android.view.View,
-        next: android.view.View
+        previous: View,
+        next: View
     ) {
         previous.setOnClickListener {
             navigate(period = period, forward = false)
@@ -295,13 +293,8 @@ class GraphFragment : Base<FragmentGraphBinding>(
         state: GraphState,
         chart: ChartBase
     ) {
-        val data = createChartData(period = period, state = state)
-        val key = period to selectedType
-        val previousData = previousChartData[key]
-
-        chart.animated = state.animate && previousData != null && previousData != data
-        chart.setData(data)
-        previousChartData[key] = data
+        chart.animated = state.animate
+        chart.setData(data = createChartData(period = period, state = state))
     }
 
     private fun createChartData(
@@ -355,7 +348,7 @@ class GraphFragment : Base<FragmentGraphBinding>(
     private fun updateDate(
         state: GraphState,
         period: Graph.Period,
-        target: android.widget.TextView
+        target: TextView
     ) {
         val date = state.selectedDate
         target.text = when (period) {

@@ -8,7 +8,8 @@ import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.database.entity.SettingsEntity
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
-import com.gasperpintar.smokingtracker.type.Graph
+import com.gasperpintar.smokingtracker.type.Graph as GraphType
+import com.gasperpintar.smokingtracker.database.model.data.Graph
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -672,6 +673,93 @@ class HistoryDaoTest {
     }
 
     @Test
+    fun getForecastReturnsEmptyListWhenHistoryIsEmpty() = runBlocking {
+        assertTrue(historyDao.forecast().isEmpty())
+    }
+
+    @Test
+    fun getForecastGroupsEntriesByDay() = runBlocking {
+        val today = LocalDate.now()
+
+        insert(createdAt = today.atTime(8, 0))
+        insert(createdAt = today.atTime(10, 0))
+        insert(createdAt = today.atTime(12, 0))
+        insert(createdAt = today.minusDays(1).atTime(10, 0))
+        insert(createdAt = today.minusDays(3).atTime(10, 0))
+
+        val result = historyDao.forecast()
+
+        assertEquals(3, result.size)
+        assertEquals(
+            listOf(
+                Graph.Entry(quantity = 1, date = today.minusDays(3).atStartOfDay()),
+                Graph.Entry(quantity = 1, date = today.minusDays(1).atStartOfDay()),
+                Graph.Entry(quantity = 3, date = today.atStartOfDay())
+            ),
+            result
+        )
+    }
+
+    @Test
+    fun getForecastIgnoresLentEntries() = runBlocking {
+        val today = LocalDate.now()
+
+        insert(createdAt = today.atTime(8, 0))
+        insert(createdAt = today.atTime(9, 0))
+        insert(createdAt = today.atTime(10, 0), lent = true)
+
+        val result = historyDao.forecast()
+
+        assertEquals(1, result.size)
+        assertEquals(2, result.first().quantity)
+    }
+
+    @Test
+    fun getForecastUsesConfiguredDayEndMinutes() = runBlocking {
+        val dayEndMinutes = 240
+        val currentDay = LocalDateTime.now().minusMinutes(dayEndMinutes.toLong()).toLocalDate()
+
+        insertSettings(dayEndMinutes = dayEndMinutes)
+        insert(createdAt = currentDay.atTime(3, 59))
+        insert(createdAt = currentDay.atTime(4, 0))
+        insert(createdAt = currentDay.atTime(23, 59))
+        insert(createdAt = currentDay.plusDays(1).atTime(3, 59))
+
+        val result = historyDao.forecast()
+
+        assertEquals(2, result.size)
+        assertEquals(
+            listOf(
+                Graph.Entry(quantity = 1, date = currentDay.minusDays(1).atStartOfDay()),
+                Graph.Entry(quantity = 3, date = currentDay.atStartOfDay())
+            ),
+            result
+        )
+    }
+
+    @Test
+    fun getForecastIncludesOnlyLast90Days() = runBlocking {
+        val today = LocalDate.now()
+        val firstDay = today.minusDays(89)
+
+        insert(createdAt = firstDay.minusDays(1).atTime(12, 0))
+        insert(createdAt = firstDay.atTime(10, 0))
+        insert(createdAt = today.atTime(10, 0))
+        insert(createdAt = today.plusDays(1).atTime(10, 0))
+
+        val result = historyDao.forecast()
+
+        assertEquals(2, result.size)
+        assertEquals(
+            listOf(
+                Graph.Entry(quantity = 1, date = firstDay.atStartOfDay()),
+                Graph.Entry(quantity = 1, date = today.atStartOfDay())
+            ),
+            result
+        )
+    }
+
+    @Test
     fun getAveragePerDayReturnsZeroWhenHistoryIsEmpty() = runBlocking {
         assertEquals(0.0, historyDao.getAveragePerDay(), 0.0001)
     }
@@ -763,7 +851,7 @@ class HistoryDaoTest {
                 startPage = Appearance.StartPage.HOME,
                 defaultTrigger = TriggerJson.Type.NO_REASON,
                 showIntervalLabel = true,
-                graphStyle = Graph.View.ADVANCED,
+                graphStyle = GraphType.View.ADVANCED,
                 animateGraph = true
             )
         )

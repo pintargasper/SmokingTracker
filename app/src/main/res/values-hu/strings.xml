@@ -207,7 +207,7 @@
     <string name="notification_achievement_unlocked_content_cigarettes">Megspóroltál %1$s cigarettát</string>
     <string name="statistics_title">Statisztika</string>
     <string name="statistics_basic">Alap</string>
-    <string name="statistics_forecast">Előrejelzés</string>
+    <string name="insight_forecast">Előrejelzés</string>
     <string name="statistics_title_cigarettes_section">Áttekintés</string>
     <string name="statistics_title_money_section_instructions">Állítsd be a cigaretta árát a beállításokban a pénzügyi hatás megtekintéséhez</string>
     <string name="statistics_max_cigarettes">Egy nap alatt elszívott legtöbb cigaretta</string>

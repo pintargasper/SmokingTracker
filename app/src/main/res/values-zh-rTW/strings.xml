@@ -207,7 +207,7 @@
     <string name="notification_achievement_unlocked_content_cigarettes">您已少抽了 %1$s</string>
     <string name="statistics_title">統計資料</string>
     <string name="statistics_basic">基礎統計</string>
-    <string name="statistics_forecast">預測</string>
+    <string name="insight_forecast">預測</string>
     <string name="statistics_title_cigarettes_section">概覽</string>
     <string name="statistics_title_money_section_instructions">請在設定中設定香菸價格以查看財務影響</string>
     <string name="statistics_max_cigarettes">單日最高吸菸量</string>

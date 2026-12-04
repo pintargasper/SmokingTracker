@@ -29,7 +29,7 @@ class ForecastFragment : Base<FragmentForecastBinding>(
 
         setupLegend()
         viewLifecycleOwner.lifecycleScope.launch {
-            loadForecast()
+            load()
             showContent()
         }
     }
@@ -41,13 +41,15 @@ class ForecastFragment : Base<FragmentForecastBinding>(
         binding.legendUncertainty.backgroundTintList = ColorStateList.valueOf(chart.uncertaintyColor)
     }
 
-    private suspend fun loadForecast() {
+    private suspend fun load() {
         val state = viewModel.getState()
         val result = Engine.calculate(entries = state.data, algorithmId = 1L)
-        displayForecast(result)
+        display(result)
     }
 
-    private fun displayForecast(result: Engine.Result) {
+    private fun display(
+        result: Engine.Result
+    ) {
         val history = result.history.map { entry ->
             ForecastChartView.Point(
                 label = LocalizationHelper.formatDateRange(start = entry.date.toLocalDate(), skeleton = "dM"),
@@ -66,7 +68,7 @@ class ForecastFragment : Base<FragmentForecastBinding>(
 
         binding.forecastGraphView.setData(
             ForecastChartView.Data(
-                title = getString(R.string.statistics_forecast),
+                title = getString(R.string.insight_forecast_linear_regression),
                 history = history,
                 forecast = forecast
             )

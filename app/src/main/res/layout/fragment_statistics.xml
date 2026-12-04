@@ -54,7 +54,7 @@
             android:layout_width="match_parent"/>
 
         <com.google.android.material.tabs.TabItem
-            android:text="@string/statistics_forecast"
+            android:text="@string/insight_forecast"
             android:layout_height="match_parent"
             android:layout_width="match_parent"/>
 

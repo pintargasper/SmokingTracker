@@ -270,6 +270,22 @@ class FakeHistoryDao(
         return daily.values.sumOf { it.size }.toDouble() / daily.size.coerceAtLeast(minimumValue = 1)
     }
 
+    @Override
+    override suspend fun forecast(): List<Graph.Entry> {
+        val offset = dayEndMinutes()
+        val currentDay = nowProvider().minusMinutes(offset.toLong()).toLocalDate()
+        val firstDay = currentDay.minusDays(89)
+
+        val start = dayStart(date = firstDay, offset = offset)
+        val end = dayStart(date = currentDay.plusDays(1), offset = offset)
+
+        return smokedItems().filter { it.createdAt in start..<end }
+            .groupBy { it.createdAt.minusMinutes(offset.toLong()).toLocalDate() }
+            .map { (date, entries) ->
+                Graph.Entry(quantity = entries.size, date = date.atStartOfDay())
+            }.sortedBy { it.date }
+    }
+
     private suspend fun graph(
         date: LocalDate,
         lent: Boolean,
