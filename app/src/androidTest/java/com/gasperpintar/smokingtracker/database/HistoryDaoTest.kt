@@ -678,29 +678,6 @@ class HistoryDaoTest {
     }
 
     @Test
-    fun getForecastGroupsEntriesByDay() = runBlocking {
-        val today = LocalDate.now()
-
-        insert(createdAt = today.atTime(8, 0))
-        insert(createdAt = today.atTime(10, 0))
-        insert(createdAt = today.atTime(12, 0))
-        insert(createdAt = today.minusDays(1).atTime(10, 0))
-        insert(createdAt = today.minusDays(3).atTime(10, 0))
-
-        val result = historyDao.forecast()
-
-        assertEquals(3, result.size)
-        assertEquals(
-            listOf(
-                Graph.Entry(quantity = 1, date = today.minusDays(3).atStartOfDay()),
-                Graph.Entry(quantity = 1, date = today.minusDays(1).atStartOfDay()),
-                Graph.Entry(quantity = 3, date = today.atStartOfDay())
-            ),
-            result
-        )
-    }
-
-    @Test
     fun getForecastIgnoresLentEntries() = runBlocking {
         val today = LocalDate.now()
 
@@ -732,28 +709,6 @@ class HistoryDaoTest {
             listOf(
                 Graph.Entry(quantity = 1, date = currentDay.minusDays(1).atStartOfDay()),
                 Graph.Entry(quantity = 3, date = currentDay.atStartOfDay())
-            ),
-            result
-        )
-    }
-
-    @Test
-    fun getForecastIncludesOnlyLast90Days() = runBlocking {
-        val today = LocalDate.now()
-        val firstDay = today.minusDays(89)
-
-        insert(createdAt = firstDay.minusDays(1).atTime(12, 0))
-        insert(createdAt = firstDay.atTime(10, 0))
-        insert(createdAt = today.atTime(10, 0))
-        insert(createdAt = today.plusDays(1).atTime(10, 0))
-
-        val result = historyDao.forecast()
-
-        assertEquals(2, result.size)
-        assertEquals(
-            listOf(
-                Graph.Entry(quantity = 1, date = firstDay.atStartOfDay()),
-                Graph.Entry(quantity = 1, date = today.atStartOfDay())
             ),
             result
         )

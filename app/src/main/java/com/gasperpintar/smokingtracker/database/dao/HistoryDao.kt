@@ -417,62 +417,42 @@ interface HistoryDao: Base<History.Entity> {
 
     @Query(value = """
         WITH RECURSIVE
-        config AS (
-            SELECT COALESCE(
-                (SELECT dayEndMinutes FROM settings LIMIT 1),
-                0
-            ) AS dayEndMinutes
-        ),
+        config AS (SELECT COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) AS mins),
         bounds AS (
             SELECT
-                dayEndMinutes,
-                date(datetime('now', 'localtime', printf('-%d minutes', dayEndMinutes))) AS currentDay,
-                date(datetime('now', 'localtime', printf('-%d minutes', dayEndMinutes)), '-90 days') AS windowStart,
-                (SELECT MIN(date(datetime(createdAt, printf('-%d minutes', dayEndMinutes))))
-                    FROM history
-                    WHERE lent = 0
-                ) AS firstRecordedDay
+                mins, '-' || mins || ' minutes' AS minus_mod, '+' || mins || ' minutes' AS plus_mod,
+                date(datetime('now', 'localtime', '-' || mins || ' minutes'), '-89 days') AS window_start,
+                date(datetime('now', 'localtime', '-' || mins || ' minutes')) AS current_day
             FROM config
         ),
-        limits AS (
-            SELECT
-                dayEndMinutes,
-                currentDay,
-                CASE
-                    WHEN firstRecordedDay IS NULL THEN NULL
-                    WHEN firstRecordedDay > windowStart THEN firstRecordedDay
-                    ELSE windowStart
-                END AS firstDay
+        filtered_history AS (
+            SELECT date(datetime(h.createdAt, b.minus_mod)) AS day_str
+            FROM history AS h
+            CROSS JOIN bounds AS b
+            WHERE h.lent = 0 AND h.createdAt >= datetime(b.window_start, b.plus_mod) AND h.createdAt < datetime(b.current_day, '+1 day', b.plus_mod)
+        ),
+        daily_counts AS (
+            SELECT day_str, COUNT(*) AS qty
+            FROM filtered_history
+            GROUP BY day_str
+        ),
+        range_bounds AS (
+            SELECT (SELECT MIN(day_str) FROM daily_counts) AS start_day, current_day
             FROM bounds
         ),
-        calendar(day) AS (
-            SELECT firstDay
-            FROM limits
-            WHERE firstDay IS NOT NULL AND firstDay <= currentDay
+        days(day_str, current_day) AS (
+            SELECT start_day, current_day
+            FROM range_bounds
+            WHERE start_day IS NOT NULL
             UNION ALL
-            SELECT date(calendar.day, '+1 day')
-            FROM calendar
-            CROSS JOIN limits
-            WHERE date(calendar.day, '+1 day') <= limits.currentDay
-        ),
-        daily AS (
-            SELECT
-                date(datetime(history.createdAt, printf('-%d minutes', limits.dayEndMinutes))) AS day,
-                COUNT(*) AS quantity
-            FROM history
-            CROSS JOIN limits
-            WHERE history.lent = 0
-              AND limits.firstDay IS NOT NULL
-              AND history.createdAt >= datetime(limits.firstDay, printf('%d minutes', limits.dayEndMinutes))
-              AND history.createdAt < datetime(date(limits.currentDay, '+1 day'), printf('%d minutes', limits.dayEndMinutes))
-            GROUP BY day
+            SELECT date(day_str, '+1 day'), current_day
+            FROM days
+            WHERE day_str < current_day
         )
-        SELECT
-            COALESCE(daily.quantity, 0) AS quantity,
-            datetime(calendar.day) AS date
-        FROM calendar
-        LEFT JOIN daily ON daily.day = calendar.day
-        ORDER BY calendar.day ASC
+        SELECT COALESCE(dc.qty, 0) AS quantity, datetime(d.day_str) AS date
+        FROM days AS d
+        LEFT JOIN daily_counts AS dc ON dc.day_str = d.day_str
+        ORDER BY d.day_str ASC
     """)
     suspend fun forecast(): List<Graph.Entry>
 

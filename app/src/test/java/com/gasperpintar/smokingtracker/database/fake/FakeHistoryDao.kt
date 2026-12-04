@@ -279,11 +279,11 @@ class FakeHistoryDao(
         val start = dayStart(date = firstDay, offset = offset)
         val end = dayStart(date = currentDay.plusDays(1), offset = offset)
 
-        return smokedItems().filter { it.createdAt in start..<end }
-            .groupBy { it.createdAt.minusMinutes(offset.toLong()).toLocalDate() }
-            .map { (date, entries) ->
+        return smokedItems().asSequence().filter { it.createdAt in start..<end }.groupBy {
+            it.createdAt.minusMinutes(offset.toLong()).toLocalDate()
+            }.map { (date, entries) ->
                 Graph.Entry(quantity = entries.size, date = date.atStartOfDay())
-            }.sortedBy { it.date }
+            }.sortedBy { it.date }.toList()
     }
 
     private suspend fun graph(
