@@ -378,7 +378,6 @@ interface HistoryDao: Base<History.Entity> {
                 ) AS previousTotal
             FROM periodBounds b
         )
-    
         SELECT
             CASE WHEN b.period = 'DAILY' THEN p.bucket || ':00'
                 WHEN b.period = 'WEEKLY' THEN CAST(ROUND(t.currentTotal / 7.0, 1) AS TEXT)
@@ -405,7 +404,7 @@ interface HistoryDao: Base<History.Entity> {
     ): Graph.Statistics
 
     @Query(value = """
-            SELECT AVG(daily_sum)
+        SELECT AVG(daily_sum)
             FROM (
                 SELECT DATE(createdAt) as day, SUM(CASE WHEN lent = 0 THEN 1 ELSE 0 END) as daily_sum
                 FROM history
@@ -415,6 +414,47 @@ interface HistoryDao: Base<History.Entity> {
         """
     )
     suspend fun getAveragePerDay(): Double
+
+    @Query(value = """
+        WITH RECURSIVE
+        config AS (SELECT COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) AS mins),
+        bounds AS (
+            SELECT
+                mins, '-' || mins || ' minutes' AS minus_mod, '+' || mins || ' minutes' AS plus_mod,
+                date(datetime('now', 'localtime', '-' || mins || ' minutes'), '-89 days') AS window_start,
+                date(datetime('now', 'localtime', '-' || mins || ' minutes')) AS current_day
+            FROM config
+        ),
+        filtered_history AS (
+            SELECT date(datetime(h.createdAt, b.minus_mod)) AS day_str
+            FROM history AS h
+            CROSS JOIN bounds AS b
+            WHERE h.lent = 0 AND h.createdAt >= datetime(b.window_start, b.plus_mod) AND h.createdAt < datetime(b.current_day, '+1 day', b.plus_mod)
+        ),
+        daily_counts AS (
+            SELECT day_str, COUNT(*) AS qty
+            FROM filtered_history
+            GROUP BY day_str
+        ),
+        range_bounds AS (
+            SELECT (SELECT MIN(day_str) FROM daily_counts) AS start_day, current_day
+            FROM bounds
+        ),
+        days(day_str, current_day) AS (
+            SELECT start_day, current_day
+            FROM range_bounds
+            WHERE start_day IS NOT NULL
+            UNION ALL
+            SELECT date(day_str, '+1 day'), current_day
+            FROM days
+            WHERE day_str < current_day
+        )
+        SELECT COALESCE(dc.qty, 0) AS quantity, datetime(d.day_str) AS date
+        FROM days AS d
+        LEFT JOIN daily_counts AS dc ON dc.day_str = d.day_str
+        ORDER BY d.day_str ASC
+    """)
+    suspend fun forecast(): List<Graph.Entry>
 
     @Transaction
     suspend fun deleteAll() {

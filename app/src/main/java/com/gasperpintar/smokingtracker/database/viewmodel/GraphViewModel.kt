@@ -27,6 +27,12 @@ class GraphViewModel(
         selectedDate = unit(requireNotNull(selectedDate))
     }
 
+    fun selectDate(
+        date: LocalDate
+    ) {
+        selectedDate = date
+    }
+
     suspend fun getState(
         period: Graph.Period,
         isLent: Boolean = false

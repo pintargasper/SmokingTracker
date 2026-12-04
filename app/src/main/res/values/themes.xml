@@ -108,6 +108,8 @@
         <item name="appSwitchTrackTint">@color/legacy_switch_track_tint</item>
 
         <item name="appChartColor">@color/legacy_chart_color</item>
+        <item name="appChartForecastColor">@color/legacy_chart_forecast_color</item>
+        <item name="appChartUncertaintyColor">@color/legacy_chart_uncertainty_color</item>
         <item name="appChartGridColor">@color/legacy_chart_grid_color</item>
         <item name="appChartTextColor">@color/legacy_chart_text_color</item>
 

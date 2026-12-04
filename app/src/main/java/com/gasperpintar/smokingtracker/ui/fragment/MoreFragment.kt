@@ -3,6 +3,7 @@ package com.gasperpintar.smokingtracker.ui.fragment
 import com.gasperpintar.smokingtracker.MainActivity
 import com.gasperpintar.smokingtracker.databinding.FragmentMoreBinding
 import com.gasperpintar.smokingtracker.ui.fragment.achievements.AchievementFragment
+import com.gasperpintar.smokingtracker.ui.fragment.forecast.ForecastFragment
 import com.gasperpintar.smokingtracker.ui.fragment.note.NotesFragment
 import com.gasperpintar.smokingtracker.ui.fragment.statistics.StatisticsFragment
 

@@ -153,7 +153,7 @@
     <string name="calculator_result_estimated_time">Procena 5 minuta</string>
     <string name="statistics_title">Statistika</string>
     <string name="statistics_basic">Osnovno</string>
-    <string name="statistics_forecast">Procena</string>
+    <string name="insight_forecast">Procena</string>
     <string name="more_progress_statistics">Statistika</string>
     <string name="more_progress_statistics_description">Detaljni uvid i trend korišćenja</string>
     <string name="statistics_max_cigarettes">Maksimalan broj cigareta popušenih tokom dana</string>

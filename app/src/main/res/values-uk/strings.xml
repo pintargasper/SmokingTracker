@@ -201,7 +201,7 @@
     </plurals>
     <string name="statistics_title">Статистика</string>
     <string name="statistics_basic">Базова</string>
-    <string name="statistics_forecast">Прогнозована</string>
+    <string name="insight_forecast">Прогнозована</string>
     <string name="more_progress_statistics">Статистика</string>
     <string name="more_progress_statistics_description">Детальний аналіз та тенденції щодо вашого використання з плином часу</string>
     <string name="statistics_max_cigarettes">Максимальна кількість сигарет, викурених за день</string>

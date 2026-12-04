@@ -201,7 +201,7 @@
     <string name="button_confirm">Potrdi</string>
     <string name="statistics_title">Statistika</string>
     <string name="statistics_basic">Osnovno</string>
-    <string name="statistics_forecast">Napoved</string>
+    <string name="insight_forecast">Napoved</string>
     <string name="more_progress_statistics">Statistika</string>
     <string name="more_progress_statistics_description">Podrobni vpogledi in trendi vaše uporabe skozi čas</string>
     <string name="statistics_max_cigarettes">Največje število pokajenih cigaret na dan</string>

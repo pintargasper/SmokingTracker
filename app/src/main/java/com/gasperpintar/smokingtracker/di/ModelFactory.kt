@@ -74,10 +74,7 @@ class ModelFactory(
             }
 
             modelClass.isAssignableFrom(ForecastViewModel::class.java) -> {
-                ForecastViewModel(
-                    historyRepository = container.historyRepository,
-                    settingsRepository = container.settingsRepository
-                ) as T
+                ForecastViewModel(historyRepository = container.historyRepository) as T
             }
 
             modelClass.isAssignableFrom(TriggerViewModel::class.java) -> {

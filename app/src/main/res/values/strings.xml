@@ -76,6 +76,11 @@
     <string name="more_tools_notes">Notes</string>
     <string name="more_tools_notes_description">Save your thoughts and personal notes</string>
 
+    <string name="insight_forecast">Forecast</string>
+    <string name="insight_forecast_linear_regression">Linear regression</string>
+    <string name="insight_forecast_history">History</string>
+    <string name="insight_forecast_uncertainty">Uncertainty</string>
+
     <string name="achievements">Achievements</string>
     <string name="achievements_icon">Achievement icon</string>
     <string name="achievement_last">Last achieved: %1$s</string>
@@ -320,7 +325,6 @@
 
     <string name="statistics_title">Statistics</string>
     <string name="statistics_basic">Basic</string>
-    <string name="statistics_forecast">Forecast</string>
     <string name="statistics_title_cigarettes_section">Overview</string>
     <string name="statistics_title_money_section_instructions">Set cigarette price in settings to see financial impact</string>
     <string name="statistics_max_cigarettes">Maximum cigarettes smoked in a day</string>

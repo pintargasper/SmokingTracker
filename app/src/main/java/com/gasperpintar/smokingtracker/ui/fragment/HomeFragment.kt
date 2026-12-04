@@ -130,7 +130,6 @@ class HomeFragment : Base<FragmentHomeBinding>(
         updateWidgets: Boolean = true,
         scrollToTop: Boolean = false
     ) = binding.apply {
-
         state = viewModel.getState()
 
         currentDay.text = LocalizationHelper.getDayOfWeekName(dayOfWeek = state.selectedDate.dayOfWeek)

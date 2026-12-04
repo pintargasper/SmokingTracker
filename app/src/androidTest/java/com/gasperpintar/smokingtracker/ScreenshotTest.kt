@@ -2,6 +2,7 @@ package com.gasperpintar.smokingtracker
 
 import android.content.Context
 import android.net.Uri
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -116,7 +117,7 @@ class ScreenshotTest {
 
     private fun openSubFragment(
         scenario: ActivityScenario<MainActivity>,
-        fragment: androidx.fragment.app.Fragment
+        fragment: Fragment
     ) {
         scenario.onActivity { activity ->
             if (activity.supportFragmentManager.backStackEntryCount > 0) {

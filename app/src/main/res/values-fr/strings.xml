@@ -188,7 +188,7 @@
     <string name="calculator_start_date">Date de début</string>
     <string name="statistics_title">Statistiques</string>
     <string name="statistics_basic">Basique</string>
-    <string name="statistics_forecast">Prévisions</string>
+    <string name="insight_forecast">Prévisions</string>
     <string name="more_progress_statistics">Statistiques</string>
     <string name="more_progress_statistics_description">Des informations détaillées et les tendances relatives à votre utilisation au fil du temps</string>
     <string name="statistics_max_cigarettes">Nombre maximal de cigarettes fumées par jour</string>

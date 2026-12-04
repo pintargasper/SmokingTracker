@@ -93,6 +93,10 @@ class HistoryRepository(
         )
     }
 
+    suspend fun getForecastHistory(): List<Graph.Entry> {
+        return historyDao.forecast()
+    }
+
     suspend fun insert(
         entries: List<HistoryEntry>
     ) {

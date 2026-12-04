@@ -153,7 +153,7 @@
     <string name="calculator_result_estimated_time">geschätzt auf 5 Minuten</string>
     <string name="statistics_title">Statistiken</string>
     <string name="statistics_basic">Grunddaten</string>
-    <string name="statistics_forecast">Vorhersage</string>
+    <string name="insight_forecast">Vorhersage</string>
     <string name="more_progress_statistics">Statistiken</string>
     <string name="more_progress_statistics_description">Detaillierte Einblicke und Trends über deinen Verbrauch über Zeit</string>
     <string name="statistics_max_cigarettes">Maximum an gerauchte Zigaretten pro Tag</string>

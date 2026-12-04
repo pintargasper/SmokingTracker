@@ -153,7 +153,7 @@
     <string name="calculator_result_estimated_time">Процењено на 5 минута</string>
     <string name="statistics_title">Статистика</string>
     <string name="statistics_basic">Основно</string>
-    <string name="statistics_forecast">Прогноза</string>
+    <string name="insight_forecast">Прогноза</string>
     <string name="more_progress_statistics">Статистика</string>
     <string name="more_progress_statistics_description">Детаљни увиди и трендови коришћења током времена</string>
     <string name="statistics_max_cigarettes">Максималан број цигарета попушених током дана</string>
