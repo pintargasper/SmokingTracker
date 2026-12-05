@@ -97,4 +97,200 @@
 
     <color name="legacy_sentiment_yellow">@color/legacy_color_12</color>
     <color name="legacy_sentiment_brown">@color/legacy_color_13</color>
+
+    <!-- System -->
+    <color name="system_color_1">#A8856D</color>
+    <color name="system_color_2">#FFF5ED</color>
+    <color name="system_color_3">#37312E</color>
+    <color name="system_color_4">#272321</color>
+    <color name="system_color_5">#45403D</color>
+    <color name="system_color_6">#625A55</color>
+    <color name="system_color_7">#C49B83</color>
+    <color name="system_color_8">#F5E7DD</color>
+    <color name="system_color_9">#F2A5A5</color>
+    <color name="system_color_10">#81C784</color>
+    <color name="system_color_11">#80B9E8</color>
+    <color name="system_color_12">#E9BD55</color>
+    <color name="system_color_13">#C29A82</color>
+    <color name="system_color_14">#B39DDB</color>
+
+    <color name="system_primary">@color/system_color_1</color>
+    <color name="system_on_primary">@color/system_color_8</color>
+
+    <color name="system_background">@color/system_color_4</color>
+    <color name="system_on_background">@color/system_color_8</color>
+
+    <color name="system_menu_background">@color/system_color_4</color>
+
+    <color name="system_button_text">@color/system_color_8</color>
+    <color name="system_button_background">@color/system_color_1</color>
+
+    <color name="system_button_text_text">@color/system_color_8</color>
+    <color name="system_button_text_background">@color/system_color_5</color>
+
+    <color name="system_image_button_icon_tint">@color/system_color_8</color>
+    <color name="system_image_button_background_tint">@color/system_color_4</color>
+
+    <color name="system_text_input_layout_box_color">@color/system_color_7</color>
+    <color name="system_text_input_layout_box_background">@color/system_color_3</color>
+
+    <color name="system_edit_text_color">@color/system_color_8</color>
+
+    <color name="system_checkbox_color">@color/system_color_8</color>
+    <color name="system_checkbox_tint">@color/system_color_1</color>
+    <color name="system_checkbox_icon_tint">@color/system_color_2</color>
+
+    <color name="system_card_background">@color/system_color_3</color>
+
+    <color name="system_tab_layout_color">@color/system_color_8</color>
+    <color name="system_tab_layout_background">@color/system_color_4</color>
+    <color name="system_tab_layout_indicator">@color/system_color_1</color>
+
+    <color name="system_fab_tint">@color/system_color_8</color>
+    <color name="system_fab_background_tint">@color/system_color_1</color>
+
+    <color name="system_slider_thumb_active">@color/system_color_1</color>
+    <color name="system_slider_thumb_inactive">@color/system_color_7</color>
+    <color name="system_slider_track_active">@color/system_color_1</color>
+    <color name="system_slider_track_inactive">@color/system_color_6</color>
+    <color name="system_slider_halo_color">@color/transparent</color>
+    <color name="system_slider_tick_active">@color/system_color_2</color>
+    <color name="system_slider_tick_inactive">@color/system_color_7</color>
+
+    <color name="system_dropdown_color">@color/system_color_8</color>
+    <color name="system_dropdown_background_tint">@color/system_color_4</color>
+    <color name="system_dropdown_active_background">@color/system_color_5</color>
+    <color name="system_dropdown_hover_background">@color/system_color_5</color>
+
+    <color name="system_progress_indicator">@color/system_color_1</color>
+    <color name="system_progress_track">@color/system_color_6</color>
+
+    <color name="system_date_picker_background">@color/system_color_3</color>
+    <color name="system_date_picker_activated">@color/system_color_1</color>
+    <color name="system_date_picker_inverse">@color/system_color_8</color>
+
+    <color name="system_time_picker_header_background">@color/system_color_3</color>
+    <color name="system_time_picker_numbers_background">@color/system_color_3</color>
+    <color name="system_time_picker_numbers_text">@color/system_color_8</color>
+    <color name="system_time_picker_numbers_inner_text">@color/system_color_7</color>
+    <color name="system_time_picker_numbers_selector">@color/system_color_1</color>
+
+    <color name="system_switch_thumb_tint">@color/system_color_1</color>
+    <color name="system_switch_track_tint">@color/system_color_6</color>
+
+    <color name="system_chart_color">@color/system_color_1</color>
+    <color name="system_chart_forecast_color">@color/system_color_14</color>
+    <color name="system_chart_uncertainty_color">@color/system_color_14</color>
+    <color name="system_chart_grid_color">@color/system_color_3</color>
+    <color name="system_chart_text_color">@color/system_color_8</color>
+
+    <color name="system_toggle_background">@color/system_color_4</color>
+    <color name="system_toggle_background_active">@color/system_color_6</color>
+    <color name="system_toggle_color">@color/system_color_2</color>
+    <color name="system_toggle_tint">@color/system_color_2</color>
+
+    <color name="system_error">@color/system_color_9</color>
+    <color name="system_success">@color/system_color_10</color>
+    <color name="system_links">@color/system_color_11</color>
+
+    <color name="system_sentiment_yellow">@color/system_color_12</color>
+    <color name="system_sentiment_brown">@color/system_color_13</color>
+
+    <!-- Sky -->
+    <color name="sky_color_1">#56708A</color>
+    <color name="sky_color_2">#E5EFF7</color>
+    <color name="sky_color_3">#28333E</color>
+    <color name="sky_color_4">#1F2831</color>
+    <color name="sky_color_5">#35424F</color>
+    <color name="sky_color_6">#48596B</color>
+    <color name="sky_color_7">#96B5CE</color>
+    <color name="sky_color_8">#D5E5F1</color>
+    <color name="sky_color_9">#E99A9A</color>
+    <color name="sky_color_10">#75B879</color>
+    <color name="sky_color_11">#80ACD3</color>
+    <color name="sky_color_12">#DDB34F</color>
+    <color name="sky_color_13">#A99186</color>
+    <color name="sky_color_14">#A895D0</color>
+
+    <color name="sky_primary">@color/sky_color_1</color>
+    <color name="sky_on_primary">@color/sky_color_8</color>
+
+    <color name="sky_background">@color/sky_color_4</color>
+    <color name="sky_on_background">@color/sky_color_8</color>
+
+    <color name="sky_menu_background">@color/sky_color_4</color>
+
+    <color name="sky_button_text">@color/sky_color_8</color>
+    <color name="sky_button_background">@color/sky_color_1</color>
+
+    <color name="sky_button_text_text">@color/sky_color_8</color>
+    <color name="sky_button_text_background">@color/sky_color_5</color>
+
+    <color name="sky_image_button_icon_tint">@color/sky_color_8</color>
+    <color name="sky_image_button_background_tint">@color/sky_color_4</color>
+
+    <color name="sky_text_input_layout_box_color">@color/sky_color_7</color>
+    <color name="sky_text_input_layout_box_background">@color/sky_color_3</color>
+
+    <color name="sky_edit_text_color">@color/sky_color_8</color>
+
+    <color name="sky_checkbox_color">@color/sky_color_8</color>
+    <color name="sky_checkbox_tint">@color/sky_color_1</color>
+    <color name="sky_checkbox_icon_tint">@color/sky_color_2</color>
+
+    <color name="sky_card_background">@color/sky_color_3</color>
+
+    <color name="sky_tab_layout_color">@color/sky_color_8</color>
+    <color name="sky_tab_layout_background">@color/sky_color_4</color>
+    <color name="sky_tab_layout_indicator">@color/sky_color_1</color>
+
+    <color name="sky_fab_tint">@color/sky_color_8</color>
+    <color name="sky_fab_background_tint">@color/sky_color_1</color>
+
+    <color name="sky_slider_thumb_active">@color/sky_color_1</color>
+    <color name="sky_slider_thumb_inactive">@color/sky_color_7</color>
+    <color name="sky_slider_track_active">@color/sky_color_1</color>
+    <color name="sky_slider_track_inactive">@color/sky_color_6</color>
+    <color name="sky_slider_halo_color">@color/transparent</color>
+    <color name="sky_slider_tick_active">@color/sky_color_2</color>
+    <color name="sky_slider_tick_inactive">@color/sky_color_7</color>
+
+    <color name="sky_dropdown_color">@color/sky_color_8</color>
+    <color name="sky_dropdown_background_tint">@color/sky_color_4</color>
+    <color name="sky_dropdown_active_background">@color/sky_color_5</color>
+    <color name="sky_dropdown_hover_background">@color/sky_color_5</color>
+
+    <color name="sky_progress_indicator">@color/sky_color_1</color>
+    <color name="sky_progress_track">@color/sky_color_6</color>
+
+    <color name="sky_date_picker_background">@color/sky_color_3</color>
+    <color name="sky_date_picker_activated">@color/sky_color_1</color>
+    <color name="sky_date_picker_inverse">@color/sky_color_8</color>
+
+    <color name="sky_time_picker_header_background">@color/sky_color_3</color>
+    <color name="sky_time_picker_numbers_background">@color/sky_color_3</color>
+    <color name="sky_time_picker_numbers_text">@color/sky_color_8</color>
+    <color name="sky_time_picker_numbers_inner_text">@color/sky_color_7</color>
+    <color name="sky_time_picker_numbers_selector">@color/sky_color_1</color>
+
+    <color name="sky_switch_thumb_tint">@color/sky_color_1</color>
+    <color name="sky_switch_track_tint">@color/sky_color_6</color>
+
+    <color name="sky_chart_color">@color/sky_color_1</color>
+    <color name="sky_chart_forecast_color">@color/sky_color_14</color>
+    <color name="sky_chart_uncertainty_color">@color/sky_color_14</color>
+    <color name="sky_chart_grid_color">@color/sky_color_3</color>
+    <color name="sky_chart_text_color">@color/sky_color_8</color>
+
+    <color name="sky_toggle_background">@color/sky_color_4</color>
+    <color name="sky_toggle_background_active">@color/sky_color_6</color>
+    <color name="sky_toggle_color">@color/sky_color_2</color>
+    <color name="sky_toggle_tint">@color/sky_color_2</color>
+
+    <color name="sky_error">@color/sky_color_9</color>
+    <color name="sky_success">@color/sky_color_10</color>
+    <color name="sky_links">@color/sky_color_11</color>
+
+    <color name="sky_sentiment_yellow">@color/sky_color_12</color>
+    <color name="sky_sentiment_brown">@color/sky_color_13</color>
 </resources>
