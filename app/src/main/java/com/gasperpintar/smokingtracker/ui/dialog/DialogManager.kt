@@ -46,6 +46,7 @@ import com.gasperpintar.smokingtracker.utils.LocalizationHelper
 import com.gasperpintar.smokingtracker.utils.TimeHelper
 import com.gasperpintar.smokingtracker.utils.TimeHelper.toLocalDate
 import com.gasperpintar.smokingtracker.utils.TimeHelper.toLocalTime
+import com.gasperpintar.smokingtracker.utils.ViewHelper
 import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
 import io.noties.markwon.core.MarkwonTheme
@@ -197,6 +198,8 @@ object DialogManager {
         settings: SettingsEntry,
         onSuccess: (Int) -> Unit
     ) = BaseDialog.show(context = context, inflate = DialogContentEndDayBinding::inflate) { content ->
+        ViewHelper.hideKeyboardToggle(timePicker = content.timePicker)
+
         content.timePicker.is24Hour = DateFormat.is24HourFormat(context)
         content.timePicker.hour = settings.dayEndMinutes / 60
         content.timePicker.minute = settings.dayEndMinutes % 60

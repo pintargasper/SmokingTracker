@@ -1,8 +1,11 @@
 package com.gasperpintar.smokingtracker.utils
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.TimePicker
+import androidx.core.view.isVisible
 
 object ViewHelper {
 
@@ -18,6 +21,14 @@ object ViewHelper {
         focusedView.clearFocus()
         root.isFocusableInTouchMode = true
         root.requestFocus()
+    }
+
+    @SuppressLint("DiscouragedApi")
+    fun hideKeyboardToggle(
+        timePicker: TimePicker
+    ) {
+        val toggleModeId = timePicker.resources.getIdentifier("toggle_mode", "id", "android")
+        if (toggleModeId != 0) timePicker.findViewById<View>(toggleModeId)?.isVisible = false
     }
 
     fun Int.dp(

@@ -3,9 +3,11 @@ package com.gasperpintar.smokingtracker.utils
 import android.content.Context
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.TimePicker
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
@@ -57,5 +59,23 @@ class ViewHelperTest {
         assertEquals(null, runCatching {
             ViewHelper.hideKeyboardAndClearFocus(view = root)
         }.exceptionOrNull())
+    }
+
+    @Test
+    fun hideKeyboardToggleDoesNotCrash() {
+        ViewHelper.hideKeyboardToggle(TimePicker(context))
+    }
+
+    @Test
+    fun hideKeyboardToggleHidesToggleButtonWhenAvailable() {
+        val timePicker = TimePicker(context)
+        val toggleModeId = context.resources.getIdentifier("toggle_mode", "id", "android")
+        if (toggleModeId != 0) {
+            timePicker.findViewById<android.view.View>(toggleModeId)?.let { toggleButton ->
+                ViewHelper.hideKeyboardToggle(timePicker)
+
+                assertFalse(toggleButton.isShown && toggleButton.visibility == android.view.View.VISIBLE)
+            }
+        }
     }
 }
