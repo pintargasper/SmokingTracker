@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:scrollbars="vertical">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center"
+        android:orientation="vertical"
         android:paddingHorizontal="24dp"
         android:paddingVertical="16dp">
 
@@ -21,20 +19,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="120dp"
             android:gravity="center"
+            android:minHeight="120dp"
             android:orientation="vertical"
             android:padding="16dp">
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/timer_label"
+                style="?appTitleSpecialStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:maxLines="2"
                 android:textSize="64sp"
-                style="?appTitleSpecialStyle"
                 app:autoSizeMaxTextSize="64sp"
                 app:autoSizeMinTextSize="32sp"
                 app:autoSizeStepGranularity="2sp"
@@ -44,6 +42,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/timer_empty_message"
+                style="?appTitleSpecialStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -52,17 +51,16 @@
                 android:text="@string/home_no_smoked_entries"
                 android:textSize="32sp"
                 android:visibility="gone"
-                style="?appTitleSpecialStyle"
                 app:lineHeight="25sp"
                 tools:visibility="visible" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/timer_message"
+                style="?appBodyStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/home_timer_message"
-                style="?appBodyStyle" />
+                android:text="@string/home_timer_message" />
 
         </LinearLayout>
 
@@ -71,13 +69,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="120dp"
             android:gravity="center"
+            android:minHeight="120dp"
             android:orientation="vertical"
             android:padding="8dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_add_cigarette"
+                style="?appButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_margin="8dp"
@@ -87,8 +86,7 @@
                 android:text="@string/home_add_cigarette"
                 android:textSize="32sp"
                 android:textStyle="bold"
-                tools:ignore="VisualLintButtonSize"
-                style="?appButtonStyle" />
+                tools:ignore="VisualLintButtonSize" />
 
         </LinearLayout>
 
@@ -116,15 +114,15 @@
                 tools:text="12" />
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appSubtitleStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:text="@string/home_cigarettes_today"
-                style="?appSubtitleStyle" />
+                android:text="@string/home_cigarettes_today" />
 
         </LinearLayout>
 
     </LinearLayout>
 
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -18,39 +17,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:orientation="horizontal"
             android:baselineAligned="false"
+            android:orientation="horizontal"
             android:visibility="visible">
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="2dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_peak"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_peak" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/consumption_peak"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="18:00 – 20:00" />
 
                 </LinearLayout>
@@ -58,34 +57,34 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="5dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_change"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_change" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/consumption_change_daily"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="+15" />
 
                 </LinearLayout>
@@ -99,39 +98,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:orientation="horizontal"
             android:baselineAligned="false"
+            android:orientation="horizontal"
             android:visibility="visible">
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="2dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_average"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_average" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/average"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="18:00 – 20:00" />
 
                 </LinearLayout>
@@ -139,34 +138,34 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="5dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_change"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_change" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/consumption_change_weekly"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="+15" />
 
                 </LinearLayout>
@@ -180,39 +179,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:orientation="horizontal"
             android:baselineAligned="false"
+            android:orientation="horizontal"
             android:visibility="gone">
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="2dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_peak"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_peak" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/busiest_week"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="18:00 – 20:00" />
 
                 </LinearLayout>
@@ -220,34 +219,34 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="5dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_change"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_change" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/consumption_change_monthly"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="+15" />
 
                 </LinearLayout>
@@ -261,39 +260,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:orientation="horizontal"
             android:baselineAligned="false"
+            android:orientation="horizontal"
             android:visibility="gone">
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="5dp"
                 android:layout_marginEnd="2dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_consumption_peak"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_consumption_peak" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/busiest_month"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="18:00 – 20:00" />
 
                 </LinearLayout>
@@ -301,34 +300,34 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="1"
                 android:layout_marginVertical="5dp"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="5dp"
-                style="?appCardStyle">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical"
                     android:gravity="center"
+                    android:orientation="vertical"
                     android:paddingVertical="4dp">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        style="?appTitleCenterStyle"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:gravity="center"
-                        android:text="@string/graph_best_month"
-                        style="?appTitleCenterStyle" />
+                        android:text="@string/graph_best_month" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/best_month"
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        style="?appBodyStyle"
                         tools:text="+15" />
 
                 </LinearLayout>
@@ -355,52 +354,52 @@
                     android:id="@+id/period_toggle_group"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:singleSelection="true"
+                    app:checkedButton="@id/period_daily"
                     app:selectionRequired="true"
-                    app:checkedButton="@id/period_daily">
+                    app:singleSelection="true">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/period_daily"
+                        style="?appButtonToggleStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:minWidth="0dp"
                         android:paddingHorizontal="2dp"
                         android:text="@string/graph_period_day"
-                        style="?appButtonToggleStyle"
                         tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/period_weekly"
+                        style="?appButtonToggleStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:minWidth="0dp"
                         android:paddingHorizontal="2dp"
                         android:text="@string/graph_period_week"
-                        style="?appButtonToggleStyle"
                         tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/period_monthly"
+                        style="?appButtonToggleStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:minWidth="0dp"
                         android:paddingHorizontal="2dp"
                         android:text="@string/graph_period_month"
-                        style="?appButtonToggleStyle"
                         tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/period_yearly"
+                        style="?appButtonToggleStyle"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:minWidth="0dp"
                         android:paddingHorizontal="2dp"
                         android:text="@string/graph_period_year"
-                        style="?appButtonToggleStyle"
                         tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
                 </com.google.android.material.button.MaterialButtonToggleGroup>
@@ -418,38 +417,38 @@
                     android:id="@+id/type_toggle_group"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:singleSelection="true"
+                    app:checkedButton="@id/type_normal"
                     app:selectionRequired="true"
-                    app:checkedButton="@id/type_normal">
+                    app:singleSelection="true">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/type_normal"
+                        style="?appButtonToggleStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:minWidth="0dp"
+                        android:contentDescription="@string/graph_type_normal"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
-                        android:contentDescription="@string/graph_type_normal"
+                        android:minWidth="0dp"
                         app:icon="@drawable/ic_stat_name"
-                        app:iconSize="24dp"
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
-                        style="?appButtonToggleStyle"
+                        app:iconSize="24dp"
                         tools:ignore="VisualLintSystemUi" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/type_borrowed"
+                        style="?appButtonToggleStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:minWidth="0dp"
+                        android:contentDescription="@string/graph_type_borrowed"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
-                        android:contentDescription="@string/graph_type_borrowed"
+                        android:minWidth="0dp"
                         app:icon="@drawable/hand_package_48px"
-                        app:iconSize="24dp"
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
-                        style="?appButtonToggleStyle"
+                        app:iconSize="24dp"
                         tools:ignore="VisualLintSystemUi" />
 
                 </com.google.android.material.button.MaterialButtonToggleGroup>
@@ -459,11 +458,11 @@
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginVertical="4dp"
-            style="?appCardStyle">
+            android:layout_marginVertical="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -478,40 +477,58 @@
                     android:layout_width="match_parent"
                     android:layout_height="270dp" />
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp">
+                    android:padding="4dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/previous_graph"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_previous"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_left_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_left_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/current_date_graph"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/current_date_graph"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:minWidth="120dp"
-                        android:gravity="center"
-                        android:paddingHorizontal="8dp"
                         style="?appTitleCenterStyle"
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/next_graph"
+                        app:layout_constraintStart_toEndOf="@id/previous_graph"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="TextSizeCheck"
                         tools:text="26. november 2026" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/next_graph"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_next"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_right_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_right_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_date_graph"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
 
