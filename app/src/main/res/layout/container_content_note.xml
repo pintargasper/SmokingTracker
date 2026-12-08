@@ -23,34 +23,34 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title_label"
+            style="?appSubtitleStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:gravity="start|center_vertical"
             android:maxLines="1"
             android:text="Title"
-            style="?appSubtitleStyle"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/content_label"
+            style="?appBodyStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Content"
-            style="?appBodyStyle"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/delete"
+        style="?appImageButtonStyle"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:contentDescription="@string/cost_delete"
         app:icon="@drawable/delete_48px"
-        style="?appImageButtonStyle"
         tools:ignore="VisualLintSystemUi" />
 
 </LinearLayout>

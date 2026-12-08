@@ -1,287 +1,322 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_counter"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginHorizontal="16dp"
-        style="?appCardStyle">
+        android:orientation="vertical">
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_counter"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:padding="16dp">
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp">
 
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/timer_label"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="%1$02d:%2$02d:%3$02d"
-                style="?appTitleSpecialStyle"
-                tools:ignore="HardcodedText" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/timer_message"
-                android:layout_width="wrap_content"
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/timer_label"
+                    style="?appTitleSpecialStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="%1$02d:%2$02d:%3$02d"
+                    tools:ignore="HardcodedText" />
+
+                <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                    android:id="@+id/timer_message"
+                    style="?appBodyStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/home_timer_message" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/layout_timeline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/home_timer_message"
-                android:gravity="center"
-                style="?appBodyStyle" />
+                android:layout_margin="5dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        android:id="@+id/daily_label"
+                        style="?appSubtitleStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="@string/home_daily" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/colorOnSurface" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/daily_value"
+                        style="?appBodyStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="0"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        android:id="@+id/weekly_label"
+                        style="?appSubtitleStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_weekly" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/colorOnSurface" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/weekly_value"
+                        style="?appBodyStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="0"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        android:id="@+id/monthly_label"
+                        style="?appSubtitleStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="@string/home_monthly" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/colorOnSurface" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/monthly_value"
+                        style="?appBodyStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="0"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
-
-    <LinearLayout
-        android:id="@+id/layout_timeline"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:orientation="horizontal"
-        android:weightSum="3">
-
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
+            android:id="@+id/card_day_navigation"
+            style="?appCardStyle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_margin="5dp"
-            style="?appCardStyle">
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp">
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/day_navigation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:padding="12dp">
+                android:padding="8dp">
 
-                <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
-                    android:id="@+id/daily_label"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/previous_day"
+                    style="?appImageButtonStyle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/home_previous_day"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    app:icon="@drawable/arrow_circle_left_48px"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/card_date_picker"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <LinearLayout
+                    android:id="@+id/card_date_picker"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/home_daily"
-                    android:singleLine="true"
-                    android:ellipsize="end"
-                    style="?appSubtitleStyle" />
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="2dp"
+                    android:paddingVertical="4dp"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/next_day"
+                    app:layout_constraintStart_toEndOf="@id/previous_day"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="?attr/colorOnSurface" />
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        android:id="@+id/current_day"
+                        style="?appSubtitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:maxLines="2"
+                        android:textAlignment="center"
+                        tools:ignore="HardcodedText"
+                        tools:text="Day" />
 
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/daily_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:singleLine="true"
-                    android:ellipsize="end"
-                    style="?appBodyStyle"
-                    tools:ignore="HardcodedText" />
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
+                        android:id="@+id/current_date"
+                        style="?appTitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-5dp"
+                        android:ellipsize="marquee"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:maxLines="1"
+                        android:textAlignment="center"
+                        tools:ignore="HardcodedText"
+                        tools:text="%1$02d.%2$02d.%3$d" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_margin="5dp"
-            style="?appCardStyle">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/next_day"
+                    style="?appImageButtonStyle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/home_next_day"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    app:icon="@drawable/arrow_circle_right_48px"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/card_date_picker"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:padding="12dp">
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
-                    android:id="@+id/weekly_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/home_weekly"
-                    style="?appSubtitleStyle" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="?attr/colorOnSurface" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/weekly_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:singleLine="true"
-                    android:ellipsize="end"
-                    style="?appBodyStyle"
-                    tools:ignore="HardcodedText" />
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_margin="5dp"
-            style="?appCardStyle">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:padding="12dp">
-
-                <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
-                    android:id="@+id/monthly_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/home_monthly"
-                    android:singleLine="true"
-                    android:ellipsize="end"
-                    style="?appSubtitleStyle" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="?attr/colorOnSurface" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/monthly_value"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:singleLine="true"
-                    android:ellipsize="end"
-                    style="?appBodyStyle"
-                    tools:ignore="HardcodedText" />
-
-            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_day_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="8dp"
-        style="?appCardStyle">
-
-        <LinearLayout
-            android:id="@+id/day_navigation"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="8dp">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/previous_day"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="@string/home_previous_day"
-                app:icon="@drawable/arrow_circle_left_48px"
-                style="?appImageButtonStyle" />
-
-            <LinearLayout
-                android:id="@+id/card_date_picker"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp">
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/current_day"
-                    style="?appSubtitleStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:text="Day"
-                    android:textAlignment="center"
-                    tools:ignore="HardcodedText" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/current_date"
-                    style="?appTitleStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="-5dp"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:text="%1$02d.%2$02d.%3$d"
-                    android:textAlignment="center"
-                    tools:ignore="HardcodedText" />
-
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/next_day"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="@string/home_next_day"
-                app:icon="@drawable/arrow_circle_right_48px"
-                tools:ignore="DuplicateSpeakableTextCheck"
-                style="?appImageButtonStyle" />
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_recyclerview_history"
+        style="?appCardStyle"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
         android:layout_marginHorizontal="16dp"
-        style="?appCardStyle">
+        android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerview_history"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:padding="8dp" />
 
         <LinearLayout
             android:id="@+id/layout_empty_history"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
             android:gravity="center"
-            android:padding="24dp"
+            android:orientation="vertical"
             android:visibility="gone">
 
-            <com.google.android.material.textview.MaterialTextView
+            <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                 android:id="@+id/empty_history_title"
+                style="?appTitleStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/home_no_entries"
                 android:gravity="center"
-                style="?appTitleStyle" />
+                android:text="@string/home_no_entries" />
 
-            <com.google.android.material.textview.MaterialTextView
+            <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                 android:id="@+id/empty_history_message"
+                style="?appBodyStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/home_no_entries_message"
                 android:gravity="center"
-                style="?appBodyStyle" />
+                android:text="@string/home_no_entries_message" />
 
         </LinearLayout>
 
@@ -289,11 +324,11 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_add_entry"
+        style="?appButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:contentDescription="@string/home_next_day"
-        android:text="@string/home_add_entry"
-        style="?appButtonStyle" />
+        android:layout_marginBottom="8dp"
+        android:text="@string/home_add_entry" />
 
 </LinearLayout>

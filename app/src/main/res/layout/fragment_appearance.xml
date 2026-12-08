@@ -9,26 +9,27 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="48dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
-            style="?appImageButtonStyle"
             app:icon="@drawable/arrow_circle_left_48px"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/settings_general_theme"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -40,9 +41,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:fitsSystemWindows="true">
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -50,62 +49,62 @@
             android:orientation="vertical">
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
                 android:layout_marginHorizontal="8dp"
+                android:layout_marginBottom="3dp"
                 android:text="@string/settings_general"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="8dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="8dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/settings_appearance_theme"
                         android:labelFor="@id/theme_dropdown"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_appearance_theme" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/theme_dropdown_layout"
+                        style="?appTextInputLayoutStyle"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:saveEnabled="false"
-                        app:hintEnabled="false"
                         app:endIconMode="dropdown_menu"
-                        style="?appTextInputLayoutStyle">
+                        app:hintEnabled="false">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/theme_dropdown"
+                            style="?appDropdownStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:maxLines="2"
-                            android:ellipsize="end"
-                            android:focusable="false"
                             android:clickable="true"
                             android:cursorVisible="false"
+                            android:ellipsize="end"
+                            android:focusable="false"
                             android:inputType="none"
+                            android:maxLines="2"
                             android:saveEnabled="false"
-                            app:simpleItems="@array/appearance_theme_options"
-                            style="?appDropdownStyle" />
+                            app:simpleItems="@array/appearance_theme_options" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -114,53 +113,53 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="8dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="8dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/settings_appearance_scheme"
                         android:labelFor="@id/scheme_dropdown"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_appearance_scheme" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/scheme_dropdown_layout"
+                        style="?appTextInputLayoutStyle"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:saveEnabled="false"
-                        app:hintEnabled="false"
                         app:endIconMode="dropdown_menu"
-                        style="?appTextInputLayoutStyle">
+                        app:hintEnabled="false">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/scheme_dropdown"
+                            style="?appDropdownStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:maxLines="2"
-                            android:ellipsize="end"
-                            android:focusable="false"
                             android:clickable="true"
                             android:cursorVisible="false"
+                            android:ellipsize="end"
+                            android:focusable="false"
                             android:inputType="none"
+                            android:maxLines="2"
                             android:saveEnabled="false"
-                            app:simpleItems="@array/appearance_scheme_options"
-                            style="?appDropdownStyle" />
+                            app:simpleItems="@array/appearance_scheme_options" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -169,53 +168,53 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="8dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="8dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/settings_appearance_start_page"
                         android:labelFor="@id/start_page_dropdown"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_appearance_start_page" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/start_page_dropdown_layout"
+                        style="?appTextInputLayoutStyle"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:saveEnabled="false"
-                        app:hintEnabled="false"
                         app:endIconMode="dropdown_menu"
-                        style="?appTextInputLayoutStyle">
+                        app:hintEnabled="false">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/start_page_dropdown"
+                            style="?appDropdownStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:maxLines="2"
-                            android:ellipsize="end"
-                            android:focusable="false"
                             android:clickable="true"
                             android:cursorVisible="false"
+                            android:ellipsize="end"
+                            android:focusable="false"
                             android:inputType="none"
+                            android:maxLines="2"
                             android:saveEnabled="false"
-                            app:simpleItems="@array/appearance_start_page_options"
-                            style="?appDropdownStyle" />
+                            app:simpleItems="@array/appearance_start_page_options" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -224,41 +223,41 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="3dp"
-                android:text="@string/settings_general_localization"
-                style="?appTitleStyle" />
+                android:text="@string/settings_general_localization" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/language_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/settings_general_language"
-                        android:src="@drawable/language_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/language_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -267,17 +266,17 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/settings_general_language"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/settings_general_language" />
 
                         <com.google.android.material.textview.MaterialTextView
                             android:id="@+id/language_service"
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="?appBodyStyle" />
+                            android:layout_height="wrap_content" />
 
                     </LinearLayout>
 
@@ -286,31 +285,31 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="3dp"
                 android:text="@string/settings_appearance_history_display"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="65dp"
                     android:gravity="center_vertical"
+                    android:minHeight="65dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -319,89 +318,89 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_appearance_interval_labels"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/settings_appearance_interval_labels" />
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="@string/settings_appearance_interval_labels_description"
-                            style="?appBodyStyle" />
+                            android:text="@string/settings_appearance_interval_labels_description" />
 
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/interval_labels_switch"
+                        style="?appSwitchStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:contentDescription="@string/settings_appearance_interval_labels"
-                        style="?appSwitchStyle" />
+                        android:contentDescription="@string/settings_appearance_interval_labels" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="3dp"
                 android:text="@string/settings_appearance_graph"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="8dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="8dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/settings_appearance_graph_style"
                         android:labelFor="@id/graph_dropdown"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_appearance_graph_style" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/graph_dropdown_layout"
+                        style="?appTextInputLayoutStyle"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:saveEnabled="false"
-                        app:hintEnabled="false"
                         app:endIconMode="dropdown_menu"
-                        style="?appTextInputLayoutStyle">
+                        app:hintEnabled="false">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/graph_dropdown"
+                            style="?appDropdownStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:maxLines="2"
-                            android:ellipsize="end"
-                            android:focusable="false"
                             android:clickable="true"
                             android:cursorVisible="false"
+                            android:ellipsize="end"
+                            android:focusable="false"
                             android:inputType="none"
+                            android:maxLines="2"
                             android:saveEnabled="false"
-                            app:simpleItems="@array/appearance_graph_style_options"
-                            style="?appDropdownStyle" />
+                            app:simpleItems="@array/appearance_graph_style_options" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -410,21 +409,22 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginBottom="5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="65dp"
                     android:gravity="center_vertical"
+                    android:minHeight="65dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -433,19 +433,19 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_appearance_graph_animate"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/settings_appearance_graph_animate" />
 
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/graph_animate_switch"
+                        style="?appSwitchStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:contentDescription="@string/settings_appearance_graph_style"
-                        style="?appSwitchStyle" />
+                        android:contentDescription="@string/settings_appearance_graph_style" />
 
                 </LinearLayout>
 

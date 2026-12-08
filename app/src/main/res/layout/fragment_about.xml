@@ -15,20 +15,20 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
-            style="?appImageButtonStyle"
             app:icon="@drawable/arrow_circle_left_48px"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/settings_about"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -38,10 +38,10 @@
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
+        style="?appCardStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
-        style="?appCardStyle">
+        android:layout_marginHorizontal="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -64,23 +64,23 @@
                 android:orientation="vertical">
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appSubtitleStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_name"
-                    style="?appSubtitleStyle" />
+                    android:text="@string/app_name" />
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appBodyStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_tagline"
-                    style="?appBodyStyle" />
+                    android:text="@string/app_tagline" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/app_version"
+                    style="?appCaptionStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/about_version"
-                    style="?appCaptionStyle" />
+                    android:text="@string/about_version" />
 
             </LinearLayout>
 
@@ -101,12 +101,12 @@
             android:orientation="vertical">
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:layout_marginHorizontal="8dp"
+                android:layout_marginTop="8dp"
                 android:text="@string/about_view"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <androidx.viewpager2.widget.ViewPager2
@@ -118,27 +118,27 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/platforms_page_indicator"
+                style="?appCaptionStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="1 / 4"
-                style="?appCaptionStyle"
                 tools:ignore="HardcodedText" />
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/about_contributors"
                 android:layout_marginHorizontal="8dp"
-                style="?appTitleStyle" />
+                android:text="@string/about_contributors" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/about_contributors_description"
+                style="?appBodyStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/about_contributors_description"
                 android:layout_marginHorizontal="8dp"
-                style="?appBodyStyle" />
+                android:text="@string/about_contributors_description" />
 
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/contributors_view_pager"
@@ -149,27 +149,27 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/contributors_page_indicator"
+                style="?appCaptionStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="1 / 8"
-                style="?appCaptionStyle"
                 tools:ignore="HardcodedText" />
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:text="@string/about_links"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/website_layout"
@@ -186,12 +186,12 @@
                     tools:ignore="TouchTargetSizeCheck">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/settings_about_website"
-                        android:src="@drawable/public_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/public_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -219,32 +219,32 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/changelog_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/settings_about_changelog"
-                        android:src="@drawable/history_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/history_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -253,17 +253,17 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/settings_about_changelog"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/settings_about_changelog" />
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/settings_about_changelog_description"
-                            style="?appBodyStyle" />
+                            android:text="@string/settings_about_changelog_description" />
 
                     </LinearLayout>
 
@@ -272,32 +272,32 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/translate_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/about_translations"
-                        android:src="@drawable/translate_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/translate_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -306,17 +306,17 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/about_translations"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/about_translations" />
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/about_translations_description"
-                            style="?appBodyStyle" />
+                            android:text="@string/about_translations_description" />
 
                     </LinearLayout>
 
@@ -325,32 +325,32 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginVertical="5dp"
-                style="?appCardStyle">
+                android:layout_marginVertical="5dp">
 
                 <LinearLayout
                     android:id="@+id/privacy_policy_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/about_privacy_policy"
-                        android:src="@drawable/policy_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/policy_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -383,12 +383,12 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/created_by"
+        style="?appSubtitleStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:layout_marginBottom="24dp"
         android:gravity="center"
-        android:text="@string/about_created_by"
-        style="?appSubtitleStyle" />
+        android:text="@string/about_created_by" />
 
 </LinearLayout>

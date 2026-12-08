@@ -3,20 +3,20 @@
     android:id="@+id/widget_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="5dp"
+    android:background="@color/widget_background"
     android:gravity="center"
-    android:background="@color/widget_background">
+    android:orientation="vertical"
+    android:padding="5dp">
 
     <ImageButton
         android:id="@+id/widget_add_new_entry_button"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="center"
+        android:background="@null"
         android:contentDescription="@string/home_add_entry"
-        android:src="@mipmap/ic_launcher"
         android:padding="0dp"
-        android:background="@null" />
+        android:src="@mipmap/ic_launcher" />
 
     <TextView
         android:id="@+id/widget_add_new_entry"
@@ -24,9 +24,9 @@
         android:layout_height="48dp"
         android:layout_gravity="center"
         android:gravity="center"
+        android:textColor="@color/legacy_success"
         android:textSize="32sp"
         android:textStyle="bold"
-        android:textColor="@color/legacy_success"
         android:visibility="gone" />
 
 </LinearLayout>

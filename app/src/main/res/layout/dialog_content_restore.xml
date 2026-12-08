@@ -1,31 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/open_file_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical">
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_selected_file"
+        style="?appBodyStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="0.9"
-        android:text="@string/restore_popup_file"
         android:ellipsize="end"
         android:singleLine="true"
-        style="?appBodyStyle"
+        android:text="@string/restore_popup_file"
         tools:ignore="VisualLintSystemUi" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/open_file"
+        style="?appButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_weight="0.1"
         android:text="@string/button_select"
-        style="?appButtonStyle"
         tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
 </LinearLayout>

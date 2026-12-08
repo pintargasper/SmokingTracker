@@ -48,7 +48,6 @@ class MainActivity : Base<ActivityMainBinding>(
         val state = runBlocking { viewModel.getState(context = this@MainActivity) }
 
         val fromOnboarding = intent.getBooleanExtra("onboarding_completed", false)
-
         PreferencesHelper.with(context = this, name = Preferences.Name.SETTINGS).let { preferences ->
             if (preferences.get(key = Preferences.Key.FIRST_RUN, defaultValue = true)) {
                 preferences.put(key = Preferences.Key.FIRST_RUN, false)

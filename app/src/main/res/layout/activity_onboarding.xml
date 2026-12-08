@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/onboarding"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/skip"
+        style="?appButtonTextFilledStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:layout_margin="5dp"
         android:text="@string/button_skip"
-        style="?appButtonTextFilledStyle"
         tools:ignore="VisualLintSystemUi" />
 
     <androidx.viewpager2.widget.ViewPager2
@@ -26,18 +25,18 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/onboarding_indicator"
+        style="?appTabStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        style="?appTabStyle" />
+        android:layout_gravity="center_horizontal" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/continues"
+        style="?appButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:minWidth="130dp"
         android:layout_gravity="center_horizontal"
-        android:text="@string/button_continue"
-        style="?appButtonStyle" />
+        android:minWidth="130dp"
+        android:text="@string/button_continue" />
 
 </LinearLayout>

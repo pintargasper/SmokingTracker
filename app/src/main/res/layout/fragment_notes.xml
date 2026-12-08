@@ -28,6 +28,7 @@
                 tools:ignore="HardcodedText,VisualLintSystemUi" />
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleSpecialStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -37,7 +38,6 @@
                 android:gravity="center"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:text="@string/more_tools_notes"
-                style="?appTitleSpecialStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <Space
@@ -60,24 +60,24 @@
                 android:id="@+id/layout_empty_notes"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
                 android:gravity="center"
+                android:orientation="vertical"
                 android:padding="24dp"
                 android:visibility="gone">
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/empty_notes_title"
+                    style="?appTitleStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/notes_no_entries"
-                    style="?appTitleStyle" />
+                    android:text="@string/notes_no_entries" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/empty_notes_message"
+                    style="?appBodyStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/notes_no_entries_message"
-                    style="?appBodyStyle" />
+                    android:text="@string/notes_no_entries_message" />
 
             </LinearLayout>
 

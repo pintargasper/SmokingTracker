@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/percentage"
+        style="?appBodyStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:ellipsize="end"
         android:gravity="center"
         android:maxLines="2"
-        android:ellipsize="end"
-        style="?appBodyStyle"
         tools:ignore="VisualLintSystemUi" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/popup_progress_bar"
+        style="?appProgressBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:indeterminate="false"
         android:max="100"
         android:progress="0"
-        app:trackThickness="20dp"
-        style="?appProgressBarStyle" />
+        app:trackThickness="20dp" />
 
 </LinearLayout>

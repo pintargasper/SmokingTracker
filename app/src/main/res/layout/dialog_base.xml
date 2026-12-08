@@ -1,40 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/dialog_container"
+    style="?appCardStyle"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    style="?appCardStyle">
+    android:layout_height="wrap_content">
 
     <com.gasperpintar.smokingtracker.ui.view.FocusAwareLayout
         android:id="@+id/dialog_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingVertical="8dp"
-        android:paddingHorizontal="16dp"
         android:focusable="true"
-        android:focusableInTouchMode="true">
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
+            style="?appTitleCenterStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
             android:gravity="center"
             android:maxLines="2"
-            android:ellipsize="end"
-            style="?appTitleCenterStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/message"
+            style="?appBodyStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:maxLines="2"
             android:ellipsize="end"
-            style="?appBodyStyle" />
+            android:gravity="center"
+            android:maxLines="2" />
 
         <FrameLayout
             android:id="@+id/dialog_content"
@@ -51,19 +50,19 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/close"
+                style="?appButtonTextStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/button_close"
-                style="?appButtonTextStyle" />
+                android:text="@string/button_close" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/confirm"
+                style="?appButtonTextFilledStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/button_confirm"
-                android:visibility="gone"
-                style="?appButtonTextFilledStyle" />
+                android:visibility="gone" />
 
         </LinearLayout>
 

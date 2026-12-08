@@ -9,26 +9,27 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="48dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
-            style="?appImageButtonStyle"
             app:icon="@drawable/arrow_circle_left_48px"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/settings_general_tracking"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -40,9 +41,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:fitsSystemWindows="true">
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -50,41 +49,41 @@
             android:orientation="vertical">
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginBottom="3dp"
                 android:text="@string/settings_general"
-                style="?appTitleStyle"
                 tools:ignore="VisualLintSystemUi" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/day_end_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/tracker_day_end_hour"
-                        android:src="@drawable/partly_cloudy_night_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/partly_cloudy_night_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -93,18 +92,18 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/tracker_day_end_hour"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/tracker_day_end_hour" />
 
                         <com.google.android.material.textview.MaterialTextView
                             android:id="@+id/day_end_value"
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:text="00:00"
-                            style="?appBodyStyle" />
+                            tools:text="00:00" />
 
                     </LinearLayout>
 
@@ -113,32 +112,32 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/elapsed_time_warning_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/tracker_elapsed_time_warning"
-                        android:src="@drawable/history_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/history_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -147,18 +146,18 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/tracker_elapsed_time_warning"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/tracker_elapsed_time_warning" />
 
                         <com.google.android.material.textview.MaterialTextView
                             android:id="@+id/elapsed_time_warning_value"
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:text="60 min"
-                            style="?appBodyStyle" />
+                            tools:text="60 min" />
 
                     </LinearLayout>
 
@@ -167,33 +166,33 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/trigger_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/trigger_image"
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/tracker_trigger"
-                        android:src="@drawable/ic_stat_name"
-                        style="?appImageStyle" />
+                        android:src="@drawable/ic_stat_name" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -202,18 +201,18 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/tracker_trigger"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/tracker_trigger" />
 
                         <com.google.android.material.textview.MaterialTextView
                             android:id="@+id/trigger_value"
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            tools:text="No reason"
-                            style="?appBodyStyle" />
+                            tools:text="No reason" />
 
                     </LinearLayout>
 
@@ -222,41 +221,41 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textview.MaterialTextView
+                style="?appTitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="3dp"
-                android:text="@string/tracker_finance"
-                style="?appTitleStyle" />
+                android:text="@string/tracker_finance" />
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginTop="5dp">
 
                 <LinearLayout
                     android:id="@+id/currency_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/tracker_currency"
-                        android:src="@drawable/currency_exchange_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/currency_exchange_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -265,17 +264,17 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/tracker_currency"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/tracker_currency" />
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/tracker_currency_description"
-                            style="?appBodyStyle" />
+                            android:text="@string/tracker_currency_description" />
 
                     </LinearLayout>
 
@@ -284,32 +283,33 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="5dp"
-                style="?appCardStyle">
+                android:layout_marginBottom="5dp">
 
                 <LinearLayout
                     android:id="@+id/costs_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="55dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
+                    android:minHeight="55dp"
                     android:orientation="horizontal"
+                    android:paddingVertical="12dp"
                     android:paddingStart="5dp"
-                    android:paddingEnd="12dp"
-                    android:paddingVertical="12dp">
+                    android:paddingEnd="12dp">
 
                     <com.google.android.material.imageview.ShapeableImageView
+                        style="?appImageStyle"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="@string/tracker_costs"
-                        android:src="@drawable/payments_48px"
-                        style="?appImageStyle" />
+                        android:src="@drawable/payments_48px" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -318,17 +318,17 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appSubtitleStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="2dp"
-                            android:text="@string/tracker_costs"
-                            style="?appSubtitleStyle" />
+                            android:text="@string/tracker_costs" />
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/tracker_costs_description"
-                            style="?appBodyStyle" />
+                            android:text="@string/tracker_costs_description" />
 
                     </LinearLayout>
 

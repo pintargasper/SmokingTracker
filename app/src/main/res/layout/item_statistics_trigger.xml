@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="horizontal"
     android:gravity="center_vertical"
+    android:orientation="horizontal"
     android:paddingVertical="8dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/trigger_icon"
+        style="?appImageStyle"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginEnd="8dp"
         android:contentDescription="@null"
-        style="?appImageStyle"
         tools:src="@drawable/psychology_48px" />
 
     <LinearLayout
@@ -29,42 +29,42 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.google.android.material.textview.MaterialTextView
+            <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                 android:id="@+id/trigger_name"
+                style="?appBodyStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                style="?appBodyStyle"
-                tools:text="Stress"
-                tools:ignore="VisualLintSystemUi" />
+                tools:ignore="VisualLintSystemUi"
+                tools:text="Stress" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/trigger_percentage"
+                style="?appSubtitleStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="end"
-                style="?appSubtitleStyle"
-                tools:text="35%"
-                tools:ignore="VisualLintSystemUi" />
+                tools:ignore="VisualLintSystemUi"
+                tools:text="35%" />
 
         </LinearLayout>
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/trigger_progress"
+            style="?appProgressBarStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:max="100"
-            style="?appProgressBarStyle"
             app:trackThickness="5dp"
             tools:progress="35" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/trigger_count"
+            style="?appCaptionStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            style="?appCaptionStyle"
             tools:text="24 cigarettes" />
 
     </LinearLayout>

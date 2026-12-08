@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -14,11 +13,11 @@
         android:orientation="vertical">
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:text="@string/statistics_title_cigarettes_section"
-            style="?appTitleStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <androidx.viewpager2.widget.ViewPager2
@@ -30,30 +29,30 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/cigarettes_page_indicator"
+            style="?appCaptionStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="1 / 6"
-            style="?appCaptionStyle"
             tools:ignore="HardcodedText" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:text="@string/statistics_title_money_section"
-            style="?appTitleStyle" />
+            android:text="@string/statistics_title_money_section" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/statistics_title_instructions"
+            style="?appBodyStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="8dp"
 
+            android:layout_marginHorizontal="8dp"
             android:gravity="start"
             android:text="@string/statistics_title_money_section_instructions"
-            android:visibility="visible"
-            style="?appBodyStyle" />
+            android:visibility="visible" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/money_view_pager"
@@ -64,11 +63,11 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/money_page_indicator"
+            style="?appCaptionStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="1 / 4"
-            style="?appCaptionStyle"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
