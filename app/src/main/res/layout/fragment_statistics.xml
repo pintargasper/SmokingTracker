@@ -15,15 +15,16 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
             app:icon="@drawable/arrow_circle_left_48px"
-            style="?appImageButtonStyle"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -33,7 +34,6 @@
             android:gravity="center"
             android:marqueeRepeatLimit="marquee_forever"
             android:text="@string/statistics_title"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -44,19 +44,19 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/statistics_tab_layout"
+        style="?appTabStyle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="?appTabStyle">
+        android:layout_height="wrap_content">
 
         <com.google.android.material.tabs.TabItem
-            android:text="@string/statistics_basic"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_width="match_parent"/>
+            android:text="@string/statistics_basic" />
 
         <com.google.android.material.tabs.TabItem
-            android:text="@string/insight_forecast"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_width="match_parent"/>
+            android:text="@string/insight_forecast" />
 
     </com.google.android.material.tabs.TabLayout>
 

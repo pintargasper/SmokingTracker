@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -16,8 +15,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:gravity="center"
+            android:orientation="horizontal"
             tools:ignore="VisualLintBounds">
 
             <DatePicker
@@ -39,34 +38,34 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/trigger_label"
+        style="?appBodyStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:labelFor="@+id/trigger_dropdown"
-        android:text="@string/statistics_triggers_description"
-        style="?appBodyStyle" />
+        android:text="@string/statistics_triggers_description" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/trigger_input_layout"
+        style="?appTextInputLayoutStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:hintEnabled="false"
         app:endIconMode="dropdown_menu"
-        style="?appTextInputLayoutStyle">
+        app:hintEnabled="false">
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:id="@+id/trigger_dropdown"
+            style="?appDropdownStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:focusable="false"
             android:clickable="true"
             android:cursorVisible="false"
-            android:inputType="none"
             android:dropDownHeight="200dp"
+            android:ellipsize="end"
+            android:focusable="false"
+            android:inputType="none"
+            android:maxLines="1"
             app:simpleItems="@array/trigger_options"
-            style="?appDropdownStyle"
             tools:ignore="VisualLintTextFieldSize" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -75,26 +74,26 @@
         android:id="@+id/lent_cigarette_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/lent_label"
+            style="?appBodyStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/edit_popup_lent"
+            android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
-            android:ellipsize="end"
-            style="?appBodyStyle" />
+            android:text="@string/edit_popup_lent" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/lent_checkbox"
+            style="?appCheckBoxStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            style="?appCheckBoxStyle" />
+            android:layout_marginStart="8dp" />
 
     </LinearLayout>
 
