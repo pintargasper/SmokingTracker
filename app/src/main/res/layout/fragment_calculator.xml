@@ -9,21 +9,23 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
+        android:minHeight="48dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
             app:icon="@drawable/arrow_circle_left_48px"
-            style="?appImageButtonStyle"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -33,7 +35,6 @@
             android:gravity="center"
             android:marqueeRepeatLimit="marquee_forever"
             android:text="@string/more_tools_calculator"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -46,14 +47,16 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
         android:scrollbars="vertical">
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_calculator"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="8dp"
-            style="?appCardStyle">
+            android:layout_marginHorizontal="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -62,54 +65,54 @@
                 android:padding="8dp">
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appSubtitleStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/calculator_consumption"
-                    style="?appSubtitleStyle" />
+                    android:text="@string/calculator_consumption" />
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appBodyStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/calculator_consumption_details"
-                    style="?appBodyStyle" />
+                    android:text="@string/calculator_consumption_details" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="?appTextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/calculator_per_day"
-                    style="?appTextInputLayoutStyle">
+                    android:hint="@string/calculator_per_day">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_daily_cigarettes"
+                        style="?appEditTextStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="number"
-                        style="?appEditTextStyle"
                         tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="?appTextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/calculator_per_pack"
-                    style="?appTextInputLayoutStyle">
+                    android:hint="@string/calculator_per_pack">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_cigarettes_per_pack"
+                        style="?appEditTextStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="number"
-                        style="?appEditTextStyle"
                         tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="?appTextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/calculator_price"
-                    style="?appTextInputLayoutStyle">
+                    android:hint="@string/calculator_price">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_pack_price"
@@ -123,16 +126,16 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appSubtitleStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/calculator_period"
-                    style="?appSubtitleStyle" />
+                    android:text="@string/calculator_period" />
 
                 <com.google.android.material.textview.MaterialTextView
+                    style="?appBodyStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/calculator_period_details"
-                    style="?appBodyStyle"
                     tools:ignore="HardcodedText" />
 
                 <LinearLayout
@@ -148,25 +151,25 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/calculator_from"
-                            style="?appBodyStyle" />
+                            android:text="@string/calculator_from" />
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="?appTextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="@string/calculator_start_date"
-                            style="?appTextInputLayoutStyle">
+                            android:hint="@string/calculator_start_date">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/input_start_date"
+                                style="?appEditTextStyle"
                                 android:layout_width="match_parent"
                                 android:layout_height="55dp"
                                 android:clickable="true"
                                 android:focusable="false"
                                 android:inputType="none"
-                                style="?appEditTextStyle"
                                 tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                         </com.google.android.material.textfield.TextInputLayout>
@@ -184,25 +187,25 @@
                         android:orientation="vertical">
 
                         <com.google.android.material.textview.MaterialTextView
+                            style="?appBodyStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/calculator_to"
-                            style="?appBodyStyle" />
+                            android:text="@string/calculator_to" />
 
                         <com.google.android.material.textfield.TextInputLayout
+                            style="?appTextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="@string/calculator_end_date"
-                            style="?appTextInputLayoutStyle">
+                            android:hint="@string/calculator_end_date">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/input_end_date"
+                                style="?appEditTextStyle"
                                 android:layout_width="match_parent"
                                 android:layout_height="55dp"
                                 android:clickable="true"
                                 android:focusable="false"
                                 android:inputType="none"
-                                style="?appEditTextStyle"
                                 tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                         </com.google.android.material.textfield.TextInputLayout>
@@ -213,11 +216,11 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_calculate"
+                    style="?appButtonStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/button_calculate"
-                    style="?appButtonStyle"
                     tools:ignore="VisualLintButtonSize" />
 
             </LinearLayout>
