@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/language_inner_options_container"
     android:layout_width="match_parent"
@@ -18,102 +17,102 @@
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_system"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/language_popup_check_box_system"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="@string/language_popup_check_box_system"
             tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_german"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Deutsch"
-            android:maxWidth="300dp"
             android:checked="true"
-            style="?appCheckBoxStyle"
+            android:maxWidth="300dp"
+            android:text="Deutsch"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_english"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="English"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="English"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_french"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Français"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Français"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_hungarian"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Magyar"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Magyar"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_slovenian"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Slovenščina"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Slovenščina"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_serbian_cyrillic_script"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Српски"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Српски"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_serbian_latin_script"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Srpski"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Srpski"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_ukrainian"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Українська"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="Українська"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_chinese_traditional"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="繁體中文"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="繁體中文"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_chinese_simplified"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="简体中文"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="简体中文"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
     </LinearLayout>

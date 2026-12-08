@@ -1,132 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_height="wrap_content">
 
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/label_total_costs"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/result_scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/calculator_result_total"
-        style="?appSubtitleStyle"
-        tools:ignore="VisualLintSystemUi" />
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="ifContentScrolls"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/total_costs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="?appTitleSpecialStyle"
-        tools:ignore="VisualLintSystemUi" />
-
-    <View
-        android:id="@+id/view_divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginBottom="4dp"
-        android:background="?attr/colorOutline" />
-
-    <LinearLayout
-        android:id="@+id/layout_cost_per_cigarette"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingVertical="12dp">
-
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/label_cost_per_cigarette"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/calculator_result_cost"
-            style="?appSubtitleStyle" />
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/cost_per_cigarette"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            style="?appBodyStyle" />
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/label_total_costs"
+                style="?appSubtitleStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/calculator_result_total"
+                tools:ignore="VisualLintSystemUi" />
 
-    </LinearLayout>
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/total_costs"
+                style="?appTitleSpecialStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:ignore="VisualLintSystemUi" />
 
-    <LinearLayout
-        android:id="@+id/layout_average_cost"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingVertical="12dp">
+            <View
+                android:id="@+id/view_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="4dp"
+                android:background="?attr/colorOutline" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/label_average_cost"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/calculator_result_average_cost"
-            style="?appSubtitleStyle" />
+            <LinearLayout
+                android:id="@+id/layout_cost_per_cigarette"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/average_cost_per_hour"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            style="?appBodyStyle" />
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_cost_per_cigarette"
+                    style="?appSubtitleStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/calculator_result_cost" />
 
-    </LinearLayout>
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/cost_per_cigarette"
+                    style="?appBodyStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end" />
 
-    <LinearLayout
-        android:id="@+id/layout_time_spent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingVertical="12dp">
+            </LinearLayout>
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/label_time_spent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/calculator_result_time_spent"
-            style="?appSubtitleStyle" />
+            <LinearLayout
+                android:id="@+id/layout_average_cost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/time_spent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            style="?appBodyStyle" />
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_average_cost"
+                    style="?appSubtitleStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/calculator_result_average_cost" />
 
-    </LinearLayout>
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/average_cost_per_hour"
+                    style="?appBodyStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end" />
 
-    <LinearLayout
-        android:id="@+id/layout_average_time_per_cigarette"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingTop="12dp">
+            </LinearLayout>
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/label_average_time_per_cigarette"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/calculator_result_average_time"
-            style="?appSubtitleStyle" />
+            <LinearLayout
+                android:id="@+id/layout_time_spent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/popup_result_average_time_per_cigarette"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            android:text="@string/calculator_result_estimated_time"
-            style="?appBodyStyle" />
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_time_spent"
+                    style="?appSubtitleStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/calculator_result_time_spent" />
 
-    </LinearLayout>
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/time_spent"
+                    style="?appBodyStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end" />
 
-</LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layout_average_time_per_cigarette"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="12dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_average_time_per_cigarette"
+                    style="?appSubtitleStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/calculator_result_average_time" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/popup_result_average_time_per_cigarette"
+                    style="?appBodyStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="@string/calculator_result_estimated_time" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

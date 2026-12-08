@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -15,17 +13,17 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_graph_daily"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:layout_marginHorizontal="16dp"
-            style="?appCardStyle">
+            android:layout_marginTop="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <com.gasperpintar.smokingtracker.ui.view.chart.LineChartView
@@ -33,12 +31,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="240dp" />
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/graph_controls_daily"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
                     android:padding="4dp">
 
                     <com.google.android.material.button.MaterialButton
@@ -47,16 +43,32 @@
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_previous"
+                        android:inset="0dp"
+                        android:minWidth="0dp"
                         app:icon="@drawable/arrow_circle_left_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/current_date_daily"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="DuplicateSpeakableTextCheck" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/current_date_daily"
-                        android:layout_width="180dp"
-                        android:layout_height="48dp"
-                        android:text="%02d.%02d.%04d"
                         style="?appTitleCenterStyle"
-                        tools:ignore="HardcodedText,TextSizeCheck" />
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/next_graph_daily"
+                        app:layout_constraintStart_toEndOf="@id/previous_graph_daily"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="TextSizeCheck"
+                        tools:text="December 6" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/next_graph_daily"
@@ -64,10 +76,16 @@
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_next"
+                        android:inset="0dp"
+                        android:minWidth="0dp"
                         app:icon="@drawable/arrow_circle_right_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_date_daily"
+                        app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="DuplicateSpeakableTextCheck" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
 
@@ -75,17 +93,17 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_graph_weekly"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
             android:layout_marginHorizontal="16dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <com.gasperpintar.smokingtracker.ui.view.chart.LineChartView
@@ -93,38 +111,59 @@
                     android:layout_width="match_parent"
                     android:layout_height="240dp" />
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/graph_controls_weekly"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
                     android:padding="4dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/previous_graph_weekly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_previous"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_left_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_left_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/current_date_weekly"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/current_date_weekly"
-                        android:layout_width="180dp"
-                        android:layout_height="48dp"
-                        tools:text="%1$d.%2$d/%3$d.%4$d %5$d"
+                        style="?appTitleCenterStyle"
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/next_graph_weekly"
+                        app:layout_constraintStart_toEndOf="@id/previous_graph_weekly"
+                        app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="TextSizeCheck"
-                        style="?appTitleCenterStyle" />
+                        tools:text="11/30 - 12/06" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/next_graph_weekly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_next"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_right_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_right_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_date_weekly"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
 
@@ -132,17 +171,17 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_graph_monthly"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
             android:layout_marginHorizontal="16dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <com.gasperpintar.smokingtracker.ui.view.chart.LineChartView
@@ -150,55 +189,76 @@
                     android:layout_width="match_parent"
                     android:layout_height="270dp" />
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/graph_controls_monthly"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
                     android:padding="4dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/previous_graph_monthly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_previous"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_left_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_left_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/current_date_monthly"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/current_date_monthly"
-                        android:layout_width="180dp"
-                        android:layout_height="48dp"
-                        tools:text="%1$s %2$d"
-                        style="?appTitleCenterStyle" />
+                        style="?appTitleCenterStyle"
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/next_graph_monthly"
+                        app:layout_constraintStart_toEndOf="@id/previous_graph_monthly"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="%1$s %2$d" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/next_graph_monthly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_next"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_right_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_right_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_date_monthly"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="8dp"
             android:layout_marginHorizontal="16dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
                 <com.gasperpintar.smokingtracker.ui.view.chart.LineChartView
@@ -206,38 +266,58 @@
                     android:layout_width="match_parent"
                     android:layout_height="240dp" />
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/graph_controls_yearly"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
                     android:padding="4dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/previous_graph_yearly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_previous"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_left_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_left_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/current_date_yearly"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
                         android:id="@+id/current_date_yearly"
-                        android:layout_width="180dp"
-                        android:layout_height="48dp"
-                        tools:text="%1$d"
-                        style="?appTitleCenterStyle" />
+                        style="?appTitleCenterStyle"
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:ellipsize="end"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/next_graph_yearly"
+                        app:layout_constraintStart_toEndOf="@id/previous_graph_yearly"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="%1$d" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/next_graph_yearly"
+                        style="?appImageButtonStyle"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:contentDescription="@string/graph_next"
-                        style="?appImageButtonStyle"
-                        app:icon="@drawable/arrow_circle_right_48px" />
+                        android:inset="0dp"
+                        android:minWidth="0dp"
+                        app:icon="@drawable/arrow_circle_right_48px"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_date_yearly"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
 

@@ -10,6 +10,7 @@ import com.gasperpintar.smokingtracker.databinding.FragmentStatisticsTriggersBin
 import com.gasperpintar.smokingtracker.di.ModelFactory
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.ui.fragment.Base
+import com.gasperpintar.smokingtracker.ui.view.MarqueeTextView
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.progressindicator.LinearProgressIndicator
@@ -52,7 +53,7 @@ class TriggersFragment : Base<FragmentStatisticsTriggersBinding>(
             val title = getString(TriggerJson.Title.valueOf(trigger.type.name).stringResource)
             val icon = TriggerJson.Icon.valueOf(trigger.type.name).drawableResource
 
-            item.findViewById<MaterialTextView>(R.id.trigger_name).text = title
+            item.findViewById<MarqueeTextView>(R.id.trigger_name).text = title
             item.findViewById<ShapeableImageView>(R.id.trigger_icon).setImageResource(icon)
             item.findViewById<MaterialTextView>(R.id.trigger_count).text = resources.getQuantityString(
                 R.plurals.achieved_times,

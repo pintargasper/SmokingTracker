@@ -4,58 +4,58 @@
     android:id="@+id/more"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical">
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginEnd="8dp"
-        android:orientation="vertical"
+        android:layout_weight="1"
         android:gravity="center_vertical"
-        android:paddingVertical="6dp"
+        android:minHeight="50dp"
+        android:orientation="vertical"
         android:paddingHorizontal="10dp"
-        android:minHeight="50dp">
+        android:paddingVertical="6dp">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/timer_label"
+            style="?appSubtitleStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="?appSubtitleStyle"
-            tools:text="14:35"
-            tools:ignore="VisualLintSystemUi" />
+            tools:ignore="VisualLintSystemUi"
+            tools:text="14:35" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/interval_label"
+            style="?appCaptionStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:visibility="gone"
-            style="?appCaptionStyle"
+            tools:ignore="VisualLintSystemUi"
             tools:text="2 h 15 min"
-            tools:visibility="visible"
-            tools:ignore="VisualLintSystemUi" />
+            tools:visibility="visible" />
 
     </LinearLayout>
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/lent"
+        style="?appImageStyle"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:padding="4dp"
-        android:visibility="gone"
         android:src="@drawable/hand_package_48px"
-        style="?appImageStyle"
-        tools:visibility="visible"
-        tools:ignore="VisualLintSystemUi" />
+        android:visibility="gone"
+        tools:ignore="VisualLintSystemUi"
+        tools:visibility="visible" />
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/trigger_icon"
+        style="?appImageStyle"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:visibility="gone"
-        style="?appImageStyle"
         tools:src="@drawable/ic_stat_name"
         tools:visibility="visible" />
 

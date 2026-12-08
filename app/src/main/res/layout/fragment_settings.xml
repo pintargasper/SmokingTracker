@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
     tools:context=".ui.fragment.SettingsFragment">
 
     <LinearLayout
@@ -14,41 +11,41 @@
         android:orientation="vertical">
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:layout_marginBottom="3dp"
             android:text="@string/settings_general"
-            style="?appTitleStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/theme_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_general_theme"
-                    android:src="@drawable/palette_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/palette_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -57,17 +54,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_general_theme"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_general_theme" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_general_appearance_description"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_general_appearance_description" />
 
                 </LinearLayout>
 
@@ -76,32 +73,32 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/notifications_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_general_notifications"
-                    android:src="@drawable/notification_settings_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/notification_settings_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -110,17 +107,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_general_notifications"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_general_notifications" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_general_notifications_description"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_general_notifications_description" />
 
                 </LinearLayout>
 
@@ -129,32 +126,32 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/tracking_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_general_tracking"
-                    android:src="@drawable/timer_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/timer_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -163,17 +160,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_general_tracking"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_general_tracking" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_general_tracking_description"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_general_tracking_description" />
 
                 </LinearLayout>
 
@@ -182,32 +179,32 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/widgets_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_general_widgets"
-                    android:src="@drawable/widgets_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/widgets_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -216,17 +213,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_general_widgets"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_general_widgets" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_general_widgets_description"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_general_widgets_description" />
 
                 </LinearLayout>
 
@@ -235,42 +232,42 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="3dp"
-            android:text="@string/settings_data"
-            style="?appTitleStyle" />
+            android:text="@string/settings_data" />
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/backup_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_data_backup"
                     android:src="@drawable/download_48px"
-                    tools:ignore="ImageContrastCheck"
-                    style="?appImageStyle" />
+                    tools:ignore="ImageContrastCheck" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -279,17 +276,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_data_backup"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_data_backup" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_data_backup_text"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_data_backup_text" />
 
                 </LinearLayout>
 
@@ -298,32 +295,32 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
-            android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginTop="5dp">
 
             <LinearLayout
                 android:id="@+id/restore_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="55dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="55dp"
                 android:orientation="horizontal"
+                android:paddingVertical="12dp"
                 android:paddingStart="5dp"
-                android:paddingEnd="12dp"
-                android:paddingVertical="12dp">
+                android:paddingEnd="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_data_restore"
-                    android:src="@drawable/upload_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/upload_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -332,17 +329,17 @@
                     android:orientation="vertical">
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/settings_data_restore"
-                        style="?appSubtitleStyle" />
+                        android:text="@string/settings_data_restore" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/settings_data_restore_text"
-                        style="?appBodyStyle" />
+                        android:text="@string/settings_data_restore_text" />
 
                 </LinearLayout>
 
@@ -351,20 +348,21 @@
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="3dp"
-            android:text="@string/settings_support"
-            style="?appTitleStyle" />
+            android:text="@string/settings_support" />
 
         <com.google.android.material.card.MaterialCardView
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:layout_marginTop="5dp"
-            style="?appCardStyle">
+            android:layout_marginBottom="5dp">
 
             <LinearLayout
                 android:id="@+id/about_layout"
@@ -381,12 +379,12 @@
                 tools:ignore="TouchTargetSizeCheck">
 
                 <com.google.android.material.imageview.ShapeableImageView
+                    style="?appImageStyle"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="5dp"
                     android:contentDescription="@string/settings_about"
-                    android:src="@drawable/info_48px"
-                    style="?appImageStyle" />
+                    android:src="@drawable/info_48px" />
 
                 <LinearLayout
                     android:layout_width="0dp"

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.gasperpintar.smokingtracker.ui.view.FocusAwareLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.gasperpintar.smokingtracker.ui.view.FocusAwareLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -16,8 +15,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="12dp">
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -27,25 +26,25 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/text_start_date_label"
+                style="?appBodyStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/calculator_from"
-                style="?appBodyStyle" />
+                android:text="@string/calculator_from" />
 
             <com.google.android.material.textfield.TextInputLayout
+                style="?appTextInputLayoutStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/calculator_start_date"
-                style="?appTextInputLayoutStyle">
+                android:hint="@string/calculator_start_date">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_start_date"
+                    style="?appEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
-                    android:focusable="false"
                     android:clickable="true"
+                    android:focusable="false"
                     android:inputType="none"
-                    style="?appEditTextStyle"
                     tools:ignore="VisualLintTextFieldSize" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -64,25 +63,25 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/text_end_date_label"
+                style="?appBodyStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/calculator_to"
-                style="?appBodyStyle" />
+                android:text="@string/calculator_to" />
 
             <com.google.android.material.textfield.TextInputLayout
+                style="?appTextInputLayoutStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/calculator_end_date"
-                style="?appTextInputLayoutStyle">
+                android:hint="@string/calculator_end_date">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_end_date"
+                    style="?appEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
-                    android:focusable="false"
                     android:clickable="true"
+                    android:focusable="false"
                     android:inputType="none"
-                    style="?appEditTextStyle"
                     tools:ignore="VisualLintTextFieldSize" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -92,19 +91,19 @@
     </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        style="?appTextInputLayoutStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/costs_popup"
-        style="?appTextInputLayoutStyle"
         tools:ignore="HardcodedText,VisualLintTextFieldSize">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_pack_price"
+            style="?appEditTextStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="numberDecimal"
             android:autofillHints="0.00"
-            style="?appEditTextStyle"
+            android:inputType="numberDecimal"
             tools:ignore="VisualLintTextFieldSize" />
 
     </com.google.android.material.textfield.TextInputLayout>

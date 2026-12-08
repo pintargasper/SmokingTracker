@@ -4,34 +4,34 @@
     android:id="@+id/widget_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/widget_background"
     android:orientation="vertical"
-    android:weightSum="4"
     android:padding="16dp"
-    android:background="@color/widget_background">
+    android:weightSum="4">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:baselineAligned="false"
+        android:orientation="horizontal"
         tools:ignore="UselessParent">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginEnd="4dp">
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/widget_daily_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:singleLine="true"
                 android:text="@string/home_daily"
-                android:textColor="@color/widget"
-                android:singleLine="true" />
+                android:textColor="@color/widget" />
 
             <TextView
                 android:id="@+id/widget_daily_value"
@@ -45,20 +45,20 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="4dp"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginHorizontal="4dp">
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/widget_weekly_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:singleLine="true"
                 android:text="@string/home_weekly"
-                android:textColor="@color/widget"
-                android:singleLine="true" />
+                android:textColor="@color/widget" />
 
             <TextView
                 android:id="@+id/widget_weekly_value"
@@ -72,20 +72,20 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginStart="4dp">
+            android:orientation="vertical"
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/widget_monthly_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:singleLine="true"
                 android:text="@string/home_monthly"
-                android:textColor="@color/widget"
-                android:singleLine="true" />
+                android:textColor="@color/widget" />
 
             <TextView
                 android:id="@+id/widget_monthly_value"
@@ -99,11 +99,11 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:gravity="center"
-            android:padding="8dp"
-            android:layout_marginStart="4dp">
+            android:padding="8dp">
 
             <TextView
                 android:id="@+id/widget_add_new_entry"

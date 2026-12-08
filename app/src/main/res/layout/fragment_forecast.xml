@@ -15,25 +15,23 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_back"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:contentDescription="Back to previous screen"
             app:icon="@drawable/arrow_circle_left_48px"
-            style="?appImageButtonStyle"
             tools:ignore="HardcodedText,VisualLintSystemUi" />
 
         <com.google.android.material.textview.MaterialTextView
+            style="?appTitleSpecialStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:ellipsize="marquee"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
+            android:ellipsize="end"
             android:gravity="center"
-            android:marqueeRepeatLimit="marquee_forever"
+            android:maxLines="2"
             android:text="@string/more_progress_insights"
-            style="?appTitleSpecialStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <Space
@@ -52,35 +50,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="16dp">
+            android:paddingBottom="8dp">
 
             <com.google.android.material.card.MaterialCardView
+                style="?appCardStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="8dp"
-                style="?appCardStyle">
+                android:layout_marginBottom="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="8dp">
 
                     <com.gasperpintar.smokingtracker.ui.view.chart.ForecastChartView
                         android:id="@+id/forecast_graph_view"
                         android:layout_width="match_parent"
                         android:layout_height="260dp" />
 
-                    <LinearLayout
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginBottom="4dp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
+                        android:paddingVertical="4dp">
 
                         <LinearLayout
+                            android:id="@+id/legend_history_group"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
@@ -94,18 +90,18 @@
                                 android:backgroundTint="?appChartColor" />
 
                             <com.google.android.material.textview.MaterialTextView
+                                style="?appBodyStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="5dp"
-                                android:text="@string/insight_forecast_history"
-                                style="?appBodyStyle" />
+                                android:text="@string/insight_forecast_history" />
 
                         </LinearLayout>
 
                         <LinearLayout
+                            android:id="@+id/legend_forecast_group"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="20dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
 
@@ -117,18 +113,18 @@
                                 android:backgroundTint="?appChartColor" />
 
                             <com.google.android.material.textview.MaterialTextView
+                                style="?appBodyStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="5dp"
-                                android:text="@string/insight_forecast"
-                                style="?appBodyStyle" />
+                                android:text="@string/insight_forecast" />
 
                         </LinearLayout>
 
                         <LinearLayout
+                            android:id="@+id/legend_uncertainty_group"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="20dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
 
@@ -140,24 +136,38 @@
                                 android:backgroundTint="?appChartColor" />
 
                             <com.google.android.material.textview.MaterialTextView
+                                style="?appBodyStyle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="5dp"
-                                android:text="@string/insight_forecast_uncertainty"
-                                style="?appBodyStyle" />
+                                android:text="@string/insight_forecast_uncertainty" />
 
                         </LinearLayout>
 
-                    </LinearLayout>
+                        <androidx.constraintlayout.helper.widget.Flow
+                            android:id="@+id/forecast_legend_flow"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            app:constraint_referenced_ids="legend_history_group,legend_forecast_group,legend_uncertainty_group"
+                            app:flow_horizontalAlign="center"
+                            app:flow_horizontalGap="16dp"
+                            app:flow_horizontalStyle="packed"
+                            app:flow_verticalAlign="center"
+                            app:flow_verticalGap="4dp"
+                            app:flow_wrapMode="chain"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:gravity="center"
                         android:padding="4dp"
-                        android:text="@string/statistics_forecast_info"
-                        style="?appBodyStyle" />
+                        android:text="@string/statistics_forecast_info" />
 
                 </LinearLayout>
 

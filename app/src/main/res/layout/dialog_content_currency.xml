@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -16,67 +15,78 @@
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_euro"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/currency_check_box_euro"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="@string/currency_check_box_euro"
             tools:ignore="VisualLintButtonSize,VisualLintSystemUi" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_dollar"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/currency_check_box_dollar"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="@string/currency_check_box_dollar"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/checkbox_pound"
+            style="?appCheckBoxStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/currency_check_box_pound"
             android:maxWidth="300dp"
-            style="?appCheckBoxStyle"
+            android:text="@string/currency_check_box_pound"
             tools:ignore="HardcodedText,VisualLintButtonSize" />
 
-        <LinearLayout
-            android:id="@+id/custom_currency_input_container"
-            android:layout_width="wrap_content"
+        <HorizontalScrollView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:scrollbars="none">
 
-            <com.google.android.material.checkbox.MaterialCheckBox
-                android:id="@+id/checkbox_custom"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:id="@+id/custom_currency_input_container"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/currency_check_box_custom"
-                style="?appCheckBoxStyle"
-                tools:ignore="HardcodedText,VisualLintButtonSize" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/custom_currency_input"
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:hint="@string/currency_check_box_edit_description"
-                style="?appTextInputLayoutStyle">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/input_custom_currency"
-                    android:layout_width="match_parent"
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/checkbox_custom"
+                    style="?appCheckBoxStyle"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:autofillHints="none"
-                    android:inputType="text"
+                    android:text="@string/currency_check_box_custom"
+                    tools:ignore="HardcodedText,VisualLintButtonSize" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/custom_currency_input"
+                    style="?appTextInputLayoutStyle"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    style="?appEditTextStyle" />
+                    android:hint="@string/currency_check_box_edit_description">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_custom_currency"
+                        style="?appEditTextStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="none"
+                        android:gravity="center_vertical"
+                        android:inputType="text"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        tools:ignore="TextContrastCheck" />
 
-        </LinearLayout>
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
 
     </LinearLayout>
 

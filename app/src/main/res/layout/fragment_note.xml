@@ -15,6 +15,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title_header"
+            style="?appTitleStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -22,17 +23,16 @@
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:text="@string/notes_add"
-            style="?appTitleStyle"
             tools:ignore="VisualLintSystemUi" />
 
         <ImageButton
             android:id="@+id/close"
+            style="?appImageButtonStyle"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginEnd="8dp"
             android:contentDescription="Close"
             android:src="@drawable/close_48px"
-            style="?appImageButtonStyle"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
@@ -49,11 +49,11 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_add_note"
+            style="?appCardStyle"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginBottom="8dp"
             android:layout_marginHorizontal="8dp"
-            style="?appCardStyle">
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -118,67 +118,67 @@
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/slider_emotion"
+                    style="?appSliderStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginBottom="8dp"
+                    android:stepSize="1"
                     android:value="3"
                     android:valueFrom="1"
-                    android:valueTo="5"
-                    android:stepSize="1"
-                    style="?appSliderStyle" />
+                    android:valueTo="5" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="?appTextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
                     android:hint="@string/notes_title"
-                    style="?appTextInputLayoutStyle"
                     tools:ignore="HardcodedText,VisualLintTextFieldSize">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_title"
+                        style="?appEditTextStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
                         android:autofillHints="title"
                         android:inputType="text"
-                        style="?appEditTextStyle"
-                        tools:ignore="VisualLintTextFieldSize" />
+                        android:minHeight="48dp"
+                        tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="?appTextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:hint="@string/notes_content"
-                    style="?appTextInputLayoutStyle"
                     tools:ignore="HardcodedText,VisualLintTextFieldSize">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_content"
+                        style="?appEditTextStyle"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:minHeight="144dp"
-                        android:gravity="top|start"
                         android:autofillHints="description"
+                        android:gravity="top|start"
                         android:inputType="textMultiLine|textCapSentences"
-                        android:scrollbars="vertical"
+                        android:minHeight="144dp"
                         android:overScrollMode="ifContentScrolls"
-                        style="?appEditTextStyle"
-                        tools:ignore="VisualLintTextFieldSize" />
+                        android:scrollbars="vertical"
+                        tools:ignore="VisualLintTextFieldSize,TextContrastCheck" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/save"
+                    style="?appButtonStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
                     android:layout_marginVertical="8dp"
                     android:text="@string/button_save"
-                    style="?appButtonStyle"
                     app:backgroundTint="?appButtonBackground"
                     app:elevationOverlayEnabled="false"
                     tools:ignore="VisualLintButtonSize,TextContrastCheck" />
