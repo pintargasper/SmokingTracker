@@ -4,15 +4,27 @@ import com.gasperpintar.smokingtracker._interface.IIdentifiable
 import com.gasperpintar.smokingtracker.database.entity.History
 import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
+import com.google.gson.annotations.SerializedName
 import java.time.LocalDateTime
 
 data class HistoryEntry(
     @get:Override
+    @SerializedName(value = "id")
     override val id: Long,
+
+    @SerializedName(value = "isLent")
     val isLent: Boolean,
+
+    @SerializedName(value = "createdAt")
     val createdAt: LocalDateTime,
+
+    @SerializedName(value = "timerLabel")
     val timerLabel: String = "",
+
+    @SerializedName(value = "trigger")
     val trigger: TriggerJson.Type,
+
+    @SerializedName(value = "interval")
     val interval: Long? = null
 ): IIdentifiable {
     companion object {

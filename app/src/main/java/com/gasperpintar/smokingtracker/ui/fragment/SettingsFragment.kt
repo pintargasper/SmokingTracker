@@ -23,7 +23,6 @@ import com.gasperpintar.smokingtracker.provider.QuickAddWidget
 import com.gasperpintar.smokingtracker.provider.StatsQuickAddWidget
 import com.gasperpintar.smokingtracker.provider.StatsWidget
 import com.gasperpintar.smokingtracker.type.Widget
-import com.gasperpintar.smokingtracker.ui.bar.LoadingDialog
 import com.gasperpintar.smokingtracker.ui.dialog.DialogManager
 import com.gasperpintar.smokingtracker.utils.FileHelper
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
@@ -128,7 +127,6 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
             DialogManager.showRestoreDialog(context = requireActivity()) { openFile, confirm, dismiss, textView ->
                 when {
                     openFile != null -> importDocumentLauncher.launch(arrayOf(mimeType))
-
                     confirm != null -> restoreFile()
                     dismiss != null -> {
                         if (::selectedFile.isInitialized) {
@@ -167,20 +165,21 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
     private fun restoreFile() {
         if (!::selectedFile.isInitialized) return
         val uri = selectedFile.tag as? Uri ?: return
-        val dialog = DialogManager.showLoadingDialog(context = requireActivity()).apply {
-            setProgressType(LoadingDialog.ProgressType.RESTORE)
-        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.restoreFile(
                 context = requireActivity(),
                 fileUri = uri,
-                onProgress = dialog::updateProgress,
                 onFinished = {
-                    dialog.dismiss()
                     requireActivity().recreate()
                 },
-                onError = dialog::dismiss
+                onError = {
+                    DialogManager.showInfoDialog(
+                        context = requireActivity(),
+                        title = getString(R.string.notification_upload_failed_title),
+                        message = getString(R.string.notification_upload_failed_content)
+                    )
+                }
             )
         }
     }
@@ -208,20 +207,18 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
         fileUri: Uri,
         onFinished: () -> Unit = {}
     ) {
-        val dialog = DialogManager.showLoadingDialog(context = requireActivity()).apply {
-            setProgressType(LoadingDialog.ProgressType.BACKUP)
-        }
-
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.exportFile(
                 context = requireContext(),
                 fileUri = fileUri,
-                onProgress = dialog::updateProgress,
-                onFinished = {
-                    dialog.dismiss()
-                    onFinished()
-                },
-                onError = dialog::dismiss
+                onFinished = { onFinished() },
+                onError = {
+                    DialogManager.showInfoDialog(
+                        context = requireActivity(),
+                        title = getString(R.string.notification_upload_failed_title),
+                        message = getString(R.string.notification_upload_failed_content)
+                    )
+                }
             )
         }
     }

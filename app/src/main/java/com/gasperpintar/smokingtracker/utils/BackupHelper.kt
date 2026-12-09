@@ -14,6 +14,7 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializer
+import com.google.gson.annotations.SerializedName
 import java.io.File
 import java.time.LocalDateTime
 
@@ -29,14 +30,31 @@ class BackupHelper {
         .create()
 
     data class BackupData(
+        @SerializedName(value = "version")
         val version: Int,
+
+        @SerializedName(value = "exportedAt")
         val exportedAt: LocalDateTime,
+
+        @SerializedName(value = "achievements")
         val achievements: List<AchievementEntry>,
+
+        @SerializedName(value = "history")
         val history: List<HistoryEntry>,
+
+        @SerializedName(value = "settings")
         val settings: SettingsEntry,
+
+        @SerializedName(value = "notifications")
         val notificationsSettings: NotificationsEntry,
+
+        @SerializedName(value = "costs")
         val costs: List<CostEntry>,
+
+        @SerializedName(value = "notes")
         val notes: List<NoteEntry>,
+
+        @SerializedName(value = "triggers")
         val triggers: List<TriggerEntry>
     )
 
@@ -55,7 +73,7 @@ class BackupHelper {
 
         val backup = inputStream.bufferedReader().use { reader ->
             gson.fromJson(reader, BackupData::class.java)
-        } ?: throw IllegalStateException("Invalid backup file.")
+        } ?: throw IllegalStateException("Invalid backup file")
 
         onProgress(100)
         return backup
@@ -64,17 +82,13 @@ class BackupHelper {
     fun export(
         context: Context,
         fileUri: Uri,
-        backup: BackupData,
-        onProgress: (Int) -> Unit = {}
+        backup: BackupData
     ) {
-        onProgress(5)
         val outputStream = if (fileUri.scheme == "file") File(fileUri.path!!).outputStream()
-        else context.contentResolver.openOutputStream(fileUri) ?: throw IllegalStateException("Unable to open backup file")
+        else context.contentResolver.openOutputStream(fileUri, "wt") ?: throw IllegalStateException("Unable to open backup file")
 
-        onProgress(50)
         outputStream.bufferedWriter().use { writer ->
             gson.toJson(backup, writer)
         }
-        onProgress(100)
     }
 }

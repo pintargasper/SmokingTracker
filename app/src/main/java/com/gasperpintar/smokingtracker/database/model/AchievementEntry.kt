@@ -5,20 +5,42 @@ import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker._interface.IIdentifiable
 import com.gasperpintar.smokingtracker.database.entity.AchievementEntity
 import com.gasperpintar.smokingtracker.model.AchievementJson
+import com.google.gson.annotations.SerializedName
 import java.time.LocalDateTime
 
 data class AchievementEntry(
     @get:Override
+    @SerializedName(value = "id")
     override val id: Long,
+
+    @SerializedName(value = "image")
     val image: String,
+
+    @SerializedName(value = "value")
     val value: Int,
+
+    @SerializedName(value = "title")
     val title: String,
+
+    @SerializedName(value = "message")
     val message: String,
+
+    @SerializedName(value = "times")
     val times: Long,
+
+    @SerializedName(value = "lastAchieved")
     val lastAchieved: LocalDateTime?,
+
+    @SerializedName(value = "reset")
     val reset: Boolean,
+
+    @SerializedName(value = "notify")
     val notify: Boolean,
+
+    @SerializedName(value = "category")
     val category: AchievementJson.Category,
+
+    @SerializedName(value = "unit")
     val unit: AchievementJson.Unit
 ): IIdentifiable {
     companion object {

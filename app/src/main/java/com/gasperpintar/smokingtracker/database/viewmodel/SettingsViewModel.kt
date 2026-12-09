@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.room.withTransaction
 import com.gasperpintar.smokingtracker.Application
+import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker.database.AppDatabase
 import com.gasperpintar.smokingtracker.database.Provider
 import com.gasperpintar.smokingtracker.database.model.CostEntry
@@ -20,6 +21,8 @@ import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
 import com.gasperpintar.smokingtracker.database.repository.TriggerRepository
 import com.gasperpintar.smokingtracker.ui.fragment.achievements.AchievementEvaluator
 import com.gasperpintar.smokingtracker.utils.BackupHelper
+import com.gasperpintar.smokingtracker.utils.FileHelper
+import com.gasperpintar.smokingtracker.utils.notifications.Notifications.sendNotification
 import java.time.LocalDateTime
 
 class SettingsViewModel(
@@ -67,15 +70,14 @@ class SettingsViewModel(
     suspend fun restoreFile(
         context: Context,
         fileUri: Uri,
-        onProgress: (Int) -> Unit,
         onFinished: () -> Unit = {},
         onError: () -> Unit = {}
     ) {
+        var success = false
         try {
-            val backup = BackupHelper().import(context = context, fileUri = fileUri, onProgress = onProgress)
+            val backup = BackupHelper().import(context = context, fileUri = fileUri)
             if (backup.version != AppDatabase.VERSION) throw IllegalStateException("Unsupported backup version.")
 
-            onProgress(10)
             val database = Provider.getDatabase(context)
             database.withTransaction {
                 achievementRepository.delete()
@@ -91,16 +93,12 @@ class SettingsViewModel(
                     notificationsRepository.delete(settings = it)
                 }
 
-                onProgress(30)
-
                 achievementRepository.insert(entries = backup.achievements)
                 historyRepository.insert(entries = backup.history)
                 settingsRepository.insert(settings = backup.settings)
                 notificationsRepository.insert(backup.notificationsSettings)
                 costsRepository.insert(entries = backup.costs)
                 notesRepository.insert(entries = backup.notes)
-
-                onProgress(90)
             }
 
             (context.applicationContext as? Application)?.applyTheme(themeId = backup.settings.theme)
@@ -113,17 +111,21 @@ class SettingsViewModel(
                     notificationsRepository = notificationsRepository
                 ).evaluate(lastSmokeTime = lastSmoke.createdAt, now = LocalDateTime.now())
             }
-            onProgress(100)
+            success = true
             onFinished()
         } catch (_: Exception) {
+            success = false
             onError()
+        } finally {
+            val title = context.getString(if (success) R.string.notification_upload_title else R.string.notification_upload_failed_title)
+            val content = context.getString(if (success) R.string.notification_upload_content else R.string.notification_upload_failed_content)
+            if (notificationsRepository.get()?.system == true) sendNotification(context, title, content, notificationId = 1002)
         }
     }
 
     suspend fun exportFile(
         context: Context,
         fileUri: Uri,
-        onProgress: (Int) -> Unit,
         onFinished: () -> Unit = {},
         onError: () -> Unit = {}
     ) {
@@ -140,7 +142,20 @@ class SettingsViewModel(
                 triggers = triggerRepository.getAll()
             )
 
-            BackupHelper().export(context = context, fileUri = fileUri, backup = backup, onProgress = onProgress)
+            BackupHelper().export(context = context, fileUri = fileUri, backup = backup)
+
+            if (notificationsRepository.get()?.system == true) {
+                sendNotification(
+                    context = context,
+                    title = context.getString(R.string.notification_download_title),
+                    content = context.getString(
+                        R.string.notification_download_content,
+                        FileHelper.getFileName(context, fileUri)
+                    ),
+                    notificationId = 1002,
+                    fileUri = fileUri
+                )
+            }
             onFinished()
         } catch (_: Exception) {
             onError()

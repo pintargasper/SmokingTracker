@@ -6,22 +6,50 @@ import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Appearance
 import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.utils.ElapsedTimeWarning
+import com.google.gson.annotations.SerializedName
 
 data class SettingsEntry(
     @get:Override
+    @SerializedName(value = "id")
     override val id: Long,
+
+    @SerializedName(value = "theme")
     val theme: Int,
+
+    @SerializedName(value = "language")
     val language: String,
+
+    @SerializedName(value = "frequency")
     val frequency: Int,
+
+    @SerializedName(value = "currency")
     val currency: String,
+
+    @SerializedName(value = "customCurrency")
     val customCurrency: String,
+
+    @SerializedName(value = "dayEndMinutes")
     val dayEndMinutes: Int,
+
+    @SerializedName(value = "elapsedTimeWarningMinutes")
     val elapsedTimeWarningMinutes: Int,
+
+    @SerializedName(value = "colorScheme")
     val colorScheme: Appearance.ColorScheme,
+
+    @SerializedName(value = "startPage")
     val startPage: Appearance.StartPage,
+
+    @SerializedName(value = "defaultTrigger")
     val defaultTrigger: TriggerJson.Type,
+
+    @SerializedName(value = "showIntervalLabel")
     val showIntervalLabel: Boolean,
+
+    @SerializedName(value = "graphStyle")
     val graphStyle: Graph.View,
+
+    @SerializedName(value = "animateGraph")
     val animateGraph: Boolean
 ) : IIdentifiable {
     companion object {
