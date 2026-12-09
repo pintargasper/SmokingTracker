@@ -223,14 +223,6 @@
     <string name="statistics_most_expensive">Legdrágább nap</string>
     <string name="statistics_logged">Naplózva: %1$s</string>
     <string name="statistics_forecast_info">Minél több adat áll rendelkezésre, annál pontosabb lesz az előrejelzés</string>
-    <string name="loading_bar_backup">Biztonsági mentés folyamatban…</string>
-    <string name="loading_bar_restore">Visszaállítás folyamatban…</string>
-    <string name="loading_bar_progress_percentage">Folyamat: %1$d%%</string>
-    <string name="loading_bar_encourage_0">Indítás…</string>
-    <string name="loading_bar_encourage_15">Szép haladás…</string>
-    <string name="loading_bar_encourage_50">Félúton…</string>
-    <string name="loading_bar_encourage_70">Már majdnem kész…</string>
-    <string name="loading_bar_encourage_100">Sikeresen befejezve</string>
     <string name="widget_stats">Statisztika</string>
     <string name="widget_stats_quick_add">Statisztika és gyors hozzáadás</string>
     <string name="widget_quick_add">Gyors hozzáadás</string>

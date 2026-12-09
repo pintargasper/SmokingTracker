@@ -223,14 +223,6 @@
     <string name="statistics_most_expensive">花費最高的一天</string>
     <string name="statistics_logged">已紀錄：%1$s</string>
     <string name="statistics_forecast_info">資料越豐富，預測結果越精準</string>
-    <string name="loading_bar_backup">正在備份…</string>
-    <string name="loading_bar_restore">正在還原…</string>
-    <string name="loading_bar_progress_percentage">進度：%1$d%%</string>
-    <string name="loading_bar_encourage_0">正在啟動…</string>
-    <string name="loading_bar_encourage_15">進展順利…</string>
-    <string name="loading_bar_encourage_50">已完成一半…</string>
-    <string name="loading_bar_encourage_70">即將完成…</string>
-    <string name="loading_bar_encourage_100">已順利完成</string>
     <string name="widget_stats">統計資料</string>
     <string name="widget_stats_quick_add">統計與快速新增</string>
     <string name="widget_quick_add">快速新增</string>

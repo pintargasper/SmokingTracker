@@ -238,18 +238,27 @@ interface HistoryDao: Base<History.Entity> {
         ),
         bounds AS (
             SELECT
-                datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || dayEndMinutes || ' minutes') AS weekStart,
-                datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days', '+7 days'), '+' || dayEndMinutes || ' minutes') AS weekEnd
+                datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || dayEndMinutes || ' minutes') AS weekStart
             FROM config
+        ),
+        days(day) AS (
+            SELECT 0
+            UNION ALL
+            SELECT day + 1
+            FROM days
+            WHERE day < 6
         )
         SELECT
-            CAST((julianday(h.createdAt) - julianday(b.weekStart)) AS INTEGER) AS bucket,
-            COUNT(*) AS quantity
-        FROM history AS h
+            days.day AS bucket, 
+            COUNT(h.createdAt) AS quantity
+        FROM days
         CROSS JOIN bounds AS b
-        WHERE h.lent = :lent AND h.createdAt >= b.weekStart AND h.createdAt < b.weekEnd
-        GROUP BY bucket
-        ORDER BY bucket
+        LEFT JOIN history AS h
+            ON h.lent = :lent
+            AND h.createdAt >= datetime(b.weekStart, '+' || days.day || ' days')
+            AND h.createdAt < datetime(b.weekStart, '+' || (days.day + 1) || ' days')
+        GROUP BY days.day
+        ORDER BY days.day
     """)
     suspend fun graphWeek(
         date: LocalDate,
@@ -263,19 +272,34 @@ interface HistoryDao: Base<History.Entity> {
             ) AS dayEndMinutes
         ),
         bounds AS (
-            SELECT
-                datetime(date(:date, 'start of month'), '+' || dayEndMinutes || ' minutes') AS monthStart,
-                datetime(date(:date, 'start of month', '+1 month'), '+' || dayEndMinutes || ' minutes') AS monthEnd
+            SELECT datetime(date(:date, 'start of month'), '+' || dayEndMinutes || ' minutes') AS monthStart
             FROM config
+        ),
+        days(day) AS (
+            SELECT 0
+            WHERE date(:date, 'start of month') <= date('now', 'localtime')
+            UNION ALL
+            SELECT day + 1
+            FROM days
+            WHERE day + 1 < MIN(CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER),
+                CASE
+                    WHEN strftime('%Y-%m', :date) = strftime('%Y-%m', 'now', 'localtime')
+                    THEN CAST(strftime('%d', 'now', 'localtime') AS INTEGER)
+                    ELSE CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER)
+                END
+            )
         )
         SELECT
-            CAST((julianday(h.createdAt) - julianday(b.monthStart)) AS INTEGER) AS bucket,
-            COUNT(*) AS quantity
-        FROM history AS h
+            days.day AS bucket,
+            COUNT(h.createdAt) AS quantity
+        FROM days
         CROSS JOIN bounds AS b
-        WHERE h.lent = :lent AND h.createdAt >= b.monthStart AND h.createdAt < b.monthEnd
-        GROUP BY bucket
-        ORDER BY bucket
+        LEFT JOIN history AS h
+            ON h.lent = :lent
+            AND h.createdAt >= datetime(b.monthStart, '+' || days.day || ' days')
+            AND h.createdAt < datetime(b.monthStart, '+' || (days.day + 1) || ' days')
+        GROUP BY days.day
+        ORDER BY days.day
     """)
     suspend fun graphMonth(
         date: LocalDate,

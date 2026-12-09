@@ -335,6 +335,7 @@ class GraphFragment : Base<FragmentGraphBinding>(
         chart: ChartBase
     ) {
         chart.animated = state.animate
+        chart.showZeroValues = (period == Graph.Period.WEEKLY || period == Graph.Period.MONTHLY) && selectedType == Graph.Type.NORMAL
         chart.setData(data = createChartData(period = period, state = state))
     }
 

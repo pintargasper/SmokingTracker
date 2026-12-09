@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.room.withTransaction
-import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker.database.AppDatabase
 import com.gasperpintar.smokingtracker.database.Provider
@@ -73,7 +72,6 @@ class SettingsViewModel(
         onFinished: () -> Unit = {},
         onError: () -> Unit = {}
     ) {
-        var success = false
         try {
             val backup = BackupHelper().import(context = context, fileUri = fileUri)
             if (backup.version != AppDatabase.VERSION) throw IllegalStateException("Unsupported backup version.")
@@ -101,7 +99,6 @@ class SettingsViewModel(
                 notesRepository.insert(entries = backup.notes)
             }
 
-            (context.applicationContext as? Application)?.applyTheme(themeId = backup.settings.theme)
             val lastSmoke = historyRepository.getLast()
             if (lastSmoke != null) {
                 AchievementEvaluator(
@@ -111,15 +108,26 @@ class SettingsViewModel(
                     notificationsRepository = notificationsRepository
                 ).evaluate(lastSmokeTime = lastSmoke.createdAt, now = LocalDateTime.now())
             }
-            success = true
+
+            if (notificationsRepository.get()?.system == true) {
+                sendNotification(
+                    context = context,
+                    title = context.getString(R.string.notification_upload_title),
+                    content = context.getString(R.string.notification_upload_content),
+                    notificationId = 1002
+                )
+            }
             onFinished()
         } catch (_: Exception) {
-            success = false
+            if (notificationsRepository.get()?.system == true) {
+                sendNotification(
+                    context = context,
+                    title = context.getString(R.string.notification_upload_failed_title),
+                    content = context.getString(R.string.notification_upload_failed_content),
+                    notificationId = 1002
+                )
+            }
             onError()
-        } finally {
-            val title = context.getString(if (success) R.string.notification_upload_title else R.string.notification_upload_failed_title)
-            val content = context.getString(if (success) R.string.notification_upload_content else R.string.notification_upload_failed_content)
-            if (notificationsRepository.get()?.system == true) sendNotification(context, title, content, notificationId = 1002)
         }
     }
 

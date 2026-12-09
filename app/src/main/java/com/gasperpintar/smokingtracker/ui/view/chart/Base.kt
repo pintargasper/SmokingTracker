@@ -46,6 +46,7 @@ abstract class Base @JvmOverloads constructor(
     var showGrid = true
     var showLabels = true
     var showValues = true
+    var showZeroValues = false
     var animated = true
 
     var chartColor = MaterialColors.getColor(this, R.attr.appChartColor)
@@ -434,7 +435,7 @@ abstract class Base @JvmOverloads constructor(
     protected open fun getVisibleEntries(
         data: Data
     ): List<Entry> {
-        return data.entries.filter { it.value > 0f }
+        return if (showZeroValues) data.entries else data.entries.filter { it.value > 0f }
     }
 
     protected open fun getMaxValue(

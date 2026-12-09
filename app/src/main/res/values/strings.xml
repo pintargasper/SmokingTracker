@@ -354,15 +354,6 @@
     <string name="trigger_habit">Habit</string>
     <string name="trigger_no_reason">No reason</string>
 
-    <string name="loading_bar_backup">Backing up…</string>
-    <string name="loading_bar_restore">Restoring…</string>
-    <string name="loading_bar_progress_percentage">Progress: %1$d%%</string>
-    <string name="loading_bar_encourage_0">Starting up…</string>
-    <string name="loading_bar_encourage_15">Good progress…</string>
-    <string name="loading_bar_encourage_50">Halfway done…</string>
-    <string name="loading_bar_encourage_70">Almost finished…</string>
-    <string name="loading_bar_encourage_100">Completed successfully</string>
-
     <string name="widget_stats">Statistics</string>
     <string name="widget_stats_quick_add">Statistics &amp; Quick Add</string>
     <string name="widget_quick_add">Quick Add</string>
