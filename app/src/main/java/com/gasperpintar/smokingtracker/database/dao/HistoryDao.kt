@@ -237,19 +237,25 @@ interface HistoryDao: Base<History.Entity> {
             ) AS dayEndMinutes
         ),
         bounds AS (
-            SELECT
-                datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || dayEndMinutes || ' minutes') AS weekStart
+            SELECT datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || dayEndMinutes || ' minutes') AS weekStart
             FROM config
         ),
+        firstDay AS (
+            SELECT MIN(CAST((julianday(date(h.createdAt)) - julianday(date(b.weekStart))) AS INTEGER)) AS day
+            FROM history AS h
+            CROSS JOIN bounds AS b
+            WHERE h.lent = :lent AND h.createdAt >= b.weekStart AND h.createdAt < datetime(b.weekStart, '+7 days')
+        ),
         days(day) AS (
-            SELECT 0
+            SELECT COALESCE(firstDay.day, 7)
+            FROM firstDay
             UNION ALL
             SELECT day + 1
             FROM days
             WHERE day < 6
         )
         SELECT
-            days.day AS bucket, 
+            days.day AS bucket,
             COUNT(h.createdAt) AS quantity
         FROM days
         CROSS JOIN bounds AS b
@@ -257,6 +263,7 @@ interface HistoryDao: Base<History.Entity> {
             ON h.lent = :lent
             AND h.createdAt >= datetime(b.weekStart, '+' || days.day || ' days')
             AND h.createdAt < datetime(b.weekStart, '+' || (days.day + 1) || ' days')
+        WHERE days.day <= 6 AND datetime(b.weekStart, '+' || days.day || ' days') < datetime('now', 'localtime')
         GROUP BY days.day
         ORDER BY days.day
     """)
@@ -275,13 +282,20 @@ interface HistoryDao: Base<History.Entity> {
             SELECT datetime(date(:date, 'start of month'), '+' || dayEndMinutes || ' minutes') AS monthStart
             FROM config
         ),
+        firstDay AS (
+            SELECT MIN(CAST((julianday(date(h.createdAt)) - julianday(date(b.monthStart))) AS INTEGER)) AS day
+            FROM history AS h
+            CROSS JOIN bounds AS b
+            WHERE h.lent = :lent AND h.createdAt >= b.monthStart AND h.createdAt < datetime(b.monthStart, '+1 month')
+        ),
         days(day) AS (
-            SELECT 0
-            WHERE date(:date, 'start of month') <= date('now', 'localtime')
+            SELECT COALESCE(firstDay.day, 31)
+            FROM firstDay
             UNION ALL
             SELECT day + 1
             FROM days
-            WHERE day + 1 < MIN(CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER),
+            WHERE day + 1 < MIN(
+                CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER),
                 CASE
                     WHEN strftime('%Y-%m', :date) = strftime('%Y-%m', 'now', 'localtime')
                     THEN CAST(strftime('%d', 'now', 'localtime') AS INTEGER)
@@ -298,6 +312,7 @@ interface HistoryDao: Base<History.Entity> {
             ON h.lent = :lent
             AND h.createdAt >= datetime(b.monthStart, '+' || days.day || ' days')
             AND h.createdAt < datetime(b.monthStart, '+' || (days.day + 1) || ' days')
+        WHERE datetime(b.monthStart, '+' || days.day || ' days') < datetime('now', 'localtime')
         GROUP BY days.day
         ORDER BY days.day
     """)

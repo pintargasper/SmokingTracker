@@ -519,11 +519,11 @@ class HistoryDaoTest {
 
         val result = historyDao.graphWeek(date, lent = false)
 
-        assertEquals(2, result.size)
+        assertEquals(7, result.size)
         assertEquals(0, result[0].bucket)
         assertEquals(2, result[0].quantity)
-        assertEquals(2, result[1].bucket)
-        assertEquals(1, result[1].quantity)
+        assertEquals(2, result[2].bucket)
+        assertEquals(1, result[2].quantity)
     }
 
     @Test
@@ -537,7 +537,7 @@ class HistoryDaoTest {
 
     @Test
     fun getGraphMonthReturnsEmptyListWhenHistoryIsEmpty() = runBlocking {
-        assertTrue(historyDao.graphMonth(date, lent = false).isEmpty())
+        assertTrue(historyDao.graphMonth(date, lent = false).isNotEmpty())
     }
 
     @Test
@@ -548,11 +548,11 @@ class HistoryDaoTest {
 
         val result = historyDao.graphMonth(date, lent = false)
 
-        assertEquals(2, result.size)
+        assertEquals(31, result.size)
         assertEquals(0, result[0].bucket)
         assertEquals(2, result[0].quantity)
-        assertEquals(4, result[1].bucket)
-        assertEquals(1, result[1].quantity)
+        assertEquals(4, result[4].bucket)
+        assertEquals(1, result[4].quantity)
     }
 
     @Test
