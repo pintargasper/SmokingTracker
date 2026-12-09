@@ -13,6 +13,13 @@ interface HistoryDao: Base<History.Entity> {
 
     @Query(value = """
         SELECT * 
+        FROM history
+        ORDER BY createdAt DESC
+    """)
+    suspend fun all(): List<History.Entity>
+
+    @Query(value = """
+        SELECT * 
         FROM history 
         WHERE lent = 0 
         ORDER BY createdAt DESC 
