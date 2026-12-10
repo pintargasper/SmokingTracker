@@ -1,6 +1,7 @@
 package com.gasperpintar.smokingtracker.ui.fragment
 
 import android.content.res.ColorStateList
+import android.os.SystemClock
 import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -15,6 +16,7 @@ import com.gasperpintar.smokingtracker.utils.TimeHelper
 import com.gasperpintar.smokingtracker.utils.WidgetHelper
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -28,19 +30,27 @@ class MinimalHomeFragment : Base<FragmentMinimalHomeBinding>(
         ModelFactory(container = (requireActivity().application as Application).container)
     }
 
-    private var timerJob: Job? = null
     private lateinit var state: MinimalHomeState
     private lateinit var textColors: ColorStateList
+
+    private var timerJob: Job? = null
+    private var lastInsertClickTime = 0L
 
     @Override
     override fun initialize() = binding.apply {
         textColors = timerLabel.textColors
-        buttonAddCigarette.setOnClickListener {
+        insert.setOnClickListener {
+            val currentTime = SystemClock.elapsedRealtime()
+            if (currentTime - lastInsertClickTime < 1000L) return@setOnClickListener
+            lastInsertClickTime = currentTime
+
             viewLifecycleOwner.lifecycleScope.launch {
                 try {
                     viewModel.insert()
                     load()
                     feedback(resourceId = R.string.home_add_success, duration = Snackbar.LENGTH_SHORT)
+                } catch (exception: CancellationException) {
+                    throw exception
                 } catch (_: Exception) {
                     feedback(resourceId = R.string.home_add_error, duration = Snackbar.LENGTH_LONG)
                 }

@@ -61,21 +61,13 @@ class BackupHelper {
     fun import(
         context: Context,
         fileUri: Uri,
-        onProgress: (Int) -> Unit = {}
     ): BackupData {
-
-        onProgress(5)
-
         val inputStream = if (fileUri.scheme == "file") File(fileUri.path!!).inputStream()
         else context.contentResolver.openInputStream(fileUri) ?: throw IllegalStateException("Unable to open backup file")
-
-        onProgress(30)
 
         val backup = inputStream.bufferedReader().use { reader ->
             gson.fromJson(reader, BackupData::class.java)
         } ?: throw IllegalStateException("Invalid backup file")
-
-        onProgress(100)
         return backup
     }
 

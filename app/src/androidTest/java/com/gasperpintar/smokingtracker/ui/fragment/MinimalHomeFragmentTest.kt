@@ -76,7 +76,7 @@ class MinimalHomeFragmentTest {
     @Test
     fun minimalHomeDisplaysInitialState() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            onView(withId(R.id.button_add_cigarette)).check(matches(isDisplayed()))
+            onView(withId(R.id.insert)).check(matches(isDisplayed()))
             onView(withId(R.id.today_count)).check(matches(withText("0")))
             onView(withId(R.id.timer_empty_message)).check(matches(isDisplayed()))
         }
@@ -86,7 +86,7 @@ class MinimalHomeFragmentTest {
     fun oneTapAddsOneNonLentEntryAndUpdatesCounter() {
         ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.today_count)).check(matches(withText("0")))
-            onView(withId(R.id.button_add_cigarette)).perform(click())
+            onView(withId(R.id.insert)).perform(click())
 
             val entries = awaitEntries(expectedCount = 1)
 
@@ -104,32 +104,9 @@ class MinimalHomeFragmentTest {
     }
 
     @Test
-    fun multipleTapsAddMultipleEntriesAndUpdateCounter() {
-        ActivityScenario.launch(MainActivity::class.java).use {
-            repeat(times = 3) { index ->
-                onView(withId(R.id.button_add_cigarette)).perform(click())
-                awaitEntries(expectedCount = index + 1)
-            }
-
-            val entries = awaitEntries(expectedCount = 3)
-
-            assertEquals(3, entries.size)
-
-            val smokedToday = runBlocking {
-                historyDao.today(LocalDate.now())
-            }
-
-            assertEquals(3, smokedToday)
-
-            onView(withId(R.id.today_count)).check(matches(withText("3")))
-            onView(withId(R.id.timer_label)).check(matches(isDisplayed()))
-        }
-    }
-
-    @Test
     fun minimalHomeIsFirstAndAdvancedRemainsAvailable() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            onView(withId(R.id.button_add_cigarette)).check(matches(isDisplayed()))
+            onView(withId(R.id.insert)).check(matches(isDisplayed()))
             onView(withId(R.id.today_count)).check(matches(isDisplayed()))
 
             scenario.onActivity { activity ->
@@ -150,7 +127,7 @@ class MinimalHomeFragmentTest {
             onView(withId(R.id.navigation_home)).perform(click())
             onView(withId(R.id.button_add_entry)).check(matches(isDisplayed()))
             onView(withId(R.id.navigation_minimal_home)).perform(click())
-            onView(withId(R.id.button_add_cigarette)).check(matches(isDisplayed()))
+            onView(withId(R.id.insert)).check(matches(isDisplayed()))
         }
     }
 
@@ -158,7 +135,7 @@ class MinimalHomeFragmentTest {
     fun returningToMinimalHomeRefreshesData() {
         ActivityScenario.launch(MainActivity::class.java).use {
             onView(withId(R.id.today_count)).check(matches(withText("0")))
-            onView(withId(R.id.button_add_cigarette)).perform(click())
+            onView(withId(R.id.insert)).perform(click())
 
             val entries = awaitEntries(expectedCount = 1)
 
@@ -171,7 +148,7 @@ class MinimalHomeFragmentTest {
             onView(withId(R.id.navigation_home)).perform(click())
             onView(withId(R.id.button_add_entry)).check(matches(isDisplayed()))
             onView(withId(R.id.navigation_minimal_home)).perform(click())
-            onView(withId(R.id.button_add_cigarette)).check(matches(isDisplayed()))
+            onView(withId(R.id.insert)).check(matches(isDisplayed()))
             onView(withId(R.id.today_count)).check(matches(withText("1")))
             onView(withId(R.id.timer_label)).check(matches(isDisplayed()))
 
@@ -184,7 +161,7 @@ class MinimalHomeFragmentTest {
     @Test
     fun activityRecreationKeepsHistoryAndRefreshesState() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            onView(withId(R.id.button_add_cigarette)).perform(click())
+            onView(withId(R.id.insert)).perform(click())
 
             awaitEntries(expectedCount = 1)
 
@@ -246,26 +223,6 @@ class MinimalHomeFragmentTest {
                             120,
                             120
                         ))))
-        }
-    }
-
-    @Test
-    fun addingMultipleCigarettesUpdatesDatabaseAndCounterConsistently() {
-        ActivityScenario.launch(MainActivity::class.java).use {
-
-            repeat(times = 5) {
-                onView(withId(R.id.button_add_cigarette)).perform(click())
-            }
-
-            val entries = awaitEntries(expectedCount = 5)
-            val smokedToday = runBlocking {
-                historyDao.today(LocalDate.now())
-            }
-
-            assertEquals(5, entries.size)
-            assertEquals(5, smokedToday)
-
-            onView(withId(R.id.today_count)).check(matches(withText("5")))
         }
     }
 

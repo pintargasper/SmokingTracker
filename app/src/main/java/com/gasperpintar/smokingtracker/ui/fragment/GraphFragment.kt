@@ -115,7 +115,6 @@ class GraphFragment : Base<FragmentGraphBinding>(
                     }
                 }
             }
-
             setupNavigation(period = Graph.Period.DAILY, previous = previousGraphDaily, next = nextGraphDaily)
             setupNavigation(period = Graph.Period.WEEKLY, previous = previousGraphWeekly, next = nextGraphWeekly)
             setupNavigation(period = Graph.Period.MONTHLY, previous = previousGraphMonthly, next = nextGraphMonthly)
@@ -282,38 +281,59 @@ class GraphFragment : Base<FragmentGraphBinding>(
         state: GraphState,
         period: Graph.Period
     ) = analytical.apply {
+        val isEmpty = isPeriodEmpty(
+            period = period,
+            selectedDate = state.selectedDate,
+            hasData = state.data.buckets.any { it.quantity > 0 },
+            firstEntryDate = state.firstEntryDate
+        )
+
         val statistics = state.data.statistics
+        if (isEmpty) {
+            when (period) {
+                Graph.Period.DAILY -> {
+                    consumptionPeak.text = "—"
+                    consumptionChangeDaily.text = "—"
+                }
+                Graph.Period.WEEKLY -> {
+                    average.text = "—"
+                    consumptionChangeWeekly.text = "—"
+                }
+                Graph.Period.MONTHLY -> {
+                    busiestWeek.text = "—"
+                    consumptionChangeMonthly.text = "—"
+                }
+                Graph.Period.YEARLY -> {
+                    busiestMonth.text = "—"
+                    bestMonth.text = "—"
+                }
+            }
+            return@apply
+        }
+
         when (period) {
             Graph.Period.DAILY -> {
                 consumptionPeak.text = statistics.first ?: "—"
-                consumptionChangeDaily.text = formatPercentage(
-                    value = statistics.second?.toDouble().takeIf {
-                        statistics.first != null
-                    }
-                )
+                consumptionChangeDaily.text = formatPercentage(value = statistics.second?.toDoubleOrNull()?.takeIf {
+                    statistics.first != null
+                })
             }
             Graph.Period.WEEKLY -> {
                 val averageValue = statistics.first?.toDoubleOrNull()
-                average.text = averageValue?.takeIf { it > 0 }?.let {
+                average.text = averageValue?.let {
                     LocalizationHelper.formatNumber(value = it)
                 } ?: "—"
-
-                consumptionChangeWeekly.text = if (averageValue == null || averageValue == 0.0) "—"
+                consumptionChangeWeekly.text = if (averageValue == null) "—"
                 else formatPercentage(value = statistics.second?.toDoubleOrNull())
             }
             Graph.Period.MONTHLY -> {
                 busiestWeek.text = statistics.first ?: "—"
-                consumptionChangeMonthly.text = formatPercentage(
-                    value = statistics.second?.toDouble().takeIf {
-                        statistics.first != null
-                    }
-                )
+                consumptionChangeMonthly.text = formatPercentage(value = statistics.second?.toDoubleOrNull())
             }
             Graph.Period.YEARLY -> {
                 busiestMonth.text = statistics.first?.let {
                     LocalizationHelper.getMonthName(Month.of(it.toInt()))
                 } ?: "—"
-
                 bestMonth.text = statistics.second?.let {
                     LocalizationHelper.getMonthName(Month.of(it.toInt()))
                 } ?: "—"
@@ -335,7 +355,7 @@ class GraphFragment : Base<FragmentGraphBinding>(
         chart: ChartBase
     ) {
         chart.animated = state.animate
-        chart.showZeroValues = (period == Graph.Period.WEEKLY || period == Graph.Period.MONTHLY) && selectedType == Graph.Type.NORMAL
+        chart.showZeroValues = state.zeroValues && period != Graph.Period.DAILY && selectedType == Graph.Type.NORMAL
         chart.setData(data = createChartData(period = period, state = state))
     }
 
@@ -384,7 +404,11 @@ class GraphFragment : Base<FragmentGraphBinding>(
         }
 
         val title = getString(titleResource, graph.buckets.sumOf { it.quantity })
-        return ChartBase.Data(title = title, entries = entries)
+        return ChartBase.Data(
+            title = title,
+            empty = isPeriodEmpty(period = period, selectedDate = date, hasData = entries.any { it.value > 0 }, firstEntryDate = state.firstEntryDate),
+            entries = entries
+        )
     }
 
     private fun updateDate(
@@ -402,5 +426,31 @@ class GraphFragment : Base<FragmentGraphBinding>(
             Graph.Period.MONTHLY -> LocalizationHelper.formatDateRange(start = date.with(TemporalAdjusters.firstDayOfMonth()), skeleton = "MMMM")
             Graph.Period.YEARLY -> LocalizationHelper.formatDateRange(start = date.with(TemporalAdjusters.firstDayOfYear()), skeleton = "y")
         }
+    }
+
+    private fun isPeriodEmpty(
+        period: Graph.Period,
+        selectedDate: LocalDate,
+        hasData: Boolean,
+        firstEntryDate: LocalDate?
+    ): Boolean {
+        if (period == Graph.Period.DAILY || selectedType == Graph.Type.BORROWED) return !hasData
+        if (firstEntryDate == null) return true
+        val (periodStart, periodEnd) = when (period) {
+            Graph.Period.WEEKLY -> {
+                val start = selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                start to start.plusDays(6)
+            }
+            Graph.Period.MONTHLY -> {
+                val start = selectedDate.with(TemporalAdjusters.firstDayOfMonth())
+                start to start.with(TemporalAdjusters.lastDayOfMonth())
+            }
+            Graph.Period.YEARLY -> {
+                val start = selectedDate.with(TemporalAdjusters.firstDayOfYear())
+                start to start.with(TemporalAdjusters.lastDayOfYear())
+            }
+            else -> return true
+        }
+        return periodEnd.isBefore(firstEntryDate) || periodStart.isAfter(LocalDate.now())
     }
 }

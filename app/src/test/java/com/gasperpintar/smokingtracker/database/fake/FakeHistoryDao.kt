@@ -67,8 +67,10 @@ class FakeHistoryDao(
     }
 
     @Override
-    override suspend fun last(): History.Entity? {
-        return smokedItems().maxByOrNull { it.createdAt }
+    override suspend fun get(
+        ascending: Boolean
+    ): History.Entity? {
+        return if (ascending) items.firstOrNull() else items.lastOrNull()
     }
 
     @Override

@@ -19,13 +19,17 @@ interface HistoryDao: Base<History.Entity> {
     suspend fun all(): List<History.Entity>
 
     @Query(value = """
-        SELECT * 
-        FROM history 
-        WHERE lent = 0 
-        ORDER BY createdAt DESC 
+        SELECT *
+        FROM history
+        WHERE lent = 0
+        ORDER BY
+            CASE WHEN :ascending = 1 THEN createdAt END ASC,
+            CASE WHEN :ascending = 0 THEN createdAt END DESC
         LIMIT 1
     """)
-    suspend fun last(): History.Entity?
+    suspend fun get(
+        ascending: Boolean
+    ): History.Entity?
 
     @Transaction
     suspend fun getToday(
@@ -59,7 +63,9 @@ interface HistoryDao: Base<History.Entity> {
         WHERE h.createdAt >= MIN(b.weekStart, b.monthStart)
           AND h.createdAt < MAX(b.weekEnd, b.monthEnd)
     """)
-    suspend fun period(date: LocalDate): Basic.Counts
+    suspend fun period(
+        date: LocalDate
+    ): Basic.Counts
 
     @Query(value = """
         WITH config AS (
@@ -86,7 +92,9 @@ interface HistoryDao: Base<History.Entity> {
         WHERE h.createdAt >= b.dayStart AND h.createdAt < b.dayEnd
         ORDER BY h.createdAt DESC
     """)
-    suspend fun day(date: LocalDate): List<History.Entry>
+    suspend fun day(
+        date: LocalDate
+    ): List<History.Entry>
 
     @Query(value = """
         SELECT COUNT(*)
@@ -95,7 +103,9 @@ interface HistoryDao: Base<History.Entity> {
         AND createdAt >= datetime(date(:date), '+' || COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) || ' minutes')
         AND createdAt < datetime(date(:date, '+1 day'), '+' || COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) || ' minutes')
     """)
-    suspend fun today(date: LocalDate): Int
+    suspend fun today(
+        date: LocalDate
+    ): Int
 
     @Query("""
         WITH
@@ -231,24 +241,27 @@ interface HistoryDao: Base<History.Entity> {
     ): List<Graph.Bucket>
 
     @Query(value = """
-        WITH config AS (
+        WITH
+        config AS (
             SELECT COALESCE(
                 (SELECT dayEndMinutes FROM settings LIMIT 1), 0
             ) AS dayEndMinutes
         ),
-        bounds AS (
-            SELECT datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || dayEndMinutes || ' minutes') AS weekStart
-            FROM config
+        firstEntry AS (
+            SELECT MIN(createdAt) AS firstCreatedAt
+            FROM history
+            WHERE lent = :lent
         ),
-        firstDay AS (
-            SELECT MIN(CAST((julianday(date(h.createdAt)) - julianday(date(b.weekStart))) AS INTEGER)) AS day
-            FROM history AS h
-            CROSS JOIN bounds AS b
-            WHERE h.lent = :lent AND h.createdAt >= b.weekStart AND h.createdAt < datetime(b.weekStart, '+7 days')
+        bounds AS (
+            SELECT
+                datetime(date(:date, '-' || ((CAST(strftime('%w', :date) AS INTEGER) + 6) % 7) || ' days'), '+' || c.dayEndMinutes || ' minutes') AS weekStart,
+                datetime(date(datetime('now', 'localtime', '-' || c.dayEndMinutes || ' minutes')), '+' || c.dayEndMinutes || ' minutes') AS currentDayStart,
+                datetime(date(f.firstCreatedAt, '-' || c.dayEndMinutes || ' minutes'), '+' || c.dayEndMinutes || ' minutes') AS firstEntryDayStart
+            FROM config AS c
+            CROSS JOIN firstEntry AS f
         ),
         days(day) AS (
-            SELECT COALESCE(firstDay.day, 7)
-            FROM firstDay
+            SELECT 0
             UNION ALL
             SELECT day + 1
             FROM days
@@ -263,7 +276,7 @@ interface HistoryDao: Base<History.Entity> {
             ON h.lent = :lent
             AND h.createdAt >= datetime(b.weekStart, '+' || days.day || ' days')
             AND h.createdAt < datetime(b.weekStart, '+' || (days.day + 1) || ' days')
-        WHERE days.day <= 6 AND datetime(b.weekStart, '+' || days.day || ' days') < datetime('now', 'localtime')
+        WHERE datetime(b.weekStart, '+' || days.day || ' days') >= b.firstEntryDayStart AND datetime(b.weekStart, '+' || days.day || ' days') <= b.currentDayStart
         GROUP BY days.day
         ORDER BY days.day
     """)
@@ -278,30 +291,27 @@ interface HistoryDao: Base<History.Entity> {
                 (SELECT dayEndMinutes FROM settings LIMIT 1), 0
             ) AS dayEndMinutes
         ),
-        bounds AS (
-            SELECT datetime(date(:date, 'start of month'), '+' || dayEndMinutes || ' minutes') AS monthStart
-            FROM config
+        firstEntry AS (
+            SELECT MIN(createdAt) AS firstCreatedAt
+            FROM history
+            WHERE lent = :lent
         ),
-        firstDay AS (
-            SELECT MIN(CAST((julianday(date(h.createdAt)) - julianday(date(b.monthStart))) AS INTEGER)) AS day
-            FROM history AS h
-            CROSS JOIN bounds AS b
-            WHERE h.lent = :lent AND h.createdAt >= b.monthStart AND h.createdAt < datetime(b.monthStart, '+1 month')
+        bounds AS (
+            SELECT
+                datetime(date(:date, 'start of month'), '+' || c.dayEndMinutes || ' minutes') AS monthStart,
+                datetime(date(datetime('now', 'localtime', '-' || c.dayEndMinutes || ' minutes')), '+' || c.dayEndMinutes || ' minutes') AS currentDayStart,
+                CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER) AS monthDays,
+                datetime(date(f.firstCreatedAt, '-' || c.dayEndMinutes || ' minutes'), '+' || c.dayEndMinutes || ' minutes') AS firstEntryDayStart
+            FROM config AS c
+            CROSS JOIN firstEntry AS f
         ),
         days(day) AS (
-            SELECT COALESCE(firstDay.day, 31)
-            FROM firstDay
+            SELECT 0
             UNION ALL
             SELECT day + 1
             FROM days
-            WHERE day + 1 < MIN(
-                CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER),
-                CASE
-                    WHEN strftime('%Y-%m', :date) = strftime('%Y-%m', 'now', 'localtime')
-                    THEN CAST(strftime('%d', 'now', 'localtime') AS INTEGER)
-                    ELSE CAST(strftime('%d', date(:date, 'start of month', '+1 month', '-1 day')) AS INTEGER)
-                END
-            )
+            CROSS JOIN bounds
+            WHERE day + 1 < bounds.monthDays
         )
         SELECT
             days.day AS bucket,
@@ -312,7 +322,7 @@ interface HistoryDao: Base<History.Entity> {
             ON h.lent = :lent
             AND h.createdAt >= datetime(b.monthStart, '+' || days.day || ' days')
             AND h.createdAt < datetime(b.monthStart, '+' || (days.day + 1) || ' days')
-        WHERE datetime(b.monthStart, '+' || days.day || ' days') < datetime('now', 'localtime')
+        WHERE datetime(b.monthStart, '+' || days.day || ' days') >= b.firstEntryDayStart AND datetime(b.monthStart, '+' || days.day || ' days') <= b.currentDayStart
         GROUP BY days.day
         ORDER BY days.day
     """)
@@ -327,22 +337,41 @@ interface HistoryDao: Base<History.Entity> {
                 (SELECT dayEndMinutes FROM settings LIMIT 1), 0
             ) AS dayEndMinutes
         ),
+        firstEntry AS (
+            SELECT MIN(createdAt) AS firstCreatedAt
+            FROM history
+            WHERE lent = :lent
+        ),
         bounds AS (
             SELECT
-                dayEndMinutes,
-                datetime(date(:date, 'start of year'), '+' || dayEndMinutes || ' minutes') AS yearStart,
-                datetime(date(:date, 'start of year', '+1 year'), '+' || dayEndMinutes || ' minutes') AS yearEnd
-            FROM config
+                c.dayEndMinutes,
+                datetime(date(:date, 'start of year'), '+' || c.dayEndMinutes || ' minutes') AS yearStart,
+                datetime(date(datetime('now', 'localtime', '-' || c.dayEndMinutes || ' minutes'), 'start of month'), '+' || c.dayEndMinutes || ' minutes') AS currentMonthStart,
+                datetime(date(f.firstCreatedAt, '-' || c.dayEndMinutes || ' minutes', 'start of month'), '+' || c.dayEndMinutes || ' minutes') AS firstEntryMonthStart
+            FROM config AS c
+            CROSS JOIN firstEntry AS f
+        ),
+        months(month) AS (
+            SELECT 0
+            UNION ALL
+            SELECT month + 1
+            FROM months
+            WHERE month < 11
         )
-        SELECT (
-            (CAST(strftime('%Y', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) - CAST(strftime('%Y', b.yearStart) AS INTEGER)) * 12 +
-            (CAST(strftime('%m', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) - CAST(strftime('%m', b.yearStart) AS INTEGER))) AS bucket,
-            COUNT(*) AS quantity
-        FROM history AS h
+        SELECT
+            months.month AS bucket,
+            COUNT(h.createdAt) AS quantity
+        FROM months
         CROSS JOIN bounds AS b
-        WHERE h.lent = :lent AND h.createdAt >= b.yearStart AND h.createdAt < b.yearEnd
-        GROUP BY bucket
-        ORDER BY bucket
+        LEFT JOIN history AS h
+            ON h.lent = :lent
+            AND h.createdAt >= datetime(b.yearStart, '+' || months.month || ' months')
+            AND h.createdAt < datetime(b.yearStart, '+' || (months.month + 1) || ' months')
+        WHERE
+            datetime(b.yearStart, '+' || months.month || ' months') >= b.firstEntryMonthStart
+            AND datetime(b.yearStart, '+' || months.month || ' months') <= b.currentMonthStart
+        GROUP BY months.month
+        ORDER BY months.month
     """)
     suspend fun graphYear(
         date: LocalDate,
@@ -350,16 +379,21 @@ interface HistoryDao: Base<History.Entity> {
     ): List<Graph.Bucket>
 
     @Query(value = """
-        WITH
-        params AS (SELECT :date AS selectedDate, :period AS selectedPeriod, :lent AS selectedLent),
+        WITH params AS (
+            SELECT :date AS selectedDate, :period AS selectedPeriod, :lent AS selectedLent
+        ),
         config AS (
-            SELECT p.selectedDate, p.selectedPeriod AS period, p.selectedLent AS lent,
+            SELECT
+                p.selectedDate,
+                p.selectedPeriod AS period,
+                p.selectedLent AS lent,
                 COALESCE((SELECT dayEndMinutes FROM settings LIMIT 1), 0) AS dayEndMinutes
             FROM params p
         ),
         bounds AS (
             SELECT *,
-                CASE WHEN period = 'DAILY' THEN date(selectedDate)
+                CASE
+                    WHEN period = 'DAILY' THEN date(selectedDate)
                     WHEN period = 'WEEKLY' THEN date(selectedDate, '-' || ((CAST(strftime('%w', selectedDate) AS INTEGER) + 6) % 7) || ' days')
                     WHEN period = 'MONTHLY' THEN date(selectedDate, 'start of month')
                     WHEN period = 'YEARLY' THEN date(selectedDate, 'start of year')
@@ -387,11 +421,10 @@ interface HistoryDao: Base<History.Entity> {
         ),
         grouped AS (
             SELECT
-                CASE WHEN b.period = 'DAILY' THEN strftime('%H', h.createdAt, '-' || b.dayEndMinutes || ' minutes')
+                CASE
+                    WHEN b.period = 'DAILY' THEN strftime('%H', h.createdAt, '-' || b.dayEndMinutes || ' minutes')
                     WHEN b.period = 'WEEKLY' THEN date(h.createdAt, '-' || b.dayEndMinutes || ' minutes')
-                    WHEN b.period = 'MONTHLY' THEN date(date(h.createdAt, '-' || b.dayEndMinutes || ' minutes'),
-                        '-' || ((CAST(strftime('%w', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) + 6) % 7) || ' days'
-                    )
+                    WHEN b.period = 'MONTHLY' THEN date(date(h.createdAt, '-' || b.dayEndMinutes || ' minutes'), '-' || ((CAST(strftime('%w', h.createdAt, '-' || b.dayEndMinutes || ' minutes') AS INTEGER) + 6) % 7) || ' days')
                     WHEN b.period = 'YEARLY' THEN strftime('%m', h.createdAt, '-' || b.dayEndMinutes || ' minutes')
                 END AS bucket,
                 COUNT(*) AS quantity
@@ -406,10 +439,50 @@ interface HistoryDao: Base<History.Entity> {
             ORDER BY quantity DESC, bucket DESC
             LIMIT 1
         ),
-        least AS (
+        firstHistory AS (
+            SELECT MIN(date(h.createdAt, '-' || b.dayEndMinutes || ' minutes')) AS firstDate
+            FROM periodBounds b
+            LEFT JOIN history h ON h.lent = b.lent
+            WHERE b.period = 'YEARLY'
+        ),
+        month_bounds AS (
+            SELECT
+                CASE WHEN strftime('%Y', b.startDate) = strftime('%Y', f.firstDate) THEN CAST(strftime('%m', f.firstDate) AS INTEGER) ELSE 1 END AS startMonth,
+                CASE WHEN strftime('%Y', b.startDate) = strftime('%Y', date('now', 'localtime', '-' || b.dayEndMinutes || ' minutes'))
+                    THEN CAST(strftime('%m', date('now', 'localtime', '-' || b.dayEndMinutes || ' minutes')) AS INTEGER) ELSE 12
+                END AS endMonth,
+                strftime('%Y', b.startDate) AS selectedYear,
+                strftime('%Y', date('now', 'localtime', '-' || b.dayEndMinutes || ' minutes')) AS currentYear,
+                strftime('%Y', f.firstDate) AS firstYear
+            FROM periodBounds b
+            CROSS JOIN firstHistory f
+            WHERE b.period = 'YEARLY'
+        ),
+        months(month) AS (
+            SELECT startMonth
+            FROM month_bounds
+            WHERE firstYear IS NOT NULL AND selectedYear >= firstYear AND selectedYear <= currentYear AND startMonth <= endMonth
+            UNION ALL
+            SELECT month + 1
+            FROM months
+            CROSS JOIN month_bounds
+            WHERE month < endMonth
+        ),
+        leastCandidates AS (
             SELECT bucket, quantity
             FROM grouped
-            ORDER BY quantity ASC, bucket
+            WHERE (SELECT period FROM periodBounds) <> 'YEARLY'
+            UNION ALL
+            SELECT
+                printf('%02d', m.month) AS bucket,
+                COALESCE(g.quantity, 0) AS quantity
+            FROM months m
+            LEFT JOIN grouped g ON g.bucket = printf('%02d', m.month)
+        ),
+        least AS (
+            SELECT bucket, quantity
+            FROM leastCandidates
+            ORDER BY quantity ASC, bucket ASC
             LIMIT 1
         ),
         totals AS (
@@ -425,19 +498,18 @@ interface HistoryDao: Base<History.Entity> {
             FROM periodBounds b
         )
         SELECT
-            CASE WHEN b.period = 'DAILY' THEN p.bucket || ':00'
+            CASE
+                WHEN b.period = 'DAILY' THEN p.bucket || ':00'
                 WHEN b.period = 'WEEKLY' THEN CAST(ROUND(t.currentTotal / 7.0, 1) AS TEXT)
-                WHEN b.period = 'MONTHLY'
-                    THEN strftime('%d.%m', p.bucket) || ' - ' || strftime('%d.%m', p.bucket, '+6 days')
+                WHEN b.period = 'MONTHLY' THEN strftime('%d.%m', p.bucket) || ' - ' || strftime('%d.%m', p.bucket, '+6 days')
                 WHEN b.period = 'YEARLY' THEN p.bucket
             END AS [first],
-            CASE WHEN b.period = 'YEARLY' THEN l.bucket
-                WHEN t.previousTotal = 0 THEN NULL
-                ELSE 
-                CASE WHEN t.currentTotal > t.previousTotal THEN '+' ELSE ''
-                END || CAST(ROUND((t.currentTotal - t.previousTotal) * 100.0 / t.previousTotal, 1) AS TEXT)
+            CASE
+                WHEN b.period = 'YEARLY' THEN l.bucket
+                WHEN t.previousTotal = 0 AND t.currentTotal = 0 THEN '0'
+                WHEN t.previousTotal = 0 AND t.currentTotal > 0 THEN '+100'
+                ELSE CASE WHEN t.currentTotal > t.previousTotal THEN '+' ELSE '' END || CAST(ROUND((t.currentTotal - t.previousTotal) * 100.0 / t.previousTotal, 1) AS TEXT)
             END AS [second]
-    
         FROM periodBounds b
         CROSS JOIN totals t
         LEFT JOIN peak p ON 1 = 1

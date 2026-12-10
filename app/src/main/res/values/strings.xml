@@ -222,6 +222,7 @@
     <string name="settings_appearance_graph_style_advanced">Advanced</string>
     <string name="settings_appearance_graph_style_default">Default</string>
     <string name="settings_appearance_graph_animate">Animate</string>
+    <string name="settings_appearance_graph_zero_values">Zero values</string>
 
     <string name="about_view">View on</string>
     <string name="about_view_github">View the source code, report issues, and contribute to the project</string>

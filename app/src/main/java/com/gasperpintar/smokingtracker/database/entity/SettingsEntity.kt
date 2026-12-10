@@ -44,5 +44,8 @@ data class SettingsEntity(
     val graphStyle: Graph.View,
 
     @ColumnInfo(defaultValue = "1")
-    val animateGraph: Boolean
+    val animateGraph: Boolean,
+
+    @ColumnInfo(defaultValue = "1")
+    val zeroValuesGraph: Boolean
 )

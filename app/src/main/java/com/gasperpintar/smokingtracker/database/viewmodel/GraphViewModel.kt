@@ -42,10 +42,12 @@ class GraphViewModel(
         if (selectedDate == null) selectedDate = TimeHelper.dayDate(dayEndMinutes = dayEndMinutes)
         val date = requireNotNull(selectedDate)
         return GraphState(
+            firstEntryDate = historyRepository.getFirst()?.createdAt?.toLocalDate(),
             selectedDate = date,
             dayEndMinutes = dayEndMinutes,
             type = settings.graphStyle,
             animate = settings.animateGraph,
+            zeroValues = settings.zeroValuesGraph,
             data = getGraph(period, date, isLent)
         )
     }

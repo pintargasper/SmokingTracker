@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.room.withTransaction
+import com.gasperpintar.smokingtracker.Application
 import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker.database.AppDatabase
 import com.gasperpintar.smokingtracker.database.Provider
@@ -99,6 +100,17 @@ class SettingsViewModel(
                 notesRepository.insert(entries = backup.notes)
             }
 
+            if (notificationsRepository.get()?.system == true) {
+                sendNotification(
+                    context = context,
+                    title = context.getString(R.string.notification_upload_title),
+                    content = context.getString(R.string.notification_upload_content),
+                    notificationId = 1002
+                )
+            }
+
+            (context.applicationContext as? Application)?.applyTheme(themeId = settingsRepository.get()?.theme ?: 0)
+
             val lastSmoke = historyRepository.getLast()
             if (lastSmoke != null) {
                 AchievementEvaluator(
@@ -107,15 +119,6 @@ class SettingsViewModel(
                     achievementRepository = achievementRepository,
                     notificationsRepository = notificationsRepository
                 ).evaluate(lastSmokeTime = lastSmoke.createdAt, now = LocalDateTime.now())
-            }
-
-            if (notificationsRepository.get()?.system == true) {
-                sendNotification(
-                    context = context,
-                    title = context.getString(R.string.notification_upload_title),
-                    content = context.getString(R.string.notification_upload_content),
-                    notificationId = 1002
-                )
             }
             onFinished()
         } catch (_: Exception) {

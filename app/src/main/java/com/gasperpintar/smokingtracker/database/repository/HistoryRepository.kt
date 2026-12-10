@@ -15,8 +15,12 @@ class HistoryRepository(
         return historyDao.all().map { HistoryEntry.fromEntity(it) }
     }
 
+    suspend fun getFirst(): HistoryEntry? {
+        return historyDao.get(ascending = true)?.let(block = HistoryEntry::fromEntity)
+    }
+
     suspend fun getLast(): HistoryEntry? {
-        return historyDao.last()?.let(block = HistoryEntry::fromEntity)
+        return historyDao.get(ascending = false)?.let(block = HistoryEntry::fromEntity)
     }
 
     suspend fun getToday(

@@ -20,10 +20,7 @@ class LineChartView @JvmOverloads constructor(
         canvas: Canvas,
         entries: List<Entry>
     ) {
-        val maxValue = entries.maxOfOrNull { it.value } ?: 0f
-        if (maxValue <= 0f) return
-
-        if (entries.isEmpty()) return
+        val maxValue = entries.maxOfOrNull { it.value } ?: 1f
         val points = entries.mapIndexed { index, entry ->
             ChartPoint(
                 x = getPointX(index = index, pointCount = entries.size),

@@ -42,8 +42,35 @@ class HistoryDaoTest {
     }
 
     @Test
+    fun getFirstReturnsOldestSmokedEntry() = runBlocking {
+        insert(createdAt = date.atTime(15, 0))
+        insert(createdAt = date.atTime(10, 0))
+        insert(createdAt = date.atTime(12, 0), lent = true)
+
+        assertEquals(date.atTime(10, 0), historyDao.get(ascending = true)?.createdAt)
+    }
+
+    @Test
+    fun getFirstAndLastReturnNullWhenOnlyLentEntriesExist() = runBlocking {
+        insert(createdAt = date.atTime(10, 0), lent = true)
+        insert(createdAt = date.atTime(15, 0), lent = true)
+
+        assertNull(historyDao.get(ascending = true))
+        assertNull(historyDao.get(ascending = false))
+    }
+
+    @Test
+    fun getFirstReturnsOldestEntryRegardlessOfInsertionOrder() = runBlocking {
+        insert(createdAt = date.atTime(20, 0))
+        insert(createdAt = date.atTime(8, 0))
+        insert(createdAt = date.atTime(14, 0))
+
+        assertEquals(date.atTime(8, 0), historyDao.get(ascending = true)?.createdAt)
+    }
+
+    @Test
     fun getLastReturnsNullWhenHistoryIsEmpty() = runBlocking {
-        assertNull(historyDao.last())
+        assertNull(historyDao.get(ascending = false))
     }
 
     @Test
@@ -52,7 +79,7 @@ class HistoryDaoTest {
         insert(createdAt = date.atTime(12, 0))
         insert(createdAt = date.atTime(13, 0), lent = true)
 
-        assertEquals(date.atTime(12, 0), historyDao.last()?.createdAt)
+        assertEquals(date.atTime(12, 0), historyDao.get(ascending = false)?.createdAt)
     }
 
     @Test
@@ -61,7 +88,26 @@ class HistoryDaoTest {
         insert(createdAt = date.atTime(15, 0))
         insert(createdAt = date.atTime(12, 0))
 
-        assertEquals(date.atTime(15, 0), historyDao.last()?.createdAt)
+        assertEquals(date.atTime(15, 0), historyDao.get(ascending = false)?.createdAt)
+    }
+
+    @Test
+    fun getAllReturnsEntriesInDescendingOrderIncludingLentEntries() = runBlocking {
+        insert(createdAt = date.atTime(10, 0))
+        insert(createdAt = date.atTime(15, 0))
+        insert(createdAt = date.atTime(12, 0), lent = true)
+
+        val result = historyDao.all()
+
+        assertEquals(3, result.size)
+        assertEquals(
+            listOf(
+                date.atTime(15, 0),
+                date.atTime(12, 0),
+                date.atTime(10, 0)
+            ),
+            result.map { it.createdAt }
+        )
     }
 
     @Test
@@ -537,7 +583,7 @@ class HistoryDaoTest {
 
     @Test
     fun getGraphMonthReturnsEmptyListWhenHistoryIsEmpty() = runBlocking {
-        assertTrue(historyDao.graphMonth(date, lent = false).isNotEmpty())
+        assertTrue(historyDao.graphMonth(date, lent = false).isEmpty())
     }
 
     @Test
@@ -577,11 +623,14 @@ class HistoryDaoTest {
 
         val result = historyDao.graphYear(date, lent = false)
 
-        assertEquals(2, result.size)
+        assertEquals(12, result.size)
         assertEquals(0, result[0].bucket)
         assertEquals(2, result[0].quantity)
-        assertEquals(2, result[1].bucket)
-        assertEquals(1, result[1].quantity)
+        assertEquals(1, result[1].bucket)
+        assertEquals(0, result[1].quantity)
+        assertEquals(2, result[2].bucket)
+        assertEquals(1, result[2].quantity)
+        assertTrue(result.drop(3).all { it.quantity == 0 })
     }
 
     @Test
@@ -598,7 +647,7 @@ class HistoryDaoTest {
         val result = historyDao.graphStatistics(date = date.toString(), lent = false, period = "DAILY")
 
         assertNull(result.first)
-        assertNull(result.second)
+        assertEquals("0", result.second)
     }
 
     @Test
@@ -611,7 +660,7 @@ class HistoryDaoTest {
         val result = historyDao.graphStatistics(date = date.toString(), lent = false, period = "DAILY")
 
         assertEquals("08:00", result.first)
-        assertNull(result.second)
+        assertEquals("+100", result.second)
     }
 
     @Test
@@ -625,7 +674,7 @@ class HistoryDaoTest {
         val result = historyDao.graphStatistics(date = date.toString(), lent = false, period = "WEEKLY")
 
         assertEquals("1.0", result.first)
-        assertNull(result.second)
+        assertEquals("+100", result.second)
     }
 
     @Test
@@ -651,7 +700,7 @@ class HistoryDaoTest {
         val result = historyDao.graphStatistics(date = date.toString(), lent = false, period = "YEARLY")
 
         assertEquals("03", result.first)
-        assertEquals("01", result.second)
+        assertEquals("02", result.second)
     }
 
     @Test
@@ -749,7 +798,7 @@ class HistoryDaoTest {
         historyDao.delete()
 
         assertTrue(historyDao.day(date).isEmpty())
-        assertNull(historyDao.last())
+        assertNull(historyDao.get(ascending = false))
     }
 
     @Test
@@ -807,7 +856,8 @@ class HistoryDaoTest {
                 defaultTrigger = TriggerJson.Type.NO_REASON,
                 showIntervalLabel = true,
                 graphStyle = GraphType.View.ADVANCED,
-                animateGraph = true
+                animateGraph = true,
+                zeroValuesGraph = true
             )
         )
     }

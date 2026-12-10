@@ -50,7 +50,10 @@ data class SettingsEntry(
     val graphStyle: Graph.View,
 
     @SerializedName(value = "animateGraph")
-    val animateGraph: Boolean
+    val animateGraph: Boolean,
+
+    @SerializedName(value = "zeroValuesGraph")
+    val zeroValuesGraph: Boolean
 ) : IIdentifiable {
     companion object {
         fun default(
@@ -71,7 +74,8 @@ data class SettingsEntry(
                 defaultTrigger = TriggerJson.Type.NO_REASON,
                 showIntervalLabel = true,
                 graphStyle = Graph.View.ADVANCED,
-                animateGraph = true
+                animateGraph = true,
+                zeroValuesGraph = true
             )
         }
 
@@ -90,7 +94,8 @@ data class SettingsEntry(
                 defaultTrigger = entity.defaultTrigger,
                 showIntervalLabel = entity.showIntervalLabel,
                 graphStyle = entity.graphStyle,
-                animateGraph = entity.animateGraph
+                animateGraph = entity.animateGraph,
+                zeroValuesGraph = entity.zeroValuesGraph
             )
         }
     }
@@ -110,7 +115,8 @@ data class SettingsEntry(
             defaultTrigger = defaultTrigger,
             showIntervalLabel = showIntervalLabel,
             graphStyle = graphStyle,
-            animateGraph = animateGraph
+            animateGraph = animateGraph,
+            zeroValuesGraph = zeroValuesGraph
         )
     }
 }
