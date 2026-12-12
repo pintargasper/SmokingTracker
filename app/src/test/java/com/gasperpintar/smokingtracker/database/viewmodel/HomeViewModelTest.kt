@@ -13,6 +13,7 @@ import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.utils.TimeHelper
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -132,6 +133,7 @@ class HomeViewModelTest {
     fun minimalStateUsesSmokedOnlyCurrentAppDayAndLatestSmokedEntry() = runBlocking {
         val dayEndMinutes = 120
         val dayStart = TimeHelper.dayDate(dateTime = now, dayEndMinutes = dayEndMinutes).atTime(2, 0)
+
         settingsDao.update(entity = settingsDao.last()!!.copy(dayEndMinutes = dayEndMinutes, elapsedTimeWarningMinutes = 90))
 
         listOf(
@@ -145,20 +147,26 @@ class HomeViewModelTest {
         val state = viewModel.getMinimalState()
 
         assertEquals(2, state.smokedToday)
-        assertEquals(now.minusMinutes(30), state.lastEntry?.createdAt)
+        assertEquals(now.minusMinutes(15), state.lastEntry?.createdAt)
+        assertTrue(state.lastEntry?.isLent == true)
         assertEquals(dayEndMinutes, state.dayEndMinutes)
         assertEquals(90, state.elapsedTimeWarningMinutes)
     }
 
     @Test
     fun minimalStateHandlesEmptyAndLentOnlyHistory() = runBlocking {
-        assertNull(viewModel.getMinimalState().lastEntry)
-        assertEquals(0, viewModel.getMinimalState().smokedToday)
+        val emptyState = viewModel.getMinimalState()
+
+        assertNull(emptyState.lastEntry)
+        assertEquals(0, emptyState.smokedToday)
 
         historyDao.insert(entity = History.Entity(id = 0, lent = 1, createdAt = now.minusHours(1), trigger = TriggerJson.Type.NO_REASON))
 
-        assertNull(viewModel.getMinimalState().lastEntry)
-        assertEquals(0, viewModel.getMinimalState().smokedToday)
+        val lentOnlyState = viewModel.getMinimalState()
+
+        assertNotNull(lentOnlyState.lastEntry)
+        assertTrue(lentOnlyState.lastEntry!!.isLent)
+        assertEquals(0, lentOnlyState.smokedToday)
     }
 
     private suspend fun insertHistory(): Triple<History.Entity, History.Entity, History.Entity> {

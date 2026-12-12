@@ -126,6 +126,19 @@ class AppearanceFragment : Base<FragmentAppearanceBinding>(
                 }
             }
         }
+
+        binding.graphZeroValues.apply {
+            setOnCheckedChangeListener(null)
+            isChecked = state.settings.zeroValuesGraph
+            jumpDrawablesToCurrentState()
+            setOnCheckedChangeListener { _, isChecked ->
+                if (state.settings.zeroValuesGraph == isChecked) return@setOnCheckedChangeListener
+                viewLifecycleOwner.lifecycleScope.launch {
+                    state.settings = state.settings.copy(zeroValuesGraph = isChecked)
+                    viewModel.updateSettings(state.settings)
+                }
+            }
+        }
     }
 
     private fun setupDropdown(

@@ -53,7 +53,8 @@ class ModelFactory(
                     historyRepository = container.historyRepository,
                     notesRepository = container.notesRepository,
                     notificationsRepository = container.notificationsRepository,
-                    settingsRepository = container.settingsRepository
+                    settingsRepository = container.settingsRepository,
+                    triggerRepository = container.triggerRepository
                 ) as T
             }
 

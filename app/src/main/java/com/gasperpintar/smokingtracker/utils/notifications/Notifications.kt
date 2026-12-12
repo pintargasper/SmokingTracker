@@ -45,7 +45,7 @@ object Notifications {
 
         val intent = fileUri?.let {
             Intent(Intent.ACTION_VIEW).apply {
-                setDataAndType(it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                setDataAndType(it, "application/json")
                 flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
             }
         } ?: Intent(context, MainActivity::class.java).apply {

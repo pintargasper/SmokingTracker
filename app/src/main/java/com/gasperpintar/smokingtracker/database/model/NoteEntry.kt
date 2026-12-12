@@ -3,15 +3,27 @@ package com.gasperpintar.smokingtracker.database.model
 import com.gasperpintar.smokingtracker.R
 import com.gasperpintar.smokingtracker._interface.IIdentifiable
 import com.gasperpintar.smokingtracker.database.entity.NoteEntity
+import com.google.gson.annotations.SerializedName
 import java.time.LocalDateTime
 
 data class NoteEntry(
     @get:Override
+    @SerializedName(value = "id")
     override val id: Long,
+
+    @SerializedName(value = "title")
     val title: String,
+
+    @SerializedName(value = "content")
     val content: String,
+
+    @SerializedName(value = "mood")
     val mood: Int,
+
+    @SerializedName(value = "createdAt")
     val createdAt: LocalDateTime,
+
+    @SerializedName(value = "updatedAt")
     val updatedAt: LocalDateTime
 ): IIdentifiable {
     val moodIcon: Int

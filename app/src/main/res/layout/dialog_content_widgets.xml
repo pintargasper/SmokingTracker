@@ -1,174 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    tools:ignore="TextSizeCheck">
+    android:layout_height="wrap_content">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/widgets_scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="ifContentScrolls"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="4dp">
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appSubtitleStyle"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/widget_only_quick_add"
-                    tools:ignore="VisualLintSystemUi" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appBodyStyle"
-                    android:layout_width="match_parent"
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_only_quick_add"
+                        tools:ignore="VisualLintSystemUi" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/widgets_popup_only_quick_add_description" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/widget_1"
+                    style="?appButtonTextFilledStyle"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/widgets_popup_only_quick_add_description" />
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="16dp"
+                    android:text="@string/button_add"
+                    tools:ignore="DuplicateSpeakableTextCheck,VisualLintSystemUi" />
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/widget_1"
-                style="?appButtonTextFilledStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="16dp"
-                android:text="@string/button_add"
-                tools:ignore="DuplicateSpeakableTextCheck,VisualLintSystemUi" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="4dp">
-
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appSubtitleStyle"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/widget_quick_add" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appBodyStyle"
-                    android:layout_width="match_parent"
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_quick_add" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/widgets_popup_quick_add_description" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/widget_2"
+                    style="?appButtonTextFilledStyle"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/widgets_popup_quick_add_description" />
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="16dp"
+                    android:text="@string/button_add" />
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/widget_2"
-                style="?appButtonTextFilledStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="16dp"
-                android:text="@string/button_add" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="4dp">
-
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appSubtitleStyle"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/widget_stats" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appBodyStyle"
-                    android:layout_width="match_parent"
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_stats" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/widgets_popup_stats_description" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/widget_3"
+                    style="?appButtonTextFilledStyle"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/widgets_popup_stats_description" />
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="16dp"
+                    android:text="@string/button_add"
+                    tools:ignore="TextContrastCheck" />
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/widget_3"
-                style="?appButtonTextFilledStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="16dp"
-                android:text="@string/button_add"
-                tools:ignore="TextContrastCheck" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="4dp">
-
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appSubtitleStyle"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/widget_stats_quick_add" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <com.google.android.material.textview.MaterialTextView
-                    style="?appBodyStyle"
-                    android:layout_width="match_parent"
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appSubtitleStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_stats_quick_add" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="?appBodyStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/widgets_popup_stats_quick_add_description" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/widget_4"
+                    style="?appButtonTextFilledStyle"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/widgets_popup_stats_quick_add_description" />
+                    android:layout_gravity="center"
+                    android:layout_marginHorizontal="16dp"
+                    android:text="@string/button_add" />
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/widget_4"
-                style="?appButtonTextFilledStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="16dp"
-                android:text="@string/button_add" />
-
         </LinearLayout>
 
-    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-</ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

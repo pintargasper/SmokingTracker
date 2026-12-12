@@ -155,8 +155,7 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
-    implementation(libs.poi)
-    implementation(libs.poi.ooxml)
+    implementation(libs.commons.math)
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

@@ -31,7 +31,7 @@ import com.gasperpintar.smokingtracker.database.specifications.DeleteColumn
         NoteEntity::class,
         TriggerEntity::class
     ],
-    version = 8,
+    version = AppDatabase.VERSION,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = DeleteColumn::class),
         // AutoMigration (from = 2, to = 3) MANUALLY HANDLED
@@ -45,6 +45,11 @@ import com.gasperpintar.smokingtracker.database.specifications.DeleteColumn
 )
 @TypeConverters(value = [Converters::class])
 abstract class AppDatabase : RoomDatabase() {
+
+    companion object {
+        const val VERSION = 8
+    }
+
     abstract fun achievementDao(): AchievementDao
     abstract fun historyDao(): HistoryDao
     abstract fun settingsDao(): SettingsDao

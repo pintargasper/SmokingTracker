@@ -11,20 +11,25 @@ class HistoryRepository(
     private val historyDao: HistoryDao
 ) {
 
+    suspend fun getAll(): List<HistoryEntry> {
+        return historyDao.all().map { HistoryEntry.fromEntity(it) }
+    }
+
+    suspend fun getFirst(): HistoryEntry? {
+        return historyDao.get(ascending = true)?.let(block = HistoryEntry::fromEntity)
+    }
+
     suspend fun getLast(): HistoryEntry? {
-        return historyDao.last()?.let(block = HistoryEntry::fromEntity)
+        return historyDao.get(ascending = false)?.let(block = HistoryEntry::fromEntity)
     }
 
     suspend fun getToday(
         date: LocalDate
     ): Basic.Today {
         val (counts, entries) = historyDao.getToday(date)
-        return Basic.Today(
-            counts = counts,
-            history = entries.map {
-                HistoryEntry.fromEntity(entity = it.entry, interval = it.interval)
-            }
-        )
+        return Basic.Today(counts = counts, history = entries.map {
+            HistoryEntry.fromEntity(entity = it.entry, interval = it.interval)
+        })
     }
 
     suspend fun getPeriod(
