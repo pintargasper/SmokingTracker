@@ -35,6 +35,7 @@ abstract class Base @JvmOverloads constructor(
 
     data class Data(
         val title: String = "",
+        val empty: Boolean = false,
         val entries: List<Entry>
     )
 
@@ -46,6 +47,7 @@ abstract class Base @JvmOverloads constructor(
     var showGrid = true
     var showLabels = true
     var showValues = true
+    var showZeroValues = false
     var animated = true
 
     var chartColor = MaterialColors.getColor(this, R.attr.appChartColor)
@@ -146,7 +148,7 @@ abstract class Base @JvmOverloads constructor(
         scrollOffset = scrollOffset.coerceIn(minimumValue = 0f, maximumValue = maxScrollOffset)
 
         drawTitle(canvas, data.title)
-        if (entries.isEmpty() || maxValue <= 0f) {
+        if (data.empty) {
             drawEmptyState(canvas)
             return
         }
@@ -246,13 +248,14 @@ abstract class Base @JvmOverloads constructor(
         canvas.drawText(title, width / 2f, 25f * density, titlePaint)
     }
 
-    protected open fun drawGrid(canvas: Canvas, maxValue: Float) {
-        val maxDataValue = ceil(maxValue).toInt()
-        if (maxDataValue <= 0) return
-
-        val stepIncrement = ceil((maxDataValue + 1) / 5f).toInt().coerceAtLeast(1)
+    protected open fun drawGrid(
+        canvas: Canvas,
+        maxValue: Float
+    ) {
+        val maxDataValue = ceil(x = maxValue).toInt().coerceAtLeast(minimumValue = 1)
+        val stepIncrement = ceil(x = (maxDataValue + 1) / 5f).toInt().coerceAtLeast(minimumValue = 1)
         val pointPadding = (pointRadius + lineWidth / 2f + 2f) * density
-        val usableHeight = (chartArea.height() - pointPadding * 2f).coerceAtLeast(0f)
+        val usableHeight = (chartArea.height() - pointPadding * 2f).coerceAtLeast(minimumValue = 0f)
 
         var value = maxDataValue
         while (value >= 0) {
@@ -294,9 +297,11 @@ abstract class Base @JvmOverloads constructor(
         paint.shader = null
     }
 
-    protected open fun drawY(canvas: Canvas, maxValue: Float) {
-        val maxDataValue = ceil(x = maxValue).toInt()
-        if (maxDataValue <= 0) return
+    protected open fun drawY(
+        canvas: Canvas,
+        maxValue: Float
+    ) {
+        val maxDataValue = ceil(x = maxValue).toInt().coerceAtLeast(minimumValue = 1)
 
         textPaint.color = textColor
         textPaint.textAlign = Paint.Align.RIGHT
@@ -434,7 +439,7 @@ abstract class Base @JvmOverloads constructor(
     protected open fun getVisibleEntries(
         data: Data
     ): List<Entry> {
-        return data.entries.filter { it.value > 0f }
+        return if (showZeroValues) data.entries else data.entries.filter { it.value > 0f }
     }
 
     protected open fun getMaxValue(

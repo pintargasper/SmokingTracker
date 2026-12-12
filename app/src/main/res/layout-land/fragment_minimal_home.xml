@@ -73,7 +73,7 @@
             android:padding="8dp">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_add_cigarette"
+                android:id="@+id/insert"
                 style="?appButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

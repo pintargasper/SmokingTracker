@@ -23,7 +23,6 @@ import com.gasperpintar.smokingtracker.provider.QuickAddWidget
 import com.gasperpintar.smokingtracker.provider.StatsQuickAddWidget
 import com.gasperpintar.smokingtracker.provider.StatsWidget
 import com.gasperpintar.smokingtracker.type.Widget
-import com.gasperpintar.smokingtracker.ui.bar.LoadingDialog
 import com.gasperpintar.smokingtracker.ui.dialog.DialogManager
 import com.gasperpintar.smokingtracker.utils.FileHelper
 import com.gasperpintar.smokingtracker.utils.LocalizationHelper
@@ -43,7 +42,8 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
     private lateinit var importDocumentLauncher: ActivityResultLauncher<Array<String>>
 
     private lateinit var selectedFile: TextView
-    private val mimeExcel = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    private val mimeType = "application/json"
 
     @Override
     override fun initialize() = binding.apply {
@@ -114,7 +114,7 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
         backupLayout.setOnClickListener {
             DialogManager.showBackupDialog(context = requireActivity()) {
                 val fileName = "st_data_${LocalizationHelper.formatDateTime(dateTime = LocalDateTime.now())
-                    .replace(Regex(pattern = "\\W+"), replacement = "_").trim(chars = charArrayOf('_'))}"
+                    .replace(Regex(pattern = "\\W+"), replacement = "_").trim(chars = charArrayOf('_'))}.json"
                 try {
                     exportDocumentLauncher.launch(fileName)
                 } catch (_: ActivityNotFoundException) {
@@ -126,7 +126,7 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
         restoreLayout.setOnClickListener {
             DialogManager.showRestoreDialog(context = requireActivity()) { openFile, confirm, dismiss, textView ->
                 when {
-                    openFile != null -> importDocumentLauncher.launch(arrayOf(mimeExcel))
+                    openFile != null -> importDocumentLauncher.launch(arrayOf(mimeType))
                     confirm != null -> restoreFile()
                     dismiss != null -> {
                         if (::selectedFile.isInitialized) {
@@ -144,7 +144,9 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
     }
 
     private fun setupLaunchers() {
-        importDocumentLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        importDocumentLauncher = registerForActivityResult(
+            ActivityResultContracts.OpenDocument()
+        ) { uri ->
             uri ?: return@registerForActivityResult
             if (::selectedFile.isInitialized) {
                 val fileName = FileHelper.getFileName(context = requireActivity(), uri)
@@ -153,43 +155,47 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
             }
         }
 
-        exportDocumentLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument(mimeExcel)) { uri ->
-            uri?.let { exportFile(fileUri = it) }
+        exportDocumentLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument(mimeType)) { uri ->
+            uri?.let {
+                exportFile(fileUri = it)
+            }
         }
     }
 
     private fun restoreFile() {
-        if (!::selectedFile.isInitialized) {
-            return
-        }
-
+        if (!::selectedFile.isInitialized) return
         val uri = selectedFile.tag as? Uri ?: return
-        val dialog = DialogManager.showLoadingDialog(context = requireActivity()).apply {
-            setProgressType(LoadingDialog.ProgressType.RESTORE)
-        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.restoreFile(
                 context = requireActivity(),
                 fileUri = uri,
-                onProgress = dialog::updateProgress,
                 onFinished = {
-                    dialog.dismiss()
                     requireActivity().recreate()
                 },
-                onError = dialog::dismiss
+                onError = {
+                    DialogManager.showInfoDialog(
+                        context = requireActivity(),
+                        title = getString(R.string.notification_upload_failed_title),
+                        message = getString(R.string.notification_upload_failed_content)
+                    )
+                }
             )
         }
     }
 
-    private fun exportViaShareIntent(fileName: String) {
+    private fun exportViaShareIntent(
+        fileName: String
+    ) {
         val context = requireContext()
-        val cacheFile = File(context.cacheDir, "$fileName.xlsx").apply { if (exists()) delete() }
+        val cacheFile = File(context.cacheDir, fileName).apply {
+            if (exists()) delete()
+        }
 
         exportFile(fileUri = Uri.fromFile(cacheFile)) {
             val contentUri = FileProvider.getUriForFile(context, "${context.packageName}.provider", cacheFile)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = mimeExcel
+                type = mimeType
                 putExtra(Intent.EXTRA_STREAM, contentUri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
@@ -197,21 +203,22 @@ class SettingsFragment : Base<FragmentSettingsBinding>(
         }
     }
 
-    private fun exportFile(fileUri: Uri, onFinished: () -> Unit = {}) {
-        val dialog = DialogManager.showLoadingDialog(context = requireActivity()).apply {
-            setProgressType(LoadingDialog.ProgressType.BACKUP)
-        }
-
+    private fun exportFile(
+        fileUri: Uri,
+        onFinished: () -> Unit = {}
+    ) {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.exportFile(
                 context = requireContext(),
                 fileUri = fileUri,
-                onProgress = dialog::updateProgress,
-                onFinished = {
-                    dialog.dismiss()
-                    onFinished()
-                },
-                onError = dialog::dismiss
+                onFinished = { onFinished() },
+                onError = {
+                    DialogManager.showInfoDialog(
+                        context = requireActivity(),
+                        title = getString(R.string.notification_upload_failed_title),
+                        message = getString(R.string.notification_upload_failed_content)
+                    )
+                }
             )
         }
     }

@@ -188,14 +188,6 @@
     <plurals name="achieved_times">
         <item quantity="other">%d 次</item>
     </plurals>
-    <string name="loading_bar_backup">正在倒车…</string>
-    <string name="loading_bar_restore">恢复中…</string>
-    <string name="loading_bar_progress_percentage">进度: %1$d%%</string>
-    <string name="loading_bar_encourage_0">启动中…</string>
-    <string name="loading_bar_encourage_15">进展顺利…</string>
-    <string name="loading_bar_encourage_50">完成一半了…</string>
-    <string name="loading_bar_encourage_70">快完成了…</string>
-    <string name="loading_bar_encourage_100">已成功完成</string>
     <string name="more_tools_notes">备注</string>
     <string name="more_tools_notes_description">保存你的想法和个人备注</string>
     <string name="notes_add">添加备注</string>

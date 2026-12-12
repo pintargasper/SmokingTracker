@@ -36,7 +36,6 @@ import com.gasperpintar.smokingtracker.model.TriggerJson
 import com.gasperpintar.smokingtracker.type.Graph
 import com.gasperpintar.smokingtracker.type.Widget
 import com.gasperpintar.smokingtracker.ui.adapter.Adapter
-import com.gasperpintar.smokingtracker.ui.bar.LoadingDialog
 import com.gasperpintar.smokingtracker.ui.container.ContainerManager
 import com.gasperpintar.smokingtracker.ui.dialog.PickerManager.showMonthPicker
 import com.gasperpintar.smokingtracker.ui.dialog.PickerManager.showWeekPicker
@@ -546,10 +545,13 @@ object DialogManager {
         content.timeSpent.text = formatTime(totalTimeMinutes)
     }
 
-    fun showLoadingDialog(
-        context: FragmentActivity
-    ): LoadingDialog {
-        return LoadingDialog(context).also(block = LoadingDialog::show)
+    fun showInfoDialog(
+        context: FragmentActivity,
+        title: String,
+        message: String
+    ) = BaseDialog.show(context = context) {
+        binding.title.text = title
+        binding.message.text = message
     }
 
     fun showSaveNoteDialog(

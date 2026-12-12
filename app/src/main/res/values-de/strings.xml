@@ -196,14 +196,6 @@
         <item quantity="one">%d Mal</item>
         <item quantity="other">%d Mal</item>
     </plurals>
-    <string name="loading_bar_backup">Sicherung wird erstellt…</string>
-    <string name="loading_bar_restore">Wiederherstellung läuft…</string>
-    <string name="loading_bar_progress_percentage">Fortschritt: %1$d %%</string>
-    <string name="loading_bar_encourage_0">Startvorgang…</string>
-    <string name="loading_bar_encourage_15">Guter Fortschritte…</string>
-    <string name="loading_bar_encourage_50">Zur Hälfte abgeschlossen…</string>
-    <string name="loading_bar_encourage_70">Fast fertig…</string>
-    <string name="loading_bar_encourage_100">Erfolgreich abgeschlossen</string>
     <string name="app_tagline">Erfasse. Analysiere. Fortschritt.</string>
     <string name="home_no_entries">Für diesen Tag sind keine Einträge vorhanden</string>
     <string name="home_no_entries_message">Klicke die \"Neuen Eintrag hinzufügen\" Schaltfläche um einen neuen Eintrag hinzuzufügen</string>
