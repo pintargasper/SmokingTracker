@@ -1,7 +1,7 @@
 [versions]
 agp = "9.5.3"
-ksp = "2.3.14"
-dlr = "3.1.5"
+ksp = "2.3.15"
+dlr = "3.1.6"
 gson = "2.15.0"
 coreKtx = "1.19.1"
 junit = "4.13.2"
