@@ -3,7 +3,7 @@
     <string name="navigation_home">Domov</string>
     <string name="navigation_graph">Graf</string>
     <string name="navigation_settings">Nastavitve</string>
-    <string name="home_timer_message">Čas, ki je minil od zadnje cigarete</string>
+    <string name="home_timer_message">Čas od zadnje cigarete</string>
     <string name="home_daily">Dnevno</string>
     <string name="home_weekly">Tedensko</string>
     <string name="home_monthly">Mesečno</string>
@@ -297,4 +297,27 @@
     <string name="onboarding_analytics_title">Analitika in statistika</string>
     <string name="onboarding_analytics_description">Spremljajte svoje navade, napredek in dosežke s pregledno in razumljivo statistiko</string>
     <string name="onboarding_savings_title">Spremljajte svojo porabo</string>
+    <string name="onboarding_savings_description">Preverite, koliko denarja porabite za cigarete, in spremljajte svoje izdatke za kajenje skozi čas</string>
+    <string name="onboarding_progress_title">Osebni napredek</string>
+    <string name="onboarding_progress_description">Spremljajte svoje kadilske navade, beležite dnevno porabo cigaret in opazujte, kako se vaše navade sčasoma spreminjajo</string>
+    <string name="onboarding_setup_title">Nastavite aplikacijo</string>
+    <string name="onboarding_setup_description">Prilagodite aplikacijo svojim željam in kar najbolje izkoristite svojo izkušnjo</string>
+    <string name="onboarding_setup_tagline">Brez skrbi, te nastavitve lahko kadar koli spremenite v nastavitvah</string>
+    <string name="onboarding_finish_title">Pripravljeni ste!</string>
+    <string name="onboarding_finish_description">Vse je pripravljeno. Začnite beležiti svoje kadilske navade, spremljajte napredek in raziščite svojo osebno statistiko</string>
+    <string name="home_add_cigarette">Dodaj cigareto</string>
+    <string name="home_cigarettes_today">Cigarete danes</string>
+    <string name="home_no_smoked_entries">Še nobena cigareta ni zabeležena</string>
+    <string name="home_add_success">Cigareta dodana</string>
+    <string name="home_add_error">Cigarete ni bilo mogoče dodati. Poskusite znova</string>
+    <string name="home_first_today">Prvi v dnevu</string>
+    <string name="graph_period_day">Dan</string>
+    <string name="graph_period_week">Teden</string>
+    <string name="graph_period_month">Mesec</string>
+    <string name="graph_period_year">Leto</string>
+    <string name="graph_type_normal">Normalno</string>
+    <string name="graph_type_borrowed">Izposojeno</string>
+    <string name="graph_previous">Prejšnje obdobje</string>
+    <string name="graph_next">Naslednje obdobje</string>
+    <string name="graph_consumption_peak">Vrh</string>
 </resources>
