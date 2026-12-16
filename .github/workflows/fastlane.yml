@@ -40,6 +40,10 @@ jobs:
         with:
           python-version: ${{ vars.PYTHON_VERSION || '3.14' }}
 
+      - name: Install Python dependencies
+        run: |
+          pip install Pillow
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
