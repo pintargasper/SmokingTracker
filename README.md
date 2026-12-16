@@ -109,57 +109,42 @@ Also available on
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"
       height="600px"
-      alt="Graphs"
+      alt="Advanced"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"
       height="600px"
-      alt="Analytics"
+      alt="Graphs"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
       height="600px"
-      alt="Settings"
+      alt="Basic"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png"
       height="600px"
-      alt="Calculator"
+      alt="Triggers"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"
       height="600px"
-      alt="Smoke free time"
+      alt="Forecast"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png"
       height="600px"
-      alt="Cigarettes avoided"
+      alt="Achievements"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"
       height="600px"
-      alt="Basic"
+      alt="Notes"
     />
     <img
       src="fastlane/metadata/android/en-US/images/phoneScreenshots/9.png"
       height="600px"
-      alt="Forecast"
-    />
-    <img
-      src="fastlane/metadata/android/en-US/images/phoneScreenshots/10.png"
-      height="600px"
-      alt="Notes"
-    />
-    <img
-      src="fastlane/metadata/android/en-US/images/phoneScreenshots/11.png"
-      height="600px"
-      alt="Note"
-    />
-    <img
-      src="fastlane/metadata/android/en-US/images/phoneScreenshots/12.png"
-      height="600px"
-      alt="About the application"
+      alt="Tracking"
     />
   </div>
 </details>

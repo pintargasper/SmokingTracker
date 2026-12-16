@@ -1,14 +1,12 @@
 package com.gasperpintar.smokingtracker
 
 import android.content.Context
+import android.net.Uri
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.swipeLeft
-import androidx.test.espresso.contrib.RecyclerViewActions.actionOnItemAtPosition
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -21,16 +19,17 @@ import com.gasperpintar.smokingtracker.database.repository.HistoryRepository
 import com.gasperpintar.smokingtracker.database.repository.NotesRepository
 import com.gasperpintar.smokingtracker.database.repository.NotificationsRepository
 import com.gasperpintar.smokingtracker.database.repository.SettingsRepository
+import com.gasperpintar.smokingtracker.database.repository.TriggerRepository
+import com.gasperpintar.smokingtracker.database.viewmodel.SettingsViewModel
 import com.gasperpintar.smokingtracker.type.Preferences
-import com.gasperpintar.smokingtracker.ui.fragment.AboutFragment
-import com.gasperpintar.smokingtracker.ui.fragment.CalculatorFragment
+import com.gasperpintar.smokingtracker.ui.fragment.TrackingFragment
 import com.gasperpintar.smokingtracker.ui.fragment.achievements.AchievementFragment
+import com.gasperpintar.smokingtracker.ui.fragment.forecast.ForecastFragment
 import com.gasperpintar.smokingtracker.ui.fragment.note.NotesFragment
 import com.gasperpintar.smokingtracker.ui.fragment.statistics.StatisticsFragment
 import com.gasperpintar.smokingtracker.utils.PreferencesHelper
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,7 +37,6 @@ import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.locale.LocaleTestRule
 import java.io.File
 
-@Ignore("Screenshot tests are excluded due to backup migrations")
 @RunWith(value = AndroidJUnit4::class)
 class ScreenshotTest {
 
@@ -54,6 +52,7 @@ class ScreenshotTest {
     private lateinit var notificationsRepository: NotificationsRepository
     private lateinit var costsRepository: CostsRepository
     private lateinit var notesRepository: NotesRepository
+    private lateinit var triggerRepository: TriggerRepository
 
     @Before
     fun setup() {
@@ -66,6 +65,7 @@ class ScreenshotTest {
         notificationsRepository = NotificationsRepository(notificationsSettingsDao = database.notificationsSettingsDao())
         costsRepository = CostsRepository(costDao = database.costsDao())
         notesRepository = NotesRepository(notesDao = database.notesDao())
+        triggerRepository = TriggerRepository(triggerDao = database.triggerDao())
 
         grantNotificationPermission()
         importDummyData()
@@ -81,37 +81,28 @@ class ScreenshotTest {
             scenario.recreate()
             captureScreenshot(name = "1")
 
-            listOf("2", "3", "4", "5").forEach {
+            listOf("2", "3").forEach {
                 onView(withId(R.id.main_view_pager)).perform(swipeLeft())
-                captureScreenshot(name = it, delayMs = if (it == "3") 10_000 else 1_500)
+                captureScreenshot(name = it, delayMs = if (it == "3") 5_000 else 1_500)
             }
 
             openSubFragment(scenario = scenario, fragment = StatisticsFragment())
-            captureScreenshot(name = "6", delayMs = 3_000)
+            captureScreenshot(name = "4")
 
             onView(withId(R.id.statistics_view_pager)).perform(swipeLeft())
-            captureScreenshot(name = "7", delayMs = 10_000)
+            captureScreenshot(name = "5")
+
+            openSubFragment(scenario = scenario, fragment = ForecastFragment())
+            captureScreenshot(name = "6")
 
             openSubFragment(scenario = scenario, fragment = AchievementFragment())
-            captureScreenshot(name = "8")
-
-            onView(withId(R.id.achievements_view_pager)).perform(swipeLeft())
-            captureScreenshot(name = "9")
-
-            openSubFragment(scenario = scenario, fragment = CalculatorFragment())
-            captureScreenshot(name = "10")
+            captureScreenshot(name = "7")
 
             openSubFragment(scenario = scenario, fragment = NotesFragment())
-            captureScreenshot(name = "11")
+            captureScreenshot(name = "8")
 
-            runCatching {
-                onView(withId(R.id.recyclerview_notes))
-                    .perform(actionOnItemAtPosition<RecyclerView.ViewHolder>(0, click()))
-                captureScreenshot(name = "12")
-            }
-
-            openSubFragment(scenario = scenario, fragment = AboutFragment())
-            captureScreenshot(name = "13", delayMs = 3_000)
+            openSubFragment(scenario = scenario, fragment = TrackingFragment())
+            captureScreenshot(name = "9")
         }
     }
 
@@ -129,10 +120,10 @@ class ScreenshotTest {
     }
 
     private fun importDummyData() = runBlocking {
-        val file = File(context.filesDir, "dummy_data.xlsx")
+        val file = File(context.cacheDir, "dummy_data.json")
 
-        // Local use: Copy dummy data from test assets to the application's internal storage androidTest/assets/dummy_data.xlsx
-        /*InstrumentationRegistry.getInstrumentation().context.assets.open("dummy_data.xlsx").use { input ->
+        // Local use: Copy dummy data from test assets to the application's internal storage androidTest/assets/dummy_data.json
+        /*InstrumentationRegistry.getInstrumentation().context.assets.open("dummy_data.json").use { input ->
             file.outputStream().use { output ->
                 input.copyTo(out = output)
             }
@@ -142,17 +133,33 @@ class ScreenshotTest {
             "Dummy data file not found: ${file.absolutePath}"
         }
 
-        /*Manager.restore(
-            context = context,
-            fileUri = Uri.fromFile(file),
+        val settingsViewModel = SettingsViewModel(
             achievementRepository = achievementRepository,
             historyRepository = historyRepository,
             settingsRepository = settingsRepository,
             notificationsRepository = notificationsRepository,
             costsRepository = costsRepository,
             notesRepository = notesRepository,
-            onProgress = {}
-        )*/
+            triggerRepository = triggerRepository
+        )
+
+        var restoreSuccessful = false
+        var restoreFailed = false
+
+        settingsViewModel.restoreFile(
+            context = context,
+            fileUri = Uri.fromFile(file),
+            onFinished = {
+                restoreSuccessful = true
+            },
+            onError = {
+                restoreFailed = true
+            }
+        )
+
+        check(value = restoreSuccessful && !restoreFailed) {
+            "Failed to restore dummy data."
+        }
     }
 
     private fun grantNotificationPermission() {

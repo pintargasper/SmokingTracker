@@ -16,4 +16,8 @@ class TriggerRepository(
     ) {
         triggerDao.insertAll(entities = entries.map(transform = TriggerEntry::toEntity))
     }
+
+    suspend fun delete() {
+        triggerDao.deleteAll()
+    }
 }
