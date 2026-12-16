@@ -21,13 +21,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Set system date to last Sunday 22:00
-        run: |
-          sudo timedatectl set-timezone Europe/Ljubljana
-          LAST_SUNDAY=$(date -d "last sunday" "+%Y-%m-%d")
-          sudo date -s "${LAST_SUNDAY} 22:00:00"
-          echo "TIMESTAMP=$(date +%s)" >> "$GITHUB_ENV"
-
       - name: Set up JDK ${{ vars.JAVA_VERSION }}
         uses: actions/setup-java@v6
         with:
@@ -48,6 +41,13 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ vars.RUBY_VERSION }}
+
+      - name: Set system date to last Sunday 22:00
+        run: |
+          sudo timedatectl set-timezone Europe/Ljubljana
+          LAST_SUNDAY=$(date -d "last sunday" "+%Y-%m-%d")
+          sudo date -s "${LAST_SUNDAY} 22:00:00"
+          echo "TIMESTAMP=$(date +%s)" >> "$GITHUB_ENV"
 
       - name: Generate dummy data
         run: |
