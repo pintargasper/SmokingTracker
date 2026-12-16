@@ -20,6 +20,7 @@ SMOKE_FREE_PROBABILITY = 2
 LENT_PROBABILITY = 2
 MONTHLY_MIN_GAP = 4
 DAILY_VARIATION = 2.5
+
 SECONDS_IN_DAY = 60 * 60 * 24
 DATE_FORMAT = "%Y-%m-%dT%H:%M:%S"
 
@@ -33,6 +34,7 @@ TRIGGER_TYPES = {
     "HABIT": 25,
     "NO_REASON": 2
 }
+
 
 @dataclass
 class Statistics:
@@ -65,12 +67,12 @@ class Statistics:
 
 def get_database_version() -> int:
     database_files = list(PROJECT_ROOT.rglob("AppDatabase.kt"))
-
     if not database_files:
         raise FileNotFoundError("AppDatabase.kt was not found in the project.")
 
     if len(database_files) > 1:
         raise RuntimeError("Multiple AppDatabase.kt files found. " "Cannot determine the correct database version.")
+
     content = database_files[0].read_text(encoding="utf-8")
     match = re.search(r"\bconst\s+val\s+VERSION\s*=\s*(\d+)", content)
 
@@ -82,8 +84,17 @@ def get_database_version() -> int:
 def format_datetime(
     value: datetime
 ) -> str:
-    """Format datetime in the format expected by Android LocalDateTime."""
     return value.strftime(DATE_FORMAT)
+
+
+def get_dataset_end_time() -> datetime:
+    now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    last_sunday = now - timedelta(days=(now.weekday() + 1) % 7)
+    return last_sunday.replace(hour=19, minute=30)
+
+
+def get_dataset_start_time() -> datetime:
+    return (get_dataset_end_time().replace(hour=0, minute=0, second=0) - timedelta(days=DAYS - 1))
 
 
 def generate_monthly_averages(
@@ -91,8 +102,9 @@ def generate_monthly_averages(
     end_date: datetime
 ) -> dict[tuple[int, int], int]:
     minimum, maximum = AVERAGE_CIGARETTES_PER_DAY
-    averages: dict[tuple[int, int], int] = {}
-    previous_average: int | None = None
+    
+    averages = {}
+    previous_average = None
     current = start_date.replace(day=1)
 
     while current <= end_date:
@@ -126,20 +138,21 @@ def generate_history_day(
     last_day: bool = False
 ) -> list[dict]:
     start_time = date.replace(hour=7, minute=randint(0, 30), second=randint(0, 59), microsecond=0)
-    end_time = end_time or date.replace(hour=23, minute=59, second=59, microsecond=0)
-
-    if not last_day and randint(1, 100) <= SMOKE_FREE_PROBABILITY:
+    day_end_time = end_time or date.replace(hour=23, minute=59, second=59, microsecond=0)
+    if (not last_day and randint(1, 100) <= SMOKE_FREE_PROBABILITY):
         return []
 
     cigarettes = generate_cigarette_count(monthly_average=monthly_average)
+
     history = []
     current_time = start_time
-    interval_ranges = [(10, 25), (25, 45), (45, 70), (70, 110),  (110, 180)]
+
+    interval_ranges = [(10, 25), (25, 45), (45, 70), (70, 110), (110, 180)]
     interval_weights = [35, 30, 20, 10, 5]
 
-    while len(history) < cigarettes and current_time <= end_time:
+    while (len(history) < cigarettes and current_time <= day_end_time):
         history.append({
-            "isLent": randint(1, 100) <= LENT_PROBABILITY,
+            "isLent": (randint(1, 100) <= LENT_PROBABILITY),
             "createdAt": current_time,
             "trigger": choices(list(TRIGGER_TYPES.keys()), weights=list(TRIGGER_TYPES.values()), k=1)[0]
         })
@@ -148,17 +161,15 @@ def generate_history_day(
         if remaining == 0:
             break
 
-        remaining_minutes = int((end_time - current_time).total_seconds() / 60)
+        remaining_minutes = int((day_end_time - current_time).total_seconds() / 60)
         if remaining_minutes <= 0:
             break
 
-        minimum_interval = 10
-        maximum_interval = max(minimum_interval, remaining_minutes // remaining)
-        
+        maximum_interval = max(10,remaining_minutes // remaining)
         interval_min, interval_max = choices(interval_ranges, weights=interval_weights, k=1)[0]
+
         interval_min = min(interval_min, maximum_interval)
         interval_max = min(interval_max, maximum_interval)
-
         if interval_min > interval_max:
             interval_min = interval_max
 
@@ -167,55 +178,23 @@ def generate_history_day(
     return history
 
 
-def get_duration(
-    value: int, 
-    unit: str
-) -> timedelta:
-    return {
-        "DAYS": timedelta(days=value),
-        "WEEKS": timedelta(weeks=value),
-        "MONTHS": timedelta(days=value * 30),
-        "YEARS": timedelta(days=value * 365)
-    }[unit]
-
-
-def update_last_achieved(
-    achievement: dict, 
-    achieved_at: datetime
-) -> None:
-    last_achieved = achievement["lastAchieved"]
-    if last_achieved is None or achieved_at > last_achieved:
-        achievement["lastAchieved"] = achieved_at
-
-
-def get_last_completed_sunday(
-    date: datetime
-) -> datetime:
-    return date - timedelta(days=(date.weekday() + 1) % 7)
-
-
-def get_dataset_end_time() -> datetime:
-    now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-    return get_last_completed_sunday(now).replace(hour=19, minute=30)
-
-
 def generate_history() -> list[dict]:
     history = []
 
     end_date = get_dataset_end_time()
-    start_date = end_date.replace(hour=0) - timedelta(days=DAYS - 1)
-    monthly_averages = generate_monthly_averages(start_date=start_date, end_date=end_date)
+    start_date = get_dataset_start_time()
 
+    monthly_averages = generate_monthly_averages(start_date=start_date,end_date=end_date)
     for day in range(DAYS):
         date = start_date + timedelta(days=day)
         monthly_average = monthly_averages[(date.year, date.month)]
-        end_time = (end_date if date.date() == end_date.date() else None)
+        is_last_day = date.date() == end_date.date()
         history.extend(
             generate_history_day(
                 date=date,
                 monthly_average=monthly_average,
-                end_time=end_time,
-                last_day=date.date() == end_date.date()
+                end_time=end_date if is_last_day else None,
+                last_day=is_last_day
             )
         )
     history.sort(key=lambda item: item["createdAt"])
@@ -225,9 +204,11 @@ def generate_history() -> list[dict]:
 
     for index, entry in enumerate(history, start=1):
         created_at = entry["createdAt"]
+
         interval = None
         if previous_time is not None:
             interval = int((created_at - previous_time).total_seconds())
+
         result.append({
             "id": index,
             "isLent": entry["isLent"],
@@ -240,8 +221,32 @@ def generate_history() -> list[dict]:
     return result
 
 
-def generate_achievements(history: list[dict]) -> list[dict]:
-    with ACHIEVEMENTS_FILE.open("r", encoding="utf-8") as file:
+def get_duration(
+    value: int, 
+    unit: str
+) -> timedelta:
+    durations = {
+        "DAYS": timedelta(days=value),
+        "WEEKS": timedelta(weeks=value),
+        "MONTHS": timedelta(days=value * 30),
+        "YEARS": timedelta(days=value * 365)
+    }
+    return durations[unit]
+
+
+def update_last_achieved(
+    achievement: dict,
+    achieved_at: datetime
+) -> None:
+    last_achieved = achievement["lastAchieved"]
+    if (last_achieved is None or achieved_at > last_achieved):
+        achievement["lastAchieved"] = achieved_at
+
+
+def generate_achievements(
+    history: list[dict]
+) -> list[dict]:
+    with ACHIEVEMENTS_FILE.open("r",encoding="utf-8") as file:
         data = load(file)
 
     achievements = [
@@ -258,8 +263,10 @@ def generate_achievements(history: list[dict]) -> list[dict]:
             "category": category,
             "unit": item.get("unit", "CIGARETTES")
         }
+
         for index, (category, item) in enumerate(
-            ((category, item) for category, items in data.items() for item in items), start=1
+            ((category, item) for category, items in data.items() for item in items),
+            start=1
         )
     ]
 
@@ -268,8 +275,9 @@ def generate_achievements(history: list[dict]) -> list[dict]:
         return achievements
 
     end_time = get_dataset_end_time()
-    average_cigarettes_per_day = (len(timestamps) / max((end_time - timestamps[0]).total_seconds() / SECONDS_IN_DAY, 1))
-    
+    elapsed_days = max((end_time - timestamps[0]).total_seconds() / SECONDS_IN_DAY, 1)
+    average_cigarettes_per_day = (len(timestamps) / elapsed_days)
+
     periods = list(zip(timestamps, timestamps[1:]))
     periods.append((timestamps[-1], end_time))
 
@@ -286,16 +294,11 @@ def generate_achievements(history: list[dict]) -> list[dict]:
             case "CIGARETTES_AVOIDED":
                 for start, end in periods:
                     smoke_free_days = ((end - start).total_seconds() / SECONDS_IN_DAY)
-                    cigarettes_avoided = (smoke_free_days * average_cigarettes_per_day)
-
+                    cigarettes_avoided = (smoke_free_days* average_cigarettes_per_day)
                     if cigarettes_avoided >= threshold:
                         achievement["times"] += 1
-                        update_last_achieved(achievement, start + timedelta(days=threshold / average_cigarettes_per_day))
-                current_cigarettes_avoided = (
-                    (end_time - timestamps[-1]).total_seconds()
-                    / SECONDS_IN_DAY
-                    * average_cigarettes_per_day
-                )
+                        update_last_achieved(achievement, start + timedelta(days=(threshold / average_cigarettes_per_day )))
+                current_cigarettes_avoided = ((end_time - timestamps[-1]).total_seconds() / SECONDS_IN_DAY * average_cigarettes_per_day)
                 achievement["reset"] = (current_cigarettes_avoided < threshold)
 
     for achievement in achievements:
@@ -306,7 +309,7 @@ def generate_achievements(history: list[dict]) -> list[dict]:
 
 def generate_costs() -> list[dict]:
     end_date = get_dataset_end_time()
-    start_date = end_date.replace(hour=0) - timedelta()
+    start_date = get_dataset_start_time()
     prices = [0.18, 0.20, 0.21, 0.22, 0.23, 0.24, 0.26, 0.28, 0.30]
 
     costs = []
@@ -318,7 +321,7 @@ def generate_costs() -> list[dict]:
             current_end = end_date
         else:
             interval_seconds = randint(30 * SECONDS_IN_DAY, min(120 * SECONDS_IN_DAY, remaining_seconds))
-            current_end = current_start + timedelta(seconds=interval_seconds)
+            current_end = (current_start + timedelta(seconds=interval_seconds))
 
         costs.append({
             "id": len(costs) + 1,
@@ -380,15 +383,13 @@ def generate_notes() -> list[dict]:
     ]
 
     notes = []
+
+    start_time = get_dataset_start_time()
     end_time = get_dataset_end_time()
 
+    total_seconds = int((end_time - start_time).total_seconds())
     for template in templates:
-        created_at = end_time - timedelta(
-            days=randint(0, DAYS - 1),
-            hours=randint(0, 23),
-            minutes=randint(0, 59),
-            seconds=randint(0, 59)
-        )
+        created_at = start_time + timedelta(seconds=randint(0, total_seconds))
         updated_at = min(created_at + timedelta(minutes=randint(1, 60)), end_time)
         notes.append({
             "id": len(notes) + 1,
@@ -428,30 +429,14 @@ def generate_notifications() -> dict:
     }
 
 
-def generate_triggers(
-    history: list[dict]
-) -> list[dict]:
-    counts = {
-        trigger: 0
-        for trigger in TRIGGER_TYPES
-    }
-
-    for entry in history:
-        counts[entry["trigger"]] += 1
-
-    total = len(history)
-    triggers = []
-
-    for index, trigger in enumerate(TRIGGER_TYPES, start=1):
-        value = counts[trigger]
-        percent = round(value / total * 100, 2) if total > 0 else 0.0
-        triggers.append({
+def generate_triggers() -> list[dict]:
+    return [
+        {
             "id": index,
-            "type": trigger,
-            "value": value,
-            "percent": percent
-        })
-    return triggers
+            "type": trigger
+        }
+        for index, trigger in enumerate(TRIGGER_TYPES, start=1)
+    ]
 
 
 def export_to_json(
@@ -472,12 +457,12 @@ def main() -> None:
     )))
 
     history = generate_history()
-    achievements = generate_achievements(history=history)
+    achievements = generate_achievements(history)
     costs = generate_costs()
     notes = generate_notes()
     settings = generate_settings()
     notifications = generate_notifications()
-    triggers = generate_triggers(history=history)
+    triggers = generate_triggers()
 
     data = {
         "version": get_database_version(),
@@ -500,6 +485,7 @@ def main() -> None:
         notes=len(notes),
         triggers=len(triggers)
     )
+
     statistics.summary()
 
 

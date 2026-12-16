@@ -120,7 +120,7 @@ class ScreenshotTest {
     }
 
     private fun importDummyData() = runBlocking {
-        val file = File(context.cacheDir, "dummy_data.json")
+        val file = File(context.filesDir, "dummy_data.json")
 
         // Local use: Copy dummy data from test assets to the application's internal storage androidTest/assets/dummy_data.json
         /*InstrumentationRegistry.getInstrumentation().context.assets.open("dummy_data.json").use { input ->
