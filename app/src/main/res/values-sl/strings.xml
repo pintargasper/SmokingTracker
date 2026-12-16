@@ -291,4 +291,10 @@
     <string name="notes_no_entries">Ni najdenih zapiskov</string>
     <string name="notes_no_entries_message">Kliknite gumb +, da ustvarite svoj prvi zapisek</string>
     <string name="changelog_popup_error">Seznama sprememb ni mogoče prikazati. Namesto tega si ga lahko ogledate na GitHubu</string>
+    <string name="navigation_advanced">Napredno</string>
+    <string name="onboarding_welcome_title">Spoznajte aplikacijo</string>
+    <string name="onboarding_welcome_description">Vse, kar potrebujete za spremljanje svojih kadilskih navad, beleženje napredka in vpogled v svoj vsakdan – vse na enem mestu</string>
+    <string name="onboarding_analytics_title">Analitika in statistika</string>
+    <string name="onboarding_analytics_description">Spremljajte svoje navade, napredek in dosežke s pregledno in razumljivo statistiko</string>
+    <string name="onboarding_savings_title">Spremljajte svojo porabo</string>
 </resources>
