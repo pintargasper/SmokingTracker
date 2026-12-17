@@ -5,8 +5,6 @@ on:
   pull_request:
     branches:
       - master
-    paths-ignore:
-      - '.github/workflows/**'
   schedule:
     - cron: '0 8 * * 1'
   workflow_dispatch:
@@ -174,11 +172,10 @@ jobs:
         with:
           python-version: ${{ vars.PYTHON_VERSION || '3.14' }}
 
-      - name: Install Python dependencies
-        run: pip install openpyxl
-
       - name: Generate dummy data
-        run: python tools/scripts/dummy_data.py
+        run: |
+          python tools/scripts/dummy_data.py
+          python -m json.tool tools/scripts/dummy_data/dummy_data.json > /dev/null
 
       - name: Set up JDK ${{ vars.JAVA_VERSION || '21' }}
         uses: actions/setup-java@v6
@@ -217,8 +214,8 @@ jobs:
           script: |
             ./gradlew installDebug
 
-            adb push tools/scripts/dummy_data/dummy_data.xlsx /data/local/tmp/dummy_data.xlsx
-            adb shell "run-as $PACKAGE_NAME sh -c 'mkdir -p files && cp /data/local/tmp/dummy_data.xlsx files/dummy_data.xlsx'"
-            adb shell rm /data/local/tmp/dummy_data.xlsx
+            adb push tools/scripts/dummy_data/dummy_data.json /data/local/tmp/dummy_data.json
+            adb shell "run-as $PACKAGE_NAME sh -c 'mkdir -p files && cp /data/local/tmp/dummy_data.json files/dummy_data.json'"
+            adb shell rm /data/local/tmp/dummy_data.json
 
             ./gradlew connectedDebugAndroidTest

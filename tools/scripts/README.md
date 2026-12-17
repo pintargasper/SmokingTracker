@@ -51,7 +51,7 @@ Python script for generating dummy data for development and testing of the Smoki
 - Generates sample notes with different moods
 - Generates application settings
 - Generates notification settings
-- Exports all generated data to an Excel workbook
+- Exports all generated data to a JSON file
 
 ### Usage
 
@@ -61,17 +61,17 @@ Run the script from the project root
 python tools/scripts/dummy_data.py
 ```
 
-The generated Excel file is saved to
+The generated JSON file is saved to
 
 ```text
 tools/
 |__ scripts/
     |__ dummy_data/
-        |__ dummy_data.xlsx
+        |__ dummy_data.json
 ```
 
 ### Guidelines
 
-- Use the generated Excel file only for development and testing
+- Use the generated JSON file only for development and testing
 - Adjust the configuration constants in the script when different test data is needed
 - Keep the generated data representative of realistic application usage

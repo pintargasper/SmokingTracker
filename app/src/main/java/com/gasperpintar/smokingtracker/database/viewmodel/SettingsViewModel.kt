@@ -83,6 +83,7 @@ class SettingsViewModel(
                 historyRepository.delete()
                 costsRepository.delete()
                 notesRepository.delete()
+                triggerRepository.delete()
 
                 settingsRepository.get()?.let {
                     settingsRepository.delete(settings = it)
@@ -98,6 +99,7 @@ class SettingsViewModel(
                 notificationsRepository.insert(backup.notificationsSettings)
                 costsRepository.insert(entries = backup.costs)
                 notesRepository.insert(entries = backup.notes)
+                triggerRepository.insert(entries = backup.triggers)
             }
 
             if (notificationsRepository.get()?.system == true) {

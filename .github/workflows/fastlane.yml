@@ -21,15 +21,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Set up JDK ${{ vars.JAVA_VERSION }}
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ vars.JAVA_VERSION }}
+          distribution: 'temurin'
+          cache: 'gradle'
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ vars.PYTHON_VERSION }}
+          python-version: ${{ vars.PYTHON_VERSION || '3.14' }}
 
       - name: Install Python dependencies
         run: |
-          pip install openpyxl
           pip install Pillow
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ vars.RUBY_VERSION }}
 
       - name: Set system date to last Sunday 22:00
         run: |
@@ -41,18 +52,7 @@ jobs:
       - name: Generate dummy data
         run: |
           python tools/scripts/dummy_data.py
-
-      - name: Set up JDK ${{ vars.JAVA_VERSION }}
-        uses: actions/setup-java@v6
-        with:
-          java-version: ${{ vars.JAVA_VERSION }}
-          distribution: 'temurin'
-          cache: 'gradle'
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: ${{ vars.RUBY_VERSION }}
+          python -m json.tool tools/scripts/dummy_data/dummy_data.json > /dev/null
 
       - name: Set up Fastlane
         run: sudo gem install fastlane
@@ -109,9 +109,9 @@ jobs:
             adb shell input keyevent KEYCODE_WAKEUP
             sleep 2
 
-            adb push tools/scripts/dummy_data/dummy_data.xlsx /data/local/tmp/dummy_data.xlsx
-            adb shell "run-as $PACKAGE_NAME sh -c 'mkdir -p files && cp /data/local/tmp/dummy_data.xlsx files/dummy_data.xlsx'"
-            adb shell rm /data/local/tmp/dummy_data.xlsx
+            adb push tools/scripts/dummy_data/dummy_data.json /data/local/tmp/dummy_data.json
+            adb shell "run-as $PACKAGE_NAME sh -c 'mkdir -p files && cp /data/local/tmp/dummy_data.json files/dummy_data.json'"
+            adb shell rm /data/local/tmp/dummy_data.json
 
             fastlane screengrab
 

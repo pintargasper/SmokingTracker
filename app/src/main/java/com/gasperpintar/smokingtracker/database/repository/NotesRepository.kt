@@ -29,7 +29,9 @@ class NotesRepository(
         notesDao.upsert(entity = entry.toEntity())
     }
 
-    suspend fun delete(entry: NoteEntry? = null) {
+    suspend fun delete(
+        entry: NoteEntry? = null
+    ) {
         entry?.let {
             notesDao.delete(entity = it.toEntity())
         } ?: notesDao.deleteAll()
