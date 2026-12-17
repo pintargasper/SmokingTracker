@@ -1,0 +1,10 @@
+Major redesign with a fresh new look!
+
+- New Minimal and Advanced home screens
+- Cigarette consumption forecast
+- Improved statistics, charts, and history
+- New themes and smoking triggers
+- Visual time warnings
+- Improved backup and restore
+- Better performance, stability, and translations
+- Various bug fixes

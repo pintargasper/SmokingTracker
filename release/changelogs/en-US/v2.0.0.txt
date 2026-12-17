@@ -1,0 +1,38 @@
+A brand new Smoking Tracker experience is here! Version 2.0 brings a fresh new design, useful features, improved statistics, and an easier way to keep track of your smoking habits.
+
+## What's New
+
+- **Brand New Design** – Enjoy a completely refreshed look with a modern interface and smoother navigation
+- **Minimal Home Screen** – Track your cigarettes quickly and easily with a simple home screen showing your daily count and time since your last cigarette
+- **Advanced Home Screen** – Prefer the classic experience? You can still use the familiar home screen with all its features
+- **Consumption Forecast** – See predictions of your future cigarette consumption based on your previous habits
+- **Better Statistics** – Get a clearer picture of your smoking habits with improved daily, weekly, monthly, and yearly statistics
+- **Improved Charts** – Explore your progress with clearer charts and better comparisons
+- **New Themes** – Choose the appearance you like best with new theme options
+- **Time Warnings** – Set a time limit and get a visual warning when it hasn't passed yet. The text turns red until the set time has passed, then returns to its normal color
+- **Improved History** – Browse, review, and edit your smoking history more easily
+- **Smoking Triggers** – Keep track of what makes you want to smoke and learn more about your habits
+- **Better Backup & Restore** – Back up your data and restore it more reliably whenever needed
+
+## More Improvements
+
+- Faster and smoother app experience
+- Easier cigarette tracking and editing
+- Improved navigation and overall usability
+- Better support for different screen sizes and orientations
+- Updated translations
+- Many small improvements and bug fixes
+
+## Contributors
+
+Thanks to everyone who contributed to this release, including code, translations, testing, documentation, and feedback.
+
+[View contributors](https://github.com/pintargasper/SmokingTracker/graphs/contributors)
+
+## Full Release Notes
+
+For more details about this release, see the [full release notes on GitHub](https://github.com/pintargasper/SmokingTracker/releases/tag/v2.0.0).
+
+Thank you for using Smoking Tracker!
+
+We hope you enjoy the new version and that it helps you better understand your habits and track your progress.
