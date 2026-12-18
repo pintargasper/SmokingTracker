@@ -17,7 +17,7 @@
     <string name="home_edit">Uredi vnos</string>
     <string name="home_delete">Izbriši vnos</string>
     <string name="settings_general">Splošno</string>
-    <string name="settings_general_theme">Tema</string>
+    <string name="settings_general_theme">Izgled</string>
     <string name="settings_general_language">Jezik</string>
     <string name="settings_general_notifications">Obvestila</string>
     <string name="settings_data">Podatki</string>
@@ -203,7 +203,7 @@
     <string name="statistics_basic">Osnovno</string>
     <string name="insight_forecast">Napoved</string>
     <string name="more_progress_statistics">Statistika</string>
-    <string name="more_progress_statistics_description">Podrobni vpogledi in trendi vaše uporabe skozi čas</string>
+    <string name="more_progress_statistics_description">Podrobna statistika o vaših navadah, porabi in izdatkih skozi čas</string>
     <string name="statistics_max_cigarettes">Največje število pokajenih cigaret na dan</string>
     <string name="statistics_min_cigarettes">Najmanjše število pokajenih cigaret na dan</string>
     <string name="statistics_avg_cigarettes">Povprečno število cigaret na dan</string>
@@ -225,7 +225,7 @@
     <string name="notes_emotions_good">Dobro</string>
     <string name="notes_emotions_very_good">Zelo dobro</string>
     <string name="cost_price">Cena: %1$s %2$s</string>
-    <string name="cost_delete">Izbriši zapis</string>
+    <string name="cost_delete">Izbriši vnos</string>
     <string name="tracker_currency">Valuta</string>
     <string name="tracker_currency_description">Izberite svojo valuto. Če valute ni na seznamu, jo lahko vnesete sami</string>
     <string name="tracker_costs">Stroški</string>
@@ -320,4 +320,27 @@
     <string name="graph_previous">Prejšnje obdobje</string>
     <string name="graph_next">Naslednje obdobje</string>
     <string name="graph_consumption_peak">Vrh</string>
+    <string name="graph_consumption_change">Sprememba</string>
+    <string name="graph_average">Povprečno</string>
+    <string name="graph_best_month">Najboljši</string>
+    <string name="more_progress_insights">Vpogledi</string>
+    <string name="more_progress_insights_description">Raziščite prihodnje trende in predvidene vzorce na podlagi svojih navad</string>
+    <string name="insight_forecast_linear_regression">Linearna regresija</string>
+    <string name="insight_forecast_history">Zgodovina</string>
+    <string name="insight_forecast_uncertainty">Negotovost</string>
+    <string name="calculator_consumption">Podrobnosti o porabi</string>
+    <string name="calculator_consumption_details">Vnesite svojo dnevno porabo in ceno škatlice</string>
+    <string name="calculator_period_details">Izberite obdobje za svoj izračun</string>
+    <string name="settings_general_appearance_description">Prilagodite videz in občutek aplikacije</string>
+    <string name="settings_general_tracking">Sledenje</string>
+    <string name="settings_general_tracking_description">Prilagodite način, kako se beleži vaše kajenje</string>
+    <string name="settings_general_localization">Lokalizacija</string>
+    <string name="tracker_elapsed_time_warning">Opozorilo o pretečenem času</string>
+    <string name="tracker_elapsed_time_warning_description">Označite časovnik, dokler ni dosežena izbrana časovna omejitev. Za onemogočenje nastavite na 0</string>
+    <string name="tracker_elapsed_time_warning_minutes_hint">Minute (0–10.080)</string>
+    <string name="tracker_elapsed_time_warning_error">Vnesite vrednost od 0 do 10.080 minut</string>
+    <string name="tracker_trigger">Privzeti sprožilec</string>
+    <string name="tracker_trigger_description">Izberite privzeti razlog za kajenje</string>
+    <string name="settings_appearance_scheme">Barvna shema</string>
+    <string name="settings_appearance_scheme_system">Sistem</string>
 </resources>
