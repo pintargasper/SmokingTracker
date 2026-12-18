@@ -1,0 +1,38 @@
+Predstavljamo povsem novo izkušnjo z aplikacijo Smoking Tracker! Različica 2.0 prinaša svež dizajn, uporabne funkcije, izboljšano statistiko in preprostejši način za spremljanje vaših kadilskih navad.
+
+## Kaj je novega
+
+- **Povsem nov dizajn** – Uživajte v popolnoma osveženem videzu s sodobnim vmesnikom in bolj tekočo navigacijo
+- **Minimalističen začetni zaslon** – Hitro in enostavno beležite pokajene cigarete s preprostim začetnim zaslonom, ki prikazuje dnevno število in čas, ki je pretekel od zadnje cigarete
+- **Napreden začetni zaslon** – Imate raje klasično izkušnjo? Še vedno lahko uporabljate znani začetni zaslon z vsemi njegovimi funkcijami
+- **Napoved porabe** – Oglejte si predvidevanja o prihodnji porabi cigaret na podlagi vaših preteklih navad
+- **Izboljšana statistika** – Pridobite jasnejšo sliko o svojih kadilskih navadah z izboljšano dnevno, tedensko, mesečno in letno statistiko
+- **Izboljšani grafikoni** – Spremljajte svoj napredek z jasnejšimi grafikoni in boljšimi primerjavami
+- **Nove teme** – Izberite videz, ki vam najbolj ustreza, z novimi možnostmi tem
+- **Časovna opozorila** – Nastavite časovno omejitev in prejmite vizualno opozorilo, če ta še ni potekla. Besedilo se obarva rdeče, dokler nastavljeni čas ne poteče, nato pa se povrne v prvotno barvo
+- **Izboljšana zgodovina** – Lažje brskajte, pregledujte in urejajte svojo zgodovino kajenja
+- **Sprožilci kajenja** – Beležite, kaj v vas sproži željo po kajenju, in spoznajte več o svojih navadah
+- **Boljše varnostno kopiranje in obnovitev** – Ustvarite varnostne kopije svojih podatkov in jih po potrebi zanesljiveje obnovite
+
+## Dodatne izboljšave
+
+- Hitrejše in bolj tekoče delovanje aplikacije
+- Enostavnejše beleženje in urejanje podatkov o cigaretah
+- Izboljšana navigacija in splošna uporabnost
+- Boljša podpora za različne velikosti in usmerjenosti zaslonov
+- Posodobljeni prevodi
+- Številne manjše izboljšave in odpravljene napake
+
+## Sodelavci
+
+Hvala vsem, ki ste prispevali k tej izdaji, vključno s kodo, prevodi, testiranjem, dokumentacijo in povratnimi informacijami.
+
+[Oglejte si sodelavce](https://github.com/pintargasper/SmokingTracker/graphs/contributors)
+
+## Celotne opombe ob izdaji
+
+Za več podrobnosti o tej izdaji si oglejte [celotne opombe ob izdaji na GitHubu](https://github.com/pintargasper/SmokingTracker/releases/tag/v2.0.0).
+
+Hvala, ker uporabljate Smoking Tracker!
+
+Upamo, da vam bo nova različica všeč in da vam bo pomagala bolje razumeti vaše navade ter spremljati vaš napredek.
