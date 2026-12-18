@@ -167,7 +167,7 @@ tedenske in mesečne vzorce
 ## 📝 Odvisnosti in različice
 
 **Vtičnik za Gradle**
-- Android Gradle Plugin: 9.5.3
+- Vtičnik Android Gradle: 9.5.3
 
 **Knjižnice**
 > Vse knjižnice so konfigurirane v
