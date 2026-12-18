@@ -113,6 +113,9 @@ jobs:
   build:
    needs: release
    uses: ./.github/workflows/build.yml
+   permissions:
+      contents: read
+      pull-requests: read
 
   fastlane:
    needs: build
