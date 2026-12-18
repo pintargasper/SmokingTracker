@@ -28,7 +28,7 @@
     <string name="insert_popup_lent">Posojena cigareta?</string>
     <string name="edit_popup_message">Datum in čas</string>
     <string name="edit_popup_lent">Posojena cigareta?</string>
-    <string name="delete_popup_message">Ali ste prepričani, da želite izbrisati ta zapis?</string>
+    <string name="delete_popup_message">Ali ste prepričani, da želite izbrisati ta vnos?</string>
     <string name="notification_title">Opomnik napredka</string>
     <string name="notification_content">Od tvoje zadnje cigarete je minilo že %1$s</string>
     <string name="notification_download_title">Varnostno kopiranje končano</string>
@@ -343,4 +343,37 @@
     <string name="tracker_trigger_description">Izberite privzeti razlog za kajenje</string>
     <string name="settings_appearance_scheme">Barvna shema</string>
     <string name="settings_appearance_scheme_system">Sistem</string>
+    <string name="settings_appearance_scheme_legacy">Zapuščina</string>
+    <string name="settings_appearance_scheme_sky">Nebo</string>
+    <string name="settings_appearance_start_page">Začetna stran</string>
+    <string name="settings_appearance_history_display">Zgodovina</string>
+    <string name="settings_appearance_interval_labels">Oznake intervalov</string>
+    <string name="settings_appearance_interval_labels_description">Prikaži časovni interval med vnosi</string>
+    <string name="settings_appearance_graph">Graf</string>
+    <string name="settings_appearance_graph_style">Slog</string>
+    <string name="settings_appearance_graph_style_advanced">Napredno</string>
+    <string name="settings_appearance_graph_style_default">Privzeto</string>
+    <string name="settings_appearance_graph_animate">Animiraj</string>
+    <string name="settings_appearance_graph_zero_values">Ničelne vrednosti</string>
+    <string name="about_links">Povezave</string>
+    <string name="button_skip">Preskoči</string>
+    <string name="button_continue">Nadaljuj</string>
+    <string name="statistics_triggers">Sprožilci</string>
+    <string name="statistics_triggers_description">Kaj je povzročilo potrebo?</string>
+    <string name="statistics_most_common_trigger">Najpogostejši sprožilec</string>
+    <string name="statistics_triggers_empty">Podatki še niso na voljo</string>
+    <string name="trigger_stress">Stres</string>
+    <string name="trigger_coffee">Kava</string>
+    <string name="trigger_alcohol">Alkohol</string>
+    <string name="trigger_boredom">Dolgočasje</string>
+    <string name="trigger_social">Socialne situacije</string>
+    <string name="trigger_after_meal">Po obroku</string>
+    <string name="trigger_habit">Navada</string>
+    <string name="trigger_no_reason">Brez razloga</string>
+    <plurals name="time_seconds">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="two">%d sekundi</item>
+        <item quantity="few">%d sekunde</item>
+        <item quantity="other">%d sekund</item>
+    </plurals>
 </resources>
